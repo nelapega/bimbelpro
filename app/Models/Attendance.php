@@ -17,6 +17,7 @@ class Attendance extends Model
         'date',
         'status',
         'notes',
+        'lesson_summary',
     ];
 
     protected function casts(): array

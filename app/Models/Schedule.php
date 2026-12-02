@@ -18,7 +18,17 @@ class Schedule extends Model
         'end_time',
         'room',
         'topic',
+        'status',
+        'reschedule_date',
+        'reschedule_notes',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'reschedule_date' => 'date',
+        ];
+    }
 
     public function classroom(): BelongsTo
     {

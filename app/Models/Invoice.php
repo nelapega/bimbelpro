@@ -15,9 +15,11 @@ class Invoice extends Model
         'student_id',
         'invoice_number',
         'title',
+        'billing_month',
         'amount',
         'due_date',
         'status',
+        'wa_sent_at',
         'notes',
     ];
 
@@ -26,6 +28,7 @@ class Invoice extends Model
         return [
             'amount' => 'decimal:2',
             'due_date' => 'date',
+            'wa_sent_at' => 'datetime',
         ];
     }
 
