@@ -53,6 +53,19 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->role === 'tutor';
     }
 
+    /**
+     * Memeriksa apakah pengguna merupakan Siswa.
+     */
+    public function isStudent(): bool
+    {
+        return $this->role === 'student';
+    }
+
+    public function student(): HasOne
+    {
+        return $this->hasOne(Student::class);
+    }
+
     public function classrooms(): HasMany
     {
         return $this->hasMany(Classroom::class, 'tutor_id');
@@ -66,6 +79,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function attendances(): HasMany
     {
         return $this->hasMany(Attendance::class, 'tutor_id');
+    }
+
+    public function learningMaterials(): HasMany
+    {
+        return $this->hasMany(LearningMaterial::class, 'tutor_id');
     }
 
     public function tutorApplication(): HasOne
