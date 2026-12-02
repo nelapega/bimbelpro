@@ -16,6 +16,7 @@ const menuGroups = [
     {
         title: 'AKADEMIK',
         items: [
+            { label: 'Periode Semester', icon: '❖', href: '/admin/semester' },
             { label: 'Data Siswa', icon: '♙', href: '/admin/siswa' },
             { label: 'Data Tutor', icon: '♧', href: '/admin/tutor' },
             { label: 'Data Kelas', icon: '▤', href: '/admin/kelas' },

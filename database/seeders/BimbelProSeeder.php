@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\AcademicPeriod;
 use App\Models\Announcement;
 use App\Models\Attendance;
 use App\Models\Classroom;
 use App\Models\Invoice;
+use App\Models\LearningMaterial;
 use App\Models\Payment;
 use App\Models\Schedule;
 use App\Models\Student;
@@ -19,6 +21,25 @@ class BimbelProSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. Periode Semester Aktif
+        $activeSemester = AcademicPeriod::firstOrCreate(
+            ['name' => 'Semester Ganjil 2026/2027'],
+            [
+                'start_date' => '2026-07-13',
+                'end_date' => '2026-12-19',
+                'is_active' => true,
+            ]
+        );
+
+        AcademicPeriod::firstOrCreate(
+            ['name' => 'Semester Genap 2026/2027'],
+            [
+                'start_date' => '2027-01-04',
+                'end_date' => '2027-06-19',
+                'is_active' => false,
+            ]
+        );
+
         // 1. Pastikan Admin Utama Ada
         $admin = User::firstOrCreate(
             ['email' => 'admin@bimbelpro.com'],
@@ -144,72 +165,96 @@ class BimbelProSeeder extends Seeder
             ]
         );
 
-        // 4. Kelas Belajar
-        $kelas1 = Classroom::firstOrCreate(
+        // 4. Kelas Belajar (Dengan Semester, Level & Tarif Bulanan)
+        $kelas1 = Classroom::updateOrCreate(
             ['name' => '12 IPA - UTBK SNBT Unggulan'],
             [
                 'tutor_id' => $tutor1->id,
+                'academic_period_id' => $activeSemester->id,
                 'subject' => 'Matematika & TPS',
                 'grade_level' => 'SMA',
+                'level' => 'Intensif UTBK',
                 'capacity' => 20,
+                'monthly_fee' => 750000,
                 'room' => 'Ruang Galileo (Lantai 2)',
                 'status' => 'aktif',
             ]
         );
 
-        $kelas2 = Classroom::firstOrCreate(
+        $kelas2 = Classroom::updateOrCreate(
             ['name' => '11 IPA - Fisika Master'],
             [
                 'tutor_id' => $tutor2->id,
+                'academic_period_id' => $activeSemester->id,
                 'subject' => 'Fisika',
                 'grade_level' => 'SMA',
+                'level' => 'Intermediate',
                 'capacity' => 15,
+                'monthly_fee' => 650000,
                 'room' => 'Ruang Newton (Lantai 1)',
                 'status' => 'aktif',
             ]
         );
 
-        $kelas3 = Classroom::firstOrCreate(
+        $kelas3 = Classroom::updateOrCreate(
             ['name' => '9 SMP - Matematika Juara'],
             [
                 'tutor_id' => $tutor1->id,
+                'academic_period_id' => $activeSemester->id,
                 'subject' => 'Matematika',
                 'grade_level' => 'SMP',
+                'level' => 'Reguler',
                 'capacity' => 18,
+                'monthly_fee' => 500000,
                 'room' => 'Ruang Pythagoras (Lantai 1)',
                 'status' => 'aktif',
             ]
         );
 
-        $kelas4 = Classroom::firstOrCreate(
+        $kelas4 = Classroom::updateOrCreate(
             ['name' => '10 SMA - Kimia & Sains'],
             [
                 'tutor_id' => $tutor3->id,
+                'academic_period_id' => $activeSemester->id,
                 'subject' => 'Kimia',
                 'grade_level' => 'SMA',
+                'level' => 'Basic',
                 'capacity' => 16,
+                'monthly_fee' => 550000,
                 'room' => 'Ruang Curie (Lantai 2)',
                 'status' => 'aktif',
             ]
         );
 
-        // 5. Data Siswa
+        // 5. Data Siswa + Otomatis Buat Akun Login Siswa (password: siswa123)
         $studentsData = [
-            ['nis' => 'BP-2026-001', 'name' => 'Ahmad Fauzan', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'fauzan@student.com', 'phone' => '081234001', 'school_origin' => 'SMAN 1 Jakarta', 'parent_name' => 'Ir. Gunawan', 'parent_phone' => '081200001', 'address' => 'Jl. Tebet Barat No. 12'],
-            ['nis' => 'BP-2026-002', 'name' => 'Bintang Pratama', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'bintang@student.com', 'phone' => '081234002', 'school_origin' => 'SMAN 8 Jakarta', 'parent_name' => 'Bambang S.', 'parent_phone' => '081200002', 'address' => 'Jl. Rasuna Sahid No. 45'],
-            ['nis' => 'BP-2026-003', 'name' => 'Clarissa Putri', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'clarissa@student.com', 'phone' => '081234003', 'school_origin' => 'SMAN 70 Jakarta', 'parent_name' => 'Hj. Ratna', 'parent_phone' => '081200003', 'address' => 'Jl. Gandaria No. 7'],
-            ['nis' => 'BP-2026-004', 'name' => 'Dava Ramadhan', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'dava@student.com', 'phone' => '081234004', 'school_origin' => 'SMAN 28 Jakarta', 'parent_name' => 'H. Suryo', 'parent_phone' => '081200004', 'address' => 'Jl. Pasar Minggu No. 88'],
-            ['nis' => 'BP-2026-005', 'name' => 'Elisa Marwah', 'classroom_id' => $kelas2->id, 'grade_level' => 'SMA', 'email' => 'elisa@student.com', 'phone' => '081234005', 'school_origin' => 'SMAN 34 Jakarta', 'parent_name' => 'Budi Utomo', 'parent_phone' => '081200005', 'address' => 'Jl. Fatmawati No. 21'],
-            ['nis' => 'BP-2026-006', 'name' => 'Fathan Alghifari', 'classroom_id' => $kelas2->id, 'grade_level' => 'SMA', 'email' => 'fathan@student.com', 'phone' => '081234006', 'school_origin' => 'SMAN 68 Jakarta', 'parent_name' => 'Farhan A.', 'parent_phone' => '081200006', 'address' => 'Jl. Salemba No. 19'],
-            ['nis' => 'BP-2026-007', 'name' => 'Gita Kirana', 'classroom_id' => $kelas3->id, 'grade_level' => 'SMP', 'email' => 'gita@student.com', 'phone' => '081234007', 'school_origin' => 'SMPN 115 Jakarta', 'parent_name' => 'Kurniawan', 'parent_phone' => '081200007', 'address' => 'Jl. Casablangka No. 9'],
-            ['nis' => 'BP-2026-008', 'name' => 'Habibi Rahman', 'classroom_id' => $kelas3->id, 'grade_level' => 'SMP', 'email' => 'habibi@student.com', 'phone' => '081234008', 'school_origin' => 'SMP Labschool Kebayoran', 'parent_name' => 'Rahmat H.', 'parent_phone' => '081200008', 'address' => 'Jl. Wolter Monginsidi No. 3'],
-            ['nis' => 'BP-2026-009', 'name' => 'Intan Permata', 'classroom_id' => $kelas4->id, 'grade_level' => 'SMA', 'email' => 'intan@student.com', 'phone' => '081234009', 'school_origin' => 'SMAN 8 Jakarta', 'parent_name' => 'dr. Hendra', 'parent_phone' => '081200009', 'address' => 'Jl. Cikini Raya No. 14'],
-            ['nis' => 'BP-2026-010', 'name' => 'Jovi Julian', 'classroom_id' => $kelas4->id, 'grade_level' => 'SMA', 'email' => 'jovi@student.com', 'phone' => '081234010', 'school_origin' => 'SMAN 28 Jakarta', 'parent_name' => 'Julian P.', 'parent_phone' => '081200010', 'address' => 'Jl. Ampera No. 25'],
+            ['nis' => 'BP-2026-001', 'name' => 'Ahmad Fauzan', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'fauzan@student.com', 'phone' => '081234001', 'school_origin' => 'SMAN 1 Jakarta', 'parent_name' => 'Ir. Gunawan', 'parent_phone' => '6281200001', 'address' => 'Jl. Tebet Barat No. 12'],
+            ['nis' => 'BP-2026-002', 'name' => 'Bintang Pratama', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'bintang@student.com', 'phone' => '081234002', 'school_origin' => 'SMAN 8 Jakarta', 'parent_name' => 'Bambang S.', 'parent_phone' => '6281200002', 'address' => 'Jl. Rasuna Sahid No. 45'],
+            ['nis' => 'BP-2026-003', 'name' => 'Clarissa Putri', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'clarissa@student.com', 'phone' => '081234003', 'school_origin' => 'SMAN 70 Jakarta', 'parent_name' => 'Hj. Ratna', 'parent_phone' => '6281200003', 'address' => 'Jl. Gandaria No. 7'],
+            ['nis' => 'BP-2026-004', 'name' => 'Dava Ramadhan', 'classroom_id' => $kelas1->id, 'grade_level' => 'SMA', 'email' => 'dava@student.com', 'phone' => '081234004', 'school_origin' => 'SMAN 28 Jakarta', 'parent_name' => 'H. Suryo', 'parent_phone' => '6281200004', 'address' => 'Jl. Pasar Minggu No. 88'],
+            ['nis' => 'BP-2026-005', 'name' => 'Elisa Marwah', 'classroom_id' => $kelas2->id, 'grade_level' => 'SMA', 'email' => 'elisa@student.com', 'phone' => '081234005', 'school_origin' => 'SMAN 34 Jakarta', 'parent_name' => 'Budi Utomo', 'parent_phone' => '6281200005', 'address' => 'Jl. Fatmawati No. 21'],
+            ['nis' => 'BP-2026-006', 'name' => 'Fathan Alghifari', 'classroom_id' => $kelas2->id, 'grade_level' => 'SMA', 'email' => 'fathan@student.com', 'phone' => '081234006', 'school_origin' => 'SMAN 68 Jakarta', 'parent_name' => 'Farhan A.', 'parent_phone' => '6281200006', 'address' => 'Jl. Salemba No. 19'],
+            ['nis' => 'BP-2026-007', 'name' => 'Gita Kirana', 'classroom_id' => $kelas3->id, 'grade_level' => 'SMP', 'email' => 'gita@student.com', 'phone' => '081234007', 'school_origin' => 'SMPN 115 Jakarta', 'parent_name' => 'Kurniawan', 'parent_phone' => '6281200007', 'address' => 'Jl. Casablangka No. 9'],
+            ['nis' => 'BP-2026-008', 'name' => 'Habibi Rahman', 'classroom_id' => $kelas3->id, 'grade_level' => 'SMP', 'email' => 'habibi@student.com', 'phone' => '081234008', 'school_origin' => 'SMP Labschool Kebayoran', 'parent_name' => 'Rahmat H.', 'parent_phone' => '6281200008', 'address' => 'Jl. Wolter Monginsidi No. 3'],
+            ['nis' => 'BP-2026-009', 'name' => 'Intan Permata', 'classroom_id' => $kelas4->id, 'grade_level' => 'SMA', 'email' => 'intan@student.com', 'phone' => '081234009', 'school_origin' => 'SMAN 8 Jakarta', 'parent_name' => 'dr. Hendra', 'parent_phone' => '6281200009', 'address' => 'Jl. Cikini Raya No. 14'],
+            ['nis' => 'BP-2026-010', 'name' => 'Jovi Julian', 'classroom_id' => $kelas4->id, 'grade_level' => 'SMA', 'email' => 'jovi@student.com', 'phone' => '081234010', 'school_origin' => 'SMAN 28 Jakarta', 'parent_name' => 'Julian P.', 'parent_phone' => '6281200010', 'address' => 'Jl. Ampera No. 25'],
         ];
 
         foreach ($studentsData as $data) {
-            Student::firstOrCreate(['nis' => $data['nis']], [
+            $studentUser = User::firstOrCreate(
+                ['email' => $data['email']],
+                [
+                    'name' => $data['name'],
+                    'password' => Hash::make('siswa123'),
+                    'role' => 'student',
+                    'email_verified_at' => now(),
+                ]
+            );
+
+            Student::updateOrCreate(['nis' => $data['nis']], [
                 ...$data,
+                'user_id' => $studentUser->id,
+                'academic_period_id' => $activeSemester->id,
                 'status' => 'aktif',
                 'joined_at' => now()->subMonths(2),
             ]);
@@ -224,6 +269,7 @@ class BimbelProSeeder extends Seeder
                 'end_time' => '17:00',
                 'room' => 'Ruang Galileo',
                 'topic' => 'Kalkulus & Matriks Tingkat Lanjut',
+                'status' => 'terjadwal',
             ]
         );
 
@@ -235,6 +281,7 @@ class BimbelProSeeder extends Seeder
                 'end_time' => '17:00',
                 'room' => 'Ruang Galileo',
                 'topic' => 'Bedah Soal Penalaran Kuantitatif SNBT',
+                'status' => 'terjadwal',
             ]
         );
 
@@ -246,6 +293,7 @@ class BimbelProSeeder extends Seeder
                 'end_time' => '17:30',
                 'room' => 'Ruang Newton',
                 'topic' => 'Dinamika Rotasi & Kesetimbangan Benda Tegar',
+                'status' => 'terjadwal',
             ]
         );
 
@@ -257,6 +305,7 @@ class BimbelProSeeder extends Seeder
                 'end_time' => '15:30',
                 'room' => 'Ruang Pythagoras',
                 'topic' => 'Persamaan Garis Lurus & Aljabar Dasar',
+                'status' => 'terjadwal',
             ]
         );
 
@@ -268,10 +317,11 @@ class BimbelProSeeder extends Seeder
                 'end_time' => '17:15',
                 'room' => 'Ruang Curie',
                 'topic' => 'Konfigurasi Elektron & Tabel Periodik',
+                'status' => 'terjadwal',
             ]
         );
 
-        // 7. Data Absensi (untuk kelas 1 oleh tutor 1)
+        // 7. Data Absensi + Ringkasan Materi Hari Ini
         $studentsK1 = Student::where('classroom_id', $kelas1->id)->get();
         $today = Carbon::today();
         foreach ($studentsK1 as $idx => $st) {
@@ -287,30 +337,44 @@ class BimbelProSeeder extends Seeder
                     'tutor_id' => $tutor1->id,
                     'status' => $status,
                     'notes' => $status === 'izin' ? 'Ada acara keluarga' : 'Mengikuti sesi tepat waktu',
+                    'lesson_summary' => 'Pembahasan Limit Fungsi Aljabar & Latihan Soal Tryout Paket 1',
                 ]
             );
         }
 
-        // 8. Tagihan & Pembayaran Siswa
+        // 8. Bahan Ajar (Contoh Video & Modul)
+        LearningMaterial::firstOrCreate(
+            ['classroom_id' => $kelas1->id, 'title' => 'Pertemuan 1: Strategi Cepat Penalaran Kuantitatif'],
+            [
+                'tutor_id' => $tutor1->id,
+                'description' => 'Tonton video pembahasan konsep dasar aljabar cepat sebelum mengerjakan kuis pertemuan berikutnya.',
+                'meeting_number' => 1,
+                'type' => 'video',
+                'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            ]
+        );
+
+        // 9. Tagihan & Pembayaran Siswa
         foreach (Student::take(6)->get() as $idx => $st) {
-            $invNum = 'INV-202611-'.str_pad($st->id, 3, '0', STR_PAD_LEFT);
+            $invNum = 'INV-202612-'.str_pad($st->id, 3, '0', STR_PAD_LEFT);
             $isPaid = $idx % 2 === 0;
 
-            $inv = Invoice::firstOrCreate(
+            $inv = Invoice::updateOrCreate(
                 ['invoice_number' => $invNum],
                 [
                     'student_id' => $st->id,
-                    'title' => 'Biaya Bimbingan Belajar November 2026',
+                    'title' => 'Biaya Bimbingan Belajar Desember 2026',
+                    'billing_month' => '2026-12',
                     'amount' => 750000,
                     'due_date' => Carbon::now()->addDays(5)->toDateString(),
                     'status' => $isPaid ? 'lunas' : 'belum_lunas',
-                    'notes' => 'Paket Reguler 12 Sesi + 2x Tryout Eksklusif',
+                    'notes' => 'Paket Intensif UTBK 8 Sesi/Bulan',
                 ]
             );
 
             if ($isPaid) {
                 Payment::firstOrCreate(
-                    ['payment_number' => 'PAY-202611-'.str_pad($st->id, 3, '0', STR_PAD_LEFT)],
+                    ['payment_number' => 'PAY-202612-'.str_pad($st->id, 3, '0', STR_PAD_LEFT)],
                     [
                         'invoice_id' => $inv->id,
                         'student_id' => $st->id,
@@ -324,7 +388,7 @@ class BimbelProSeeder extends Seeder
             }
         }
 
-        // 9. Pengumuman Sistem
+        // 10. Pengumuman Sistem
         Announcement::firstOrCreate(
             ['title' => 'Jadwal Simulasi Tryout Akbar SNBT 2027'],
             [
