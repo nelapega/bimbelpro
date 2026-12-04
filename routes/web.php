@@ -96,9 +96,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 7. Absensi
         Route::get('/absensi', [AdminAttendanceController::class, 'index'])->name('attendances.index');
 
-        // 8. Tagihan
+        // 8. Tagihan (+ Generate Bulanan Otomatis & Log Kirim WA)
         Route::get('/tagihan', [AdminInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/tagihan', [AdminInvoiceController::class, 'store'])->name('invoices.store');
+        Route::post('/tagihan/generate-bulanan', [AdminInvoiceController::class, 'generateMonthly'])->name('invoices.generate-monthly');
+        Route::post('/tagihan/{invoice}/kirim-wa', [AdminInvoiceController::class, 'markWhatsappSent'])->name('invoices.mark-wa');
+        Route::delete('/tagihan/{invoice}', [AdminInvoiceController::class, 'destroy'])->name('invoices.destroy');
 
         // 9. Pembayaran
         Route::get('/pembayaran', [AdminPaymentController::class, 'index'])->name('payments.index');
