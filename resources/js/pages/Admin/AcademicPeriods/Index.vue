@@ -76,22 +76,34 @@ function formatDate(dateStr: string) {
         <Head title="Periode Semester" />
 
         <div class="mb-6">
-            <h1 class="text-2xl font-extrabold text-slate-900">Periode Semester Akademik</h1>
+            <h1 class="text-2xl font-extrabold text-slate-900">
+                Periode Semester Akademik
+            </h1>
             <p class="mt-1 text-sm text-slate-500">
-                Kelola tahun ajaran dan semester aktif sebagai dasar kontrak belajar siswa.
+                Kelola tahun ajaran dan semester aktif sebagai dasar kontrak
+                belajar siswa.
             </p>
         </div>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- FORM TAMBAH / EDIT -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+            <div
+                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+            >
                 <h2 class="mb-4 text-base font-bold text-slate-900">
-                    {{ editingId ? 'Edit Periode Semester' : 'Tambah Semester Baru' }}
+                    {{
+                        editingId
+                            ? 'Edit Periode Semester'
+                            : 'Tambah Semester Baru'
+                    }}
                 </h2>
 
                 <form @submit.prevent="submit" class="space-y-4">
                     <div>
-                        <label class="mb-1.5 block text-xs font-bold text-slate-700">Nama Semester</label>
+                        <label
+                            class="mb-1.5 block text-xs font-bold text-slate-700"
+                            >Nama Semester</label
+                        >
                         <input
                             v-model="form.name"
                             type="text"
@@ -99,11 +111,19 @@ function formatDate(dateStr: string) {
                             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
                             required
                         />
-                        <p v-if="form.errors.name" class="mt-1 text-xs text-rose-600">{{ form.errors.name }}</p>
+                        <p
+                            v-if="form.errors.name"
+                            class="mt-1 text-xs text-rose-600"
+                        >
+                            {{ form.errors.name }}
+                        </p>
                     </div>
 
                     <div>
-                        <label class="mb-1.5 block text-xs font-bold text-slate-700">Tanggal Mulai</label>
+                        <label
+                            class="mb-1.5 block text-xs font-bold text-slate-700"
+                            >Tanggal Mulai</label
+                        >
                         <input
                             v-model="form.start_date"
                             type="date"
@@ -113,18 +133,32 @@ function formatDate(dateStr: string) {
                     </div>
 
                     <div>
-                        <label class="mb-1.5 block text-xs font-bold text-slate-700">Tanggal Selesai</label>
+                        <label
+                            class="mb-1.5 block text-xs font-bold text-slate-700"
+                            >Tanggal Selesai</label
+                        >
                         <input
                             v-model="form.end_date"
                             type="date"
                             class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
                             required
                         />
-                        <p v-if="form.errors.end_date" class="mt-1 text-xs text-rose-600">{{ form.errors.end_date }}</p>
+                        <p
+                            v-if="form.errors.end_date"
+                            class="mt-1 text-xs text-rose-600"
+                        >
+                            {{ form.errors.end_date }}
+                        </p>
                     </div>
 
-                    <label class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3 text-xs font-semibold text-purple-900">
-                        <input v-model="form.is_active" type="checkbox" class="rounded text-purple-600 focus:ring-purple-500" />
+                    <label
+                        class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3 text-xs font-semibold text-purple-900"
+                    >
+                        <input
+                            v-model="form.is_active"
+                            type="checkbox"
+                            class="rounded text-purple-600 focus:ring-purple-500"
+                        />
                         Jadikan Semester Aktif Sekarang
                     </label>
 
@@ -134,7 +168,11 @@ function formatDate(dateStr: string) {
                             :disabled="form.processing"
                             class="flex-1 rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
                         >
-                            {{ editingId ? 'Simpan Perubahan' : 'Simpan Semester' }}
+                            {{
+                                editingId
+                                    ? 'Simpan Perubahan'
+                                    : 'Simpan Semester'
+                            }}
                         </button>
                         <button
                             v-if="editingId"
@@ -150,9 +188,13 @@ function formatDate(dateStr: string) {
 
             <!-- DAFTAR SEMESTER -->
             <div class="lg:col-span-2">
-                <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+                <div
+                    class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+                >
                     <table class="w-full text-left text-sm">
-                        <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                        <thead
+                            class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                        >
                             <tr>
                                 <th class="px-5 py-3.5">Periode</th>
                                 <th class="px-5 py-3.5">Rentang Tanggal</th>
@@ -162,14 +204,27 @@ function formatDate(dateStr: string) {
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            <tr v-for="period in periods" :key="period.id" class="hover:bg-purple-50/30">
-                                <td class="px-5 py-4 font-bold text-slate-900">{{ period.name }}</td>
-                                <td class="px-5 py-4 text-xs text-slate-600">
-                                    {{ formatDate(period.start_date) }} – {{ formatDate(period.end_date) }}
+                            <tr
+                                v-for="period in periods"
+                                :key="period.id"
+                                class="hover:bg-purple-50/30"
+                            >
+                                <td class="px-5 py-4 font-bold text-slate-900">
+                                    {{ period.name }}
                                 </td>
                                 <td class="px-5 py-4 text-xs text-slate-600">
-                                    <span class="font-bold text-slate-800">{{ period.classrooms_count }}</span> Kelas ·
-                                    <span class="font-bold text-slate-800">{{ period.students_count }}</span> Siswa
+                                    {{ formatDate(period.start_date) }} –
+                                    {{ formatDate(period.end_date) }}
+                                </td>
+                                <td class="px-5 py-4 text-xs text-slate-600">
+                                    <span class="font-bold text-slate-800">{{
+                                        period.classrooms_count
+                                    }}</span>
+                                    Kelas ·
+                                    <span class="font-bold text-slate-800">{{
+                                        period.students_count
+                                    }}</span>
+                                    Siswa
                                 </td>
                                 <td class="px-5 py-4">
                                     <span
@@ -185,8 +240,12 @@ function formatDate(dateStr: string) {
                                         Arsip
                                     </span>
                                 </td>
-                                <td class="px-5 py-4 text-right text-xs font-bold">
-                                    <div class="flex items-center justify-end gap-2">
+                                <td
+                                    class="px-5 py-4 text-right text-xs font-bold"
+                                >
+                                    <div
+                                        class="flex items-center justify-end gap-2"
+                                    >
                                         <button
                                             v-if="!period.is_active"
                                             @click="setActive(period.id)"
@@ -211,7 +270,10 @@ function formatDate(dateStr: string) {
                                 </td>
                             </tr>
                             <tr v-if="periods.length === 0">
-                                <td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">
+                                <td
+                                    colspan="5"
+                                    class="px-5 py-8 text-center text-sm text-slate-400"
+                                >
                                     Belum ada data periode semester.
                                 </td>
                             </tr>

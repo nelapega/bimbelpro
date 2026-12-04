@@ -326,10 +326,8 @@ class BimbelProSeeder extends Seeder
         $today = Carbon::today();
         foreach ($studentsK1 as $idx => $st) {
             $status = match ($idx % 4) {
-                0 => 'hadir',
-                1 => 'hadir',
                 2 => 'izin',
-                3 => 'hadir',
+                default => 'hadir',
             };
             Attendance::updateOrCreate(
                 ['classroom_id' => $kelas1->id, 'student_id' => $st->id, 'date' => $today->toDateString()],
@@ -356,7 +354,7 @@ class BimbelProSeeder extends Seeder
 
         // 9. Tagihan & Pembayaran Siswa
         foreach (Student::take(6)->get() as $idx => $st) {
-            $invNum = 'INV-202612-'.str_pad($st->id, 3, '0', STR_PAD_LEFT);
+            $invNum = 'INV-202612-'.str_pad((string) $st->id, 3, '0', STR_PAD_LEFT);
             $isPaid = $idx % 2 === 0;
 
             $inv = Invoice::updateOrCreate(
@@ -374,7 +372,7 @@ class BimbelProSeeder extends Seeder
 
             if ($isPaid) {
                 Payment::firstOrCreate(
-                    ['payment_number' => 'PAY-202612-'.str_pad($st->id, 3, '0', STR_PAD_LEFT)],
+                    ['payment_number' => 'PAY-202612-'.str_pad((string) $st->id, 3, '0', STR_PAD_LEFT)],
                     [
                         'invoice_id' => $inv->id,
                         'student_id' => $st->id,

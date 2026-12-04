@@ -27,7 +27,9 @@ class TutorDashboardController extends Controller
 
         $totalStudents = Student::whereIn('classroom_id', $classroomIds)->count();
 
-        $todayDay = Carbon::now()->locale('id')->isoFormat('dddd');
+        $today = Carbon::now();
+        $today->setLocale('id');
+        $todayDay = $today->isoFormat('dddd');
         $todaySchedules = Schedule::with('classroom')
             ->where('tutor_id', $user->id)
             ->where('day', $todayDay)
@@ -44,7 +46,7 @@ class TutorDashboardController extends Controller
             ->take(3)
             ->get();
 
-        return Inertia::render('tutor/Dashboard', [
+        return Inertia::render('Tutor/Dashboard', [
             'myClassrooms' => $myClassrooms,
             'totalStudents' => $totalStudents,
             'todaySchedules' => $todaySchedules,

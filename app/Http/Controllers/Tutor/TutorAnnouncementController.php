@@ -17,7 +17,7 @@ class TutorAnnouncementController extends Controller
             ->latest()
             ->get();
 
-        return Inertia::render('tutor/Announcements/Index', [
+        return Inertia::render('Tutor/Announcements/Index', [
             'announcements' => $announcements,
         ]);
     }

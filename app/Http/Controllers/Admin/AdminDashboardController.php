@@ -32,7 +32,9 @@ class AdminDashboardController extends Controller
             ->take(5)
             ->get();
 
-        $todayDay = Carbon::now()->locale('id')->isoFormat('dddd');
+        $today = Carbon::now();
+        $today->setLocale('id');
+        $todayDay = $today->isoFormat('dddd');
         $todaySchedules = Schedule::with('classroom', 'tutor')
             ->where('day', $todayDay)
             ->take(5)
@@ -40,7 +42,7 @@ class AdminDashboardController extends Controller
 
         $recentApplications = TutorApplication::latest()->take(5)->get();
 
-        return Inertia::render('admin/Dashboard', [
+        return Inertia::render('Admin/Dashboard', [
             'stats' => [
                 'totalStudents' => $totalStudents,
                 'totalTutors' => $totalTutors,

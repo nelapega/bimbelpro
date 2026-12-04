@@ -31,7 +31,7 @@ class ReportController extends Controller
             ->withCount('students', 'schedules', 'attendances')
             ->get();
 
-        return Inertia::render('admin/Reports/Index', [
+        return Inertia::render('Admin/Reports/Index', [
             'metrics' => [
                 'totalStudents' => $totalStudents,
                 'totalTutors' => $totalTutors,

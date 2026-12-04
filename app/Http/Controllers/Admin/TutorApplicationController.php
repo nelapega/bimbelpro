@@ -22,7 +22,7 @@ class TutorApplicationController extends Controller
             ->latest()
             ->get();
 
-        return Inertia::render('admin/TutorApplications/Index', [
+        return Inertia::render('Admin/TutorApplications/Index', [
             'applications' => $applications,
             'currentFilter' => $status ?? 'all',
             'counts' => [
@@ -60,11 +60,11 @@ class TutorApplicationController extends Controller
                     'email_verified_at' => now(),
                 ]);
 
-                $application->user_id = $newUser->id;
+                $application->user()->associate($newUser);
                 $createdAccountMessage = " Akun login tutor telah dibuat (Password awal: {$password}).";
             } else {
                 $existingUser->update(['role' => 'tutor']);
-                $application->user_id = $existingUser->id;
+                $application->user()->associate($existingUser);
                 $createdAccountMessage = ' Akun pengguna yang sudah ada diubah menjadi role Tutor.';
             }
         }

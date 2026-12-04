@@ -28,7 +28,7 @@ class PaymentController extends Controller
             ->orderBy('due_date')
             ->get();
 
-        return Inertia::render('admin/Payments/Index', [
+        return Inertia::render('Admin/Payments/Index', [
             'payments' => $payments,
             'unpaidInvoices' => $unpaidInvoices,
         ]);
@@ -45,8 +45,8 @@ class PaymentController extends Controller
             'notes' => ['nullable', 'string'],
         ]);
 
-        DB::transaction(function () use ($validated) {
-            $invoice = Invoice::findOrFail($validated['invoice_id']);
+        DB::transaction(function () use ($request, $validated) {
+            $invoice = Invoice::findOrFail($request->integer('invoice_id'));
             $payNumber = 'PAY-'.now()->format('Ym').'-'.str_pad((string) (Payment::count() + 1), 3, '0', STR_PAD_LEFT).'-'.rand(10, 99);
 
             Payment::create([

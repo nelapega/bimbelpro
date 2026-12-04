@@ -38,7 +38,7 @@ class TutorAttendanceController extends Controller
             }
         }
 
-        return Inertia::render('tutor/Attendances/Index', [
+        return Inertia::render('Tutor/Attendances/Index', [
             'myClassrooms' => $myClassrooms,
             'selectedClassroomId' => (int) $selectedClassroomId,
             'selectedDate' => $selectedDate,

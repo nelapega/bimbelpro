@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import TutorLayout from '@/layouts/TutorLayout.vue';
@@ -43,10 +42,13 @@ const statistics = [
     <Head title="Dashboard Tutor | BimbelPro" />
 
     <div class="space-y-7">
-
-        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#142B55] to-blue-700 p-6 text-white shadow-lg sm:p-8">
+        <section
+            class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#142B55] to-blue-700 p-6 text-white shadow-lg sm:p-8"
+        >
             <div class="relative z-10">
-                <span class="text-[10px] font-bold tracking-[2px] text-blue-200">
+                <span
+                    class="text-[10px] font-bold tracking-[2px] text-blue-200"
+                >
                     TUTOR DASHBOARD
                 </span>
 
@@ -95,7 +97,9 @@ const statistics = [
             </div>
         </section>
 
-        <section class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+        <section
+            class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
+        >
             <h2 class="text-sm font-extrabold text-[#172554]">
                 Jadwal Mengajar Hari Ini
             </h2>
@@ -104,7 +108,9 @@ const statistics = [
                 Agenda pembelajaran Anda.
             </p>
 
-            <div class="mt-6 flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50">
+            <div
+                class="mt-6 flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50"
+            >
                 <span class="mb-3 text-3xl text-blue-600">◷</span>
 
                 <p class="text-xs font-bold text-slate-600">
@@ -118,12 +124,16 @@ const statistics = [
         </section>
 
         <section class="grid gap-5 lg:grid-cols-2">
-            <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div
+                class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
+            >
                 <h2 class="text-sm font-extrabold text-[#172554]">
                     Kelas Saya
                 </h2>
 
-                <div class="mt-5 flex min-h-[130px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50">
+                <div
+                    class="mt-5 flex min-h-[130px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50"
+                >
                     <p class="text-xs font-bold text-slate-600">
                         Belum Ada Kelas
                     </p>
@@ -134,12 +144,16 @@ const statistics = [
                 </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+            <div
+                class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
+            >
                 <h2 class="text-sm font-extrabold text-[#172554]">
                     Pencatatan Absensi
                 </h2>
 
-                <div class="mt-5 flex min-h-[130px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50">
+                <div
+                    class="mt-5 flex min-h-[130px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50"
+                >
                     <p class="text-xs font-bold text-slate-600">
                         Belum Ada Absensi
                     </p>
@@ -151,17 +165,16 @@ const statistics = [
             </div>
         </section>
 
-        <section class="rounded-xl border border-indigo-100 bg-indigo-50/70 p-5">
-            <h3 class="text-xs font-bold text-indigo-900">
-                Informasi Tutor
-            </h3>
+        <section
+            class="rounded-xl border border-indigo-100 bg-indigo-50/70 p-5"
+        >
+            <h3 class="text-xs font-bold text-indigo-900">Informasi Tutor</h3>
 
             <p class="mt-2 text-[10px] leading-6 text-indigo-700">
                 Anda hanya dapat mengakses kelas, jadwal, siswa, dan absensi
-                yang menjadi tanggung jawab Anda. Informasi keuangan
-                dikelola oleh Admin.
+                yang menjadi tanggung jawab Anda. Informasi keuangan dikelola
+                oleh Admin.
             </p>
         </section>
-
     </div>
 </template>

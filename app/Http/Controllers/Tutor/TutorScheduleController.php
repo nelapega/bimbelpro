@@ -20,7 +20,7 @@ class TutorScheduleController extends Controller
             ->orderBy('start_time')
             ->get();
 
-        return Inertia::render('tutor/Schedules/Index', [
+        return Inertia::render('Tutor/Schedules/Index', [
             'schedules' => $schedules,
         ]);
     }

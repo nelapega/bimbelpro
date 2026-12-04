@@ -19,7 +19,7 @@ class AcademicPeriodController extends Controller
             ->orderByDesc('start_date')
             ->get();
 
-        return Inertia::render('admin/AcademicPeriods/Index', [
+        return Inertia::render('Admin/AcademicPeriods/Index', [
             'periods' => $periods,
         ]);
     }

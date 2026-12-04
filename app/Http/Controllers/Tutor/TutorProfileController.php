@@ -18,7 +18,7 @@ class TutorProfileController extends Controller
             ->orWhere('email', $user->email)
             ->first();
 
-        return Inertia::render('tutor/Profile/Index', [
+        return Inertia::render('Tutor/Profile/Index', [
             'tutor' => $user,
             'application' => $application,
         ]);

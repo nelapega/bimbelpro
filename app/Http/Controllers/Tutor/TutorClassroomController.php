@@ -19,7 +19,7 @@ class TutorClassroomController extends Controller
             ->withCount('students')
             ->get();
 
-        return Inertia::render('tutor/Classrooms/Index', [
+        return Inertia::render('Tutor/Classrooms/Index', [
             'classrooms' => $classrooms,
         ]);
     }

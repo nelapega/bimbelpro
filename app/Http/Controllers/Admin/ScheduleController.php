@@ -23,7 +23,7 @@ class ScheduleController extends Controller
         $classrooms = Classroom::where('status', 'aktif')->select('id', 'name', 'tutor_id')->get();
         $tutors = User::where('role', 'tutor')->select('id', 'name')->get();
 
-        return Inertia::render('admin/Schedules/Index', [
+        return Inertia::render('Admin/Schedules/Index', [
             'schedules' => $schedules,
             'classrooms' => $classrooms,
             'tutors' => $tutors,

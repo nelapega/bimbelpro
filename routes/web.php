@@ -1,5 +1,7 @@
+
 <?php
 
+use App\Http\Controllers\Admin\AcademicPeriodController as AdminAcademicPeriodController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AttendanceController as AdminAttendanceController;
 use App\Http\Controllers\Admin\ClassroomController as AdminClassroomController;
@@ -10,7 +12,6 @@ use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Admin\TutorApplicationController as AdminTutorApplicationController;
 use App\Http\Controllers\Admin\TutorController as AdminTutorController;
-use App\Http\Controllers\Admin\AcademicPeriodController as AdminAcademicPeriodController;
 use App\Http\Controllers\Public\TutorRegistrationController;
 use App\Http\Controllers\Tutor\TutorAnnouncementController;
 use App\Http\Controllers\Tutor\TutorAttendanceController;

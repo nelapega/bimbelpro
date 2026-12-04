@@ -19,7 +19,7 @@ class TutorController extends Controller
             ->latest()
             ->get();
 
-        return Inertia::render('admin/Tutors/Index', [
+        return Inertia::render('Admin/Tutors/Index', [
             'tutors' => $tutors,
         ]);
     }

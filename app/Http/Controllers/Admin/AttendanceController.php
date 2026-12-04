@@ -32,7 +32,7 @@ class AttendanceController extends Controller
             'alpa' => $attendances->where('status', 'alpa')->count(),
         ];
 
-        return Inertia::render('admin/Attendances/Index', [
+        return Inertia::render('Admin/Attendances/Index', [
             'attendances' => $attendances,
             'classrooms' => $classrooms,
             'selectedClassroomId' => $classroomId,

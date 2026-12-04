@@ -13,7 +13,7 @@ class EnsureUserHasRole
         Closure $next,
         string $role
     ): Response {
-        if (!$request->user() || $request->user()->role !== $role) {
+        if (! $request->user() || $request->user()->role !== $role) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 

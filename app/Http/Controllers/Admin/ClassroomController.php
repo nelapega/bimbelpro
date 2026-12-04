@@ -28,7 +28,7 @@ class ClassroomController extends Controller
             ->orderByDesc('start_date')
             ->get(['id', 'name', 'is_active']);
 
-        return Inertia::render('admin/Classrooms/Index', [
+        return Inertia::render('Admin/Classrooms/Index', [
             'classrooms' => $classrooms,
             'tutors' => $tutors,
             'academicPeriods' => $academicPeriods,

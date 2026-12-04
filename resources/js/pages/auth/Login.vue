@@ -14,7 +14,8 @@ import { request } from '@/routes/password';
 defineOptions({
     layout: {
         title: 'Masuk ke BimbelPro',
-        description: 'Gunakan akun terdaftar Anda untuk mengelola bimbingan belajar.',
+        description:
+            'Gunakan akun terdaftar Anda untuk mengelola bimbingan belajar.',
     },
 });
 
@@ -43,7 +44,6 @@ defineProps<{
         class="flex flex-col gap-6"
     >
         <div class="grid gap-5">
-
             <!-- EMAIL -->
             <div class="grid gap-2">
                 <Label for="email" class="text-xs font-bold text-slate-700">
@@ -68,7 +68,10 @@ defineProps<{
             <!-- PASSWORD -->
             <div class="grid gap-2">
                 <div class="flex items-center justify-between">
-                    <Label for="password" class="text-xs font-bold text-slate-700">
+                    <Label
+                        for="password"
+                        class="text-xs font-bold text-slate-700"
+                    >
                         Kata Sandi
                     </Label>
 
@@ -98,7 +101,10 @@ defineProps<{
             <!-- REMEMBER ME -->
             <div class="flex items-center gap-2">
                 <Checkbox id="remember" name="remember" :tabindex="3" />
-                <Label for="remember" class="cursor-pointer text-xs font-medium text-slate-500">
+                <Label
+                    for="remember"
+                    class="cursor-pointer text-xs font-medium text-slate-500"
+                >
                     Ingat saya di perangkat ini
                 </Label>
             </div>
@@ -119,8 +125,16 @@ defineProps<{
         <!-- BOTTOM INFORMATION & CALON TUTOR CTA -->
         <div class="rounded-2xl border border-purple-100 bg-purple-50/70 p-4">
             <div class="flex items-start gap-3">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-200/70 text-purple-700">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-200/70 text-purple-700"
+                >
+                    <svg
+                        class="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
                         <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
                         <path d="m9 12 2 2 4-4" />
                     </svg>
@@ -131,10 +145,14 @@ defineProps<{
                         Khusus Pengguna Terdaftar
                     </p>
                     <p class="mt-1 text-[11px] leading-5 text-purple-800/80">
-                        Akun Admin dan Tutor diterbitkan oleh sistem BimbelPro. Belum memiliki akun pengajar?
+                        Akun Admin dan Tutor diterbitkan oleh sistem BimbelPro.
+                        Belum memiliki akun pengajar?
                     </p>
                     <div class="mt-2">
-                        <Link href="/daftar-tutor" class="text-xs font-extrabold text-purple-700 hover:text-purple-900 underline">
+                        <Link
+                            href="/daftar-tutor"
+                            class="text-xs font-extrabold text-purple-700 underline hover:text-purple-900"
+                        >
                             Ajukan Pendaftaran Jadi Calon Tutor →
                         </Link>
                     </div>

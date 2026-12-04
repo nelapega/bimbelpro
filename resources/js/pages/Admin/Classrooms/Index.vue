@@ -97,11 +97,16 @@ function formatRupiah(val: number | string) {
     <AdminLayout>
         <Head title="Data Kelas" />
 
-        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div
+            class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        >
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">Data Kelas & Program Belajar</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900">
+                    Data Kelas & Program Belajar
+                </h1>
                 <p class="mt-1 text-sm text-slate-500">
-                    Atur kelas, tingkatan level, semester aktif, tarif SPP bulanan, dan penugasan Tutor.
+                    Atur kelas, tingkatan level, semester aktif, tarif SPP
+                    bulanan, dan penugasan Tutor.
                 </p>
             </div>
             <button
@@ -112,10 +117,14 @@ function formatRupiah(val: number | string) {
             </button>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div
+            class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+        >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                    <thead
+                        class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                    >
                         <tr>
                             <th class="px-5 py-3.5">Nama Kelas & Mapel</th>
                             <th class="px-5 py-3.5">Jenjang & Level</th>
@@ -127,18 +136,29 @@ function formatRupiah(val: number | string) {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="item in classrooms" :key="item.id" class="hover:bg-purple-50/30">
+                        <tr
+                            v-for="item in classrooms"
+                            :key="item.id"
+                            class="hover:bg-purple-50/30"
+                        >
                             <td class="px-5 py-4">
-                                <p class="font-bold text-slate-900">{{ item.name }}</p>
+                                <p class="font-bold text-slate-900">
+                                    {{ item.name }}
+                                </p>
                                 <p class="text-xs text-slate-500">
                                     {{ item.subject }}
-                                    <span v-if="item.academic_period" class="text-purple-700">
+                                    <span
+                                        v-if="item.academic_period"
+                                        class="text-purple-700"
+                                    >
                                         · {{ item.academic_period.name }}
                                     </span>
                                 </p>
                             </td>
                             <td class="px-5 py-4">
-                                <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                                <span
+                                    class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800"
+                                >
                                     {{ item.grade_level }}
                                 </span>
                                 <span
@@ -148,17 +168,27 @@ function formatRupiah(val: number | string) {
                                     {{ item.level }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-xs font-semibold text-slate-700">
+                            <td
+                                class="px-5 py-4 text-xs font-semibold text-slate-700"
+                            >
                                 {{ item.tutor?.name ?? 'Belum ditentukan' }}
-                                <span v-if="item.room" class="block text-[11px] font-normal text-slate-400">
+                                <span
+                                    v-if="item.room"
+                                    class="block text-[11px] font-normal text-slate-400"
+                                >
                                     {{ item.room }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-xs font-bold text-slate-900">
+                            <td
+                                class="px-5 py-4 text-xs font-bold text-slate-900"
+                            >
                                 {{ formatRupiah(item.monthly_fee) }}
                             </td>
                             <td class="px-5 py-4 text-xs text-slate-600">
-                                <span class="font-bold text-slate-900">{{ item.students_count }}</span> / {{ item.capacity }} siswa
+                                <span class="font-bold text-slate-900">{{
+                                    item.students_count
+                                }}</span>
+                                / {{ item.capacity }} siswa
                             </td>
                             <td class="px-5 py-4">
                                 <span
@@ -190,7 +220,10 @@ function formatRupiah(val: number | string) {
                             </td>
                         </tr>
                         <tr v-if="classrooms.length === 0">
-                            <td colspan="7" class="px-5 py-8 text-center text-sm text-slate-400">
+                            <td
+                                colspan="7"
+                                class="px-5 py-8 text-center text-sm text-slate-400"
+                            >
                                 Belum ada data kelas.
                             </td>
                         </tr>
@@ -200,15 +233,24 @@ function formatRupiah(val: number | string) {
         </div>
 
         <!-- MODAL FORM KELAS -->
-        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div
+            v-if="showModal"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+        >
             <div class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
                 <h2 class="mb-4 text-lg font-extrabold text-slate-900">
                     {{ editingId ? 'Edit Data Kelas' : 'Tambah Kelas Baru' }}
                 </h2>
 
-                <form @submit.prevent="submit" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <form
+                    @submit.prevent="submit"
+                    class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+                >
                     <div class="sm:col-span-2">
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Nama Kelas</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Nama Kelas</label
+                        >
                         <input
                             v-model="form.name"
                             type="text"
@@ -219,7 +261,10 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Mata Pelajaran</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Mata Pelajaran</label
+                        >
                         <input
                             v-model="form.subject"
                             type="text"
@@ -230,18 +275,34 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Periode Semester</label>
-                        <select v-model="form.academic_period_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Periode Semester</label
+                        >
+                        <select
+                            v-model="form.academic_period_id"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        >
                             <option value="">-- Pilih Semester --</option>
-                            <option v-for="p in academicPeriods" :key="p.id" :value="p.id">
+                            <option
+                                v-for="p in academicPeriods"
+                                :key="p.id"
+                                :value="p.id"
+                            >
                                 {{ p.name }} {{ p.is_active ? '(Aktif)' : '' }}
                             </option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Jenjang Pendidikan</label>
-                        <select v-model="form.grade_level" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Jenjang Pendidikan</label
+                        >
+                        <select
+                            v-model="form.grade_level"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        >
                             <option value="SD">SD</option>
                             <option value="SMP">SMP</option>
                             <option value="SMA">SMA</option>
@@ -250,7 +311,10 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Level Kelas</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Level Kelas</label
+                        >
                         <input
                             v-model="form.level"
                             type="text"
@@ -260,15 +324,30 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Tutor Penanggung Jawab</label>
-                        <select v-model="form.tutor_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Tutor Penanggung Jawab</label
+                        >
+                        <select
+                            v-model="form.tutor_id"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        >
                             <option value="">-- Pilih Tutor --</option>
-                            <option v-for="t in tutors" :key="t.id" :value="t.id">{{ t.name }}</option>
+                            <option
+                                v-for="t in tutors"
+                                :key="t.id"
+                                :value="t.id"
+                            >
+                                {{ t.name }}
+                            </option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Tarif SPP / Bulan (Rp)</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Tarif SPP / Bulan (Rp)</label
+                        >
                         <input
                             v-model="form.monthly_fee"
                             type="number"
@@ -280,7 +359,10 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Kapasitas Siswa</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Kapasitas Siswa</label
+                        >
                         <input
                             v-model="form.capacity"
                             type="number"
@@ -291,7 +373,10 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Ruang / Lokasi</label>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Ruang / Lokasi</label
+                        >
                         <input
                             v-model="form.room"
                             type="text"
@@ -301,8 +386,14 @@ function formatRupiah(val: number | string) {
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Status Kelas</label>
-                        <select v-model="form.status" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Status Kelas</label
+                        >
+                        <select
+                            v-model="form.status"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        >
                             <option value="aktif">Aktif</option>
                             <option value="nonaktif">Nonaktif</option>
                             <option value="selesai">Selesai</option>

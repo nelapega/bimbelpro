@@ -40,7 +40,7 @@ class InvoiceController extends Controller
             'unpaidCount' => Invoice::whereIn('status', ['belum_lunas', 'terlambat'])->count(),
         ];
 
-        return Inertia::render('admin/Invoices/Index', [
+        return Inertia::render('Admin/Invoices/Index', [
             'invoices' => $invoices,
             'students' => $students,
             'summary' => $summary,
@@ -90,7 +90,11 @@ class InvoiceController extends Controller
             'notes' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $monthCarbon = Carbon::createFromFormat('Y-m', $validated['billing_month'])->locale('id');
+        $monthCarbon = Carbon::createFromFormat('!Y-m', $validated['billing_month']);
+        if (! $monthCarbon instanceof Carbon) {
+            abort(422, 'Format bulan tagihan tidak valid.');
+        }
+        $monthCarbon->setLocale('id');
         $monthLabel = $monthCarbon->translatedFormat('F Y');
         $prefix = str_replace('-', '', $validated['billing_month']);
 
@@ -104,9 +108,10 @@ class InvoiceController extends Controller
 
         DB::transaction(function () use ($activeStudents, $validated, $monthLabel, $prefix, &$createdCount, &$skippedCount) {
             foreach ($activeStudents as $student) {
-                $fee = (float) ($student->classroom?->monthly_fee ?? 0);
+                $classroom = $student->classroom;
+                $fee = $classroom !== null ? (float) $classroom->monthly_fee : 0.0;
 
-                if ($fee <= 0) {
+                if ($classroom === null || $fee <= 0) {
                     $skippedCount++;
 
                     continue;
@@ -132,7 +137,7 @@ class InvoiceController extends Controller
                     'amount' => $fee,
                     'due_date' => $validated['due_date'],
                     'status' => 'belum_lunas',
-                    'notes' => $validated['notes'] ?: "Tagihan SPP Kelas {$student->classroom->name}",
+                    'notes' => $validated['notes'] ?: "Tagihan SPP Kelas {$classroom->name}",
                 ]);
 
                 $createdCount++;

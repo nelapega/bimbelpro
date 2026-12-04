@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { login } from '@/routes';
@@ -7,10 +6,15 @@ import { login } from '@/routes';
 <template>
     <Head title="Pendaftaran Tidak Tersedia | BimbelPro" />
 
-    <div class="flex min-h-screen items-center justify-center bg-[#F5F7FC] px-5 py-10">
-        <div class="w-full max-w-md rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-xl shadow-blue-100/40">
-
-            <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+    <div
+        class="flex min-h-screen items-center justify-center bg-[#F5F7FC] px-5 py-10"
+    >
+        <div
+            class="w-full max-w-md rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-xl shadow-blue-100/40"
+        >
+            <div
+                class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"
+            >
                 <svg
                     class="h-9 w-9"
                     viewBox="0 0 24 24"
@@ -28,9 +32,8 @@ import { login } from '@/routes';
             </h1>
 
             <p class="mt-4 text-sm leading-7 text-slate-500">
-                Akun BimbelPro dibuat langsung oleh Administrator.
-                Silakan hubungi pengelola bimbingan belajar untuk
-                mendapatkan akun.
+                Akun BimbelPro dibuat langsung oleh Administrator. Silakan
+                hubungi pengelola bimbingan belajar untuk mendapatkan akun.
             </p>
 
             <Link
@@ -41,8 +44,7 @@ import { login } from '@/routes';
             </Link>
 
             <p class="mt-8 text-[10px] text-slate-400">
-                © {{ new Date().getFullYear() }} BimbelPro.
-                All rights reserved.
+                © {{ new Date().getFullYear() }} BimbelPro. All rights reserved.
             </p>
         </div>
     </div>

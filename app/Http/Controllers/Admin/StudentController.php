@@ -44,7 +44,7 @@ class StudentController extends Controller
             ->orderByDesc('start_date')
             ->get(['id', 'name', 'is_active']);
 
-        return Inertia::render('admin/Students/Index', [
+        return Inertia::render('Admin/Students/Index', [
             'students' => $students,
             'classrooms' => $classrooms,
             'academicPeriods' => $academicPeriods,

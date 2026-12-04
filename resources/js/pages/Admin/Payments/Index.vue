@@ -36,7 +36,9 @@ const form = useForm({
 });
 
 function onSelectInvoice() {
-    const inv = props.unpaidInvoices.find((i) => i.id === Number(form.invoice_id));
+    const inv = props.unpaidInvoices.find(
+        (i) => i.id === Number(form.invoice_id),
+    );
     if (inv) {
         form.student_id = inv.student_id;
         form.amount = Number(inv.amount);
@@ -71,7 +73,9 @@ function formatDate(dateStr: string) {
         <Head title="Riwayat Pembayaran" />
 
         <div class="mb-6">
-            <h1 class="text-2xl font-extrabold text-slate-900">Pencatatan & Riwayat Pembayaran</h1>
+            <h1 class="text-2xl font-extrabold text-slate-900">
+                Pencatatan & Riwayat Pembayaran
+            </h1>
             <p class="mt-1 text-sm text-slate-500">
                 Catat pelunasan tagihan siswa secara penuh maupun bertahap.
             </p>
@@ -79,32 +83,74 @@ function formatDate(dateStr: string) {
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- FORM INPUT PEMBAYARAN -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
-                <h2 class="mb-4 text-base font-bold text-slate-900">Input Pembayaran Baru</h2>
+            <div
+                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+            >
+                <h2 class="mb-4 text-base font-bold text-slate-900">
+                    Input Pembayaran Baru
+                </h2>
                 <form @submit.prevent="submit" class="space-y-4">
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Pilih Tagihan Belum Lunas</label>
-                        <select v-model="form.invoice_id" @change="onSelectInvoice" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold" required>
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Pilih Tagihan Belum Lunas</label
+                        >
+                        <select
+                            v-model="form.invoice_id"
+                            @change="onSelectInvoice"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold"
+                            required
+                        >
                             <option value="">-- Pilih No. Tagihan --</option>
-                            <option v-for="inv in unpaidInvoices" :key="inv.id" :value="inv.id">
-                                {{ inv.invoice_number }} - {{ inv.student.name }} ({{ formatRupiah(inv.amount) }})
+                            <option
+                                v-for="inv in unpaidInvoices"
+                                :key="inv.id"
+                                :value="inv.id"
+                            >
+                                {{ inv.invoice_number }} -
+                                {{ inv.student.name }} ({{
+                                    formatRupiah(inv.amount)
+                                }})
                             </option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Nominal Dibayar (Rp)</label>
-                        <input v-model="form.amount" type="number" min="1000" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Nominal Dibayar (Rp)</label
+                        >
+                        <input
+                            v-model="form.amount"
+                            type="number"
+                            min="1000"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Tanggal Pembayaran</label>
-                        <input v-model="form.payment_date" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Tanggal Pembayaran</label
+                        >
+                        <input
+                            v-model="form.payment_date"
+                            type="date"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Metode</label>
-                        <select v-model="form.payment_method" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Metode</label
+                        >
+                        <select
+                            v-model="form.payment_method"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        >
                             <option value="transfer_bank">Transfer Bank</option>
                             <option value="qris">QRIS</option>
                             <option value="e_wallet">E-Wallet</option>
@@ -113,8 +159,16 @@ function formatDate(dateStr: string) {
                     </div>
 
                     <div>
-                        <label class="mb-1 block text-xs font-bold text-slate-700">Catatan</label>
-                        <input v-model="form.notes" type="text" placeholder="Keterangan bukti bayar" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+                        <label
+                            class="mb-1 block text-xs font-bold text-slate-700"
+                            >Catatan</label
+                        >
+                        <input
+                            v-model="form.notes"
+                            type="text"
+                            placeholder="Keterangan bukti bayar"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        />
                     </div>
 
                     <button
@@ -129,9 +183,13 @@ function formatDate(dateStr: string) {
 
             <!-- RIWAYAT PEMBAYARAN -->
             <div class="lg:col-span-2">
-                <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+                <div
+                    class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+                >
                     <table class="w-full text-left text-sm">
-                        <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                        <thead
+                            class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                        >
                             <tr>
                                 <th class="px-5 py-3.5">No. Kuitansi</th>
                                 <th class="px-5 py-3.5">Siswa & Tagihan</th>
@@ -140,24 +198,46 @@ function formatDate(dateStr: string) {
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            <tr v-for="pay in payments" :key="pay.id" class="hover:bg-purple-50/30">
-                                <td class="px-5 py-4 text-xs font-bold text-purple-700">{{ pay.payment_number }}</td>
+                            <tr
+                                v-for="pay in payments"
+                                :key="pay.id"
+                                class="hover:bg-purple-50/30"
+                            >
+                                <td
+                                    class="px-5 py-4 text-xs font-bold text-purple-700"
+                                >
+                                    {{ pay.payment_number }}
+                                </td>
                                 <td class="px-5 py-4">
-                                    <p class="font-bold text-slate-900">{{ pay.student.name }}</p>
-                                    <p class="text-xs text-slate-500">{{ pay.invoice.invoice_number }} · {{ pay.invoice.title }}</p>
+                                    <p class="font-bold text-slate-900">
+                                        {{ pay.student.name }}
+                                    </p>
+                                    <p class="text-xs text-slate-500">
+                                        {{ pay.invoice.invoice_number }} ·
+                                        {{ pay.invoice.title }}
+                                    </p>
                                 </td>
                                 <td class="px-5 py-4 text-xs text-slate-600">
                                     <p>{{ formatDate(pay.payment_date) }}</p>
-                                    <span class="mt-0.5 inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase">
-                                        {{ pay.payment_method.replace('_', ' ') }}
+                                    <span
+                                        class="mt-0.5 inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase"
+                                    >
+                                        {{
+                                            pay.payment_method.replace('_', ' ')
+                                        }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-4 text-right text-xs font-extrabold text-emerald-700">
+                                <td
+                                    class="px-5 py-4 text-right text-xs font-extrabold text-emerald-700"
+                                >
                                     {{ formatRupiah(pay.amount) }}
                                 </td>
                             </tr>
                             <tr v-if="payments.length === 0">
-                                <td colspan="4" class="px-5 py-8 text-center text-sm text-slate-400">
+                                <td
+                                    colspan="4"
+                                    class="px-5 py-8 text-center text-sm text-slate-400"
+                                >
                                     Belum ada riwayat pembayaran.
                                 </td>
                             </tr>
