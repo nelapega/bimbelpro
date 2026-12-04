@@ -7,6 +7,7 @@ use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -14,48 +15,57 @@ class PaymentController extends Controller
 {
     public function index(): Response
     {
-        $payments = Payment::with(['invoice', 'student'])
+        $payments = Payment::with([
+            'student:id,nis,name',
+            'invoice:id,invoice_number,title,amount,status',
+        ])
+            ->latest('payment_date')
             ->latest()
             ->get();
 
-        $unpaidInvoices = Invoice::with('student')
-            ->where('status', 'belum_lunas')
+        $unpaidInvoices = Invoice::with('student:id,nis,name')
+            ->where('status', '!=', 'lunas')
+            ->orderBy('due_date')
             ->get();
 
         return Inertia::render('admin/Payments/Index', [
             'payments' => $payments,
             'unpaidInvoices' => $unpaidInvoices,
-            'totalPaid' => (float) Payment::where('status', 'berhasil')->sum('amount'),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'invoice_id' => 'required|exists:invoices,id',
-            'amount' => 'required|numeric|min:1000',
-            'payment_date' => 'required|date',
-            'payment_method' => 'required|in:transfer_bank,qris,tunai',
-            'notes' => 'nullable|string',
+            'invoice_id' => ['required', 'exists:invoices,id'],
+            'student_id' => ['required', 'exists:students,id'],
+            'amount' => ['required', 'numeric', 'min:1000'],
+            'payment_date' => ['required', 'date'],
+            'payment_method' => ['required', 'string', 'max:50'],
+            'notes' => ['nullable', 'string'],
         ]);
 
-        $invoice = Invoice::findOrFail($validated['invoice_id']);
-        $paymentNumber = 'PAY-'.date('Ym').'-'.strtoupper(bin2hex(random_bytes(3)));
+        DB::transaction(function () use ($validated) {
+            $invoice = Invoice::findOrFail($validated['invoice_id']);
+            $payNumber = 'PAY-'.now()->format('Ym').'-'.str_pad((string) (Payment::count() + 1), 3, '0', STR_PAD_LEFT).'-'.rand(10, 99);
 
-        Payment::create([
-            'invoice_id' => $invoice->id,
-            'student_id' => $invoice->student_id,
-            'payment_number' => $paymentNumber,
-            'amount' => $validated['amount'],
-            'payment_date' => $validated['payment_date'],
-            'payment_method' => $validated['payment_method'],
-            'status' => 'berhasil',
-            'notes' => $validated['notes'],
-        ]);
+            Payment::create([
+                'payment_number' => $payNumber,
+                'invoice_id' => $invoice->id,
+                'student_id' => $invoice->student_id,
+                'amount' => $validated['amount'],
+                'payment_date' => $validated['payment_date'],
+                'payment_method' => $validated['payment_method'],
+                'status' => 'berhasil',
+                'notes' => $validated['notes'] ?? null,
+            ]);
 
-        // Perbarui status tagihan menjadi lunas
-        $invoice->update(['status' => 'lunas']);
+            $totalPaid = (float) $invoice->payments()->sum('amount');
+            if ($totalPaid >= (float) $invoice->amount) {
+                $invoice->update(['status' => 'lunas']);
+            }
+        });
 
-        return back()->with('status', "Pembayaran {$paymentNumber} berhasil dicatat dan tagihan telah dilunasi.");
+        return back()->with('status', 'Pembayaran berhasil dicatat dan status tagihan diperbarui.');
     }
 }
