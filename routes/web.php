@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Admin\TutorApplicationController as AdminTutorApplicationController;
 use App\Http\Controllers\Admin\TutorController as AdminTutorController;
+use App\Http\Controllers\Admin\AcademicPeriodController as AdminAcademicPeriodController;
 use App\Http\Controllers\Public\TutorRegistrationController;
 use App\Http\Controllers\Tutor\TutorAnnouncementController;
 use App\Http\Controllers\Tutor\TutorAttendanceController;
@@ -63,12 +64,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/pendaftaran-tutor', [AdminTutorApplicationController::class, 'index'])->name('tutor-applications.index');
         Route::post('/pendaftaran-tutor/{application}/status', [AdminTutorApplicationController::class, 'updateStatus'])->name('tutor-applications.update-status');
 
-        // 3. Data Siswa
+        // 2B. Periode Semester
+        Route::get('/semester', [AdminAcademicPeriodController::class, 'index'])->name('academic-periods.index');
+        Route::post('/semester', [AdminAcademicPeriodController::class, 'store'])->name('academic-periods.store');
+        Route::put('/semester/{academicPeriod}', [AdminAcademicPeriodController::class, 'update'])->name('academic-periods.update');
+        Route::post('/semester/{academicPeriod}/activate', [AdminAcademicPeriodController::class, 'activate'])->name('academic-periods.activate');
+        Route::delete('/semester/{academicPeriod}', [AdminAcademicPeriodController::class, 'destroy'])->name('academic-periods.destroy');
+
+        // 3. Data Siswa (+ Aktivasi Akun & Perpanjang Semester)
         Route::get('/siswa', [AdminStudentController::class, 'index'])->name('students.index');
         Route::post('/siswa', [AdminStudentController::class, 'store'])->name('students.store');
         Route::put('/siswa/{student}', [AdminStudentController::class, 'update'])->name('students.update');
+        Route::post('/siswa/{student}/akun', [AdminStudentController::class, 'createAccount'])->name('students.create-account');
+        Route::post('/siswa/{student}/perpanjang', [AdminStudentController::class, 'renewSemester'])->name('students.renew-semester');
         Route::delete('/siswa/{student}', [AdminStudentController::class, 'destroy'])->name('students.destroy');
-
         // 4. Data Tutor
         Route::get('/tutor', [AdminTutorController::class, 'index'])->name('tutors.index');
         Route::put('/tutor/{user}', [AdminTutorController::class, 'update'])->name('tutors.update');

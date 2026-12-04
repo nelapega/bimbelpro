@@ -1,140 +1,197 @@
 <script setup lang="ts">
+import AdminLayout from '@/layouts/AdminLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import AdminLayout from '@/layouts/AdminLayout.vue';
 
-defineOptions({
-    layout: AdminLayout,
-});
+interface Classroom {
+    id: number;
+    name: string;
+    subject: string;
+    grade_level: string;
+    level: string | null;
+    tutor_id: number | null;
+    academic_period_id: number | null;
+    capacity: number;
+    monthly_fee: number | string;
+    room: string | null;
+    status: string;
+    students_count: number;
+    tutor?: { id: number; name: string } | null;
+    academic_period?: { id: number; name: string; is_active: boolean } | null;
+}
 
 const props = defineProps<{
-    classrooms: Array<{
-        id: number;
-        name: string;
-        subject: string;
-        grade_level: string;
-        capacity: number;
-        room?: string | null;
-        status: string;
-        students_count: number;
-        tutor?: { id: number; name: string };
-    }>;
-    tutors: Array<{ id: number; name: string }>;
+    classrooms: Classroom[];
+    tutors: { id: number; name: string }[];
+    academicPeriods: { id: number; name: string; is_active: boolean }[];
 }>();
 
-const isModalOpen = ref(false);
-const editingClassroom = ref<any>(null);
+const showModal = ref(false);
+const editingId = ref<number | null>(null);
+
+const activePeriod = props.academicPeriods.find((p) => p.is_active);
 
 const form = useForm({
     name: '',
     subject: '',
     grade_level: 'SMA',
+    level: 'Reguler',
+    tutor_id: '' as number | string,
+    academic_period_id: (activePeriod?.id ?? '') as number | string,
     capacity: 20,
-    tutor_id: '',
+    monthly_fee: 500000,
     room: '',
     status: 'aktif',
 });
 
 function openCreate() {
-    editingClassroom.value = null;
+    editingId.value = null;
     form.reset();
-    form.status = 'aktif';
-    form.capacity = 20;
-    isModalOpen.value = true;
+    form.academic_period_id = activePeriod?.id ?? '';
+    showModal.value = true;
 }
 
-function openEdit(c: any) {
-    editingClassroom.value = c;
-    form.name = c.name;
-    form.subject = c.subject;
-    form.grade_level = c.grade_level;
-    form.capacity = c.capacity;
-    form.tutor_id = c.tutor ? String(c.tutor.id) : '';
-    form.room = c.room || '';
-    form.status = c.status;
-    isModalOpen.value = true;
+function openEdit(item: Classroom) {
+    editingId.value = item.id;
+    form.name = item.name;
+    form.subject = item.subject;
+    form.grade_level = item.grade_level;
+    form.level = item.level ?? '';
+    form.tutor_id = item.tutor_id ?? '';
+    form.academic_period_id = item.academic_period_id ?? '';
+    form.capacity = item.capacity;
+    form.monthly_fee = Number(item.monthly_fee);
+    form.room = item.room ?? '';
+    form.status = item.status;
+    showModal.value = true;
 }
 
-function submitForm() {
-    if (editingClassroom.value) {
-        form.put(`/admin/kelas/${editingClassroom.value.id}`, {
-            onSuccess: () => { isModalOpen.value = false; },
+function submit() {
+    if (editingId.value) {
+        form.put(`/admin/kelas/${editingId.value}`, {
+            onSuccess: () => (showModal.value = false),
         });
     } else {
         form.post('/admin/kelas', {
-            onSuccess: () => { isModalOpen.value = false; },
+            onSuccess: () => (showModal.value = false),
         });
     }
 }
 
-function deleteClassroom(c: any) {
-    if (confirm(`Yakin ingin menghapus kelas ${c.name}?`)) {
-        router.delete(`/admin/kelas/${c.id}`);
+function deleteItem(id: number) {
+    if (confirm('Hapus kelas ini?')) {
+        router.delete(`/admin/kelas/${id}`);
     }
+}
+
+function formatRupiah(val: number | string) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+    }).format(Number(val));
 }
 </script>
 
 <template>
-    <Head title="Data Kelas Belajar | BimbelPro" />
+    <AdminLayout>
+        <Head title="Data Kelas" />
 
-    <div class="space-y-6">
-
-        <!-- HEADER -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">Data Kelas Bimbingan Belajar</h1>
-                <p class="mt-1 text-xs text-slate-500">Atur rombongan belajar, kapasitas kelas, ruang, dan penugasan tutor pengajar.</p>
+                <h1 class="text-2xl font-extrabold text-slate-900">Data Kelas & Program Belajar</h1>
+                <p class="mt-1 text-sm text-slate-500">
+                    Atur kelas, tingkatan level, semester aktif, tarif SPP bulanan, dan penugasan Tutor.
+                </p>
             </div>
-
             <button
                 @click="openCreate"
-                class="inline-flex items-center gap-2 rounded-2xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-500/20 hover:bg-purple-700 transition"
+                class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700"
             >
-                <span>+ Buat Kelas Baru</span>
+                + Tambah Kelas Baru
             </button>
         </div>
 
-        <!-- TABLE OF CLASSROOMS -->
-        <div class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-600">
-                    <thead class="bg-purple-50/50 text-[11px] font-extrabold uppercase text-purple-900 border-b border-purple-100">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
                         <tr>
-                            <th class="px-6 py-4">Nama Kelas</th>
-                            <th class="px-6 py-4">Mata Pelajaran & Jenjang</th>
-                            <th class="px-6 py-4">Tutor Pengampu</th>
-                            <th class="px-6 py-4">Kapasitas Siswa</th>
-                            <th class="px-6 py-4">Ruang Belajar</th>
-                            <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
+                            <th class="px-5 py-3.5">Nama Kelas & Mapel</th>
+                            <th class="px-5 py-3.5">Jenjang & Level</th>
+                            <th class="px-5 py-3.5">Tutor Pengampu</th>
+                            <th class="px-5 py-3.5">Tarif / Bulan</th>
+                            <th class="px-5 py-3.5">Kapasitas</th>
+                            <th class="px-5 py-3.5">Status</th>
+                            <th class="px-5 py-3.5 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="c in classrooms" :key="c.id" class="hover:bg-purple-50/20 transition">
-                            <td class="px-6 py-4 font-extrabold text-slate-900">{{ c.name }}</td>
-                            <td class="px-6 py-4">
-                                <span class="font-bold text-purple-700">{{ c.subject }}</span>
-                                <span class="block text-[10px] text-slate-400 font-semibold">{{ c.grade_level }}</span>
+                        <tr v-for="item in classrooms" :key="item.id" class="hover:bg-purple-50/30">
+                            <td class="px-5 py-4">
+                                <p class="font-bold text-slate-900">{{ item.name }}</p>
+                                <p class="text-xs text-slate-500">
+                                    {{ item.subject }}
+                                    <span v-if="item.academic_period" class="text-purple-700">
+                                        · {{ item.academic_period.name }}
+                                    </span>
+                                </p>
                             </td>
-                            <td class="px-6 py-4 font-semibold text-slate-800">
-                                {{ c.tutor?.name ?? 'Belum Ditugaskan' }}
-                            </td>
-                            <td class="px-6 py-4">
-                                <span class="font-bold text-slate-900">{{ c.students_count }}</span> / {{ c.capacity }} Siswa
-                            </td>
-                            <td class="px-6 py-4 text-slate-600">{{ c.room ?? '—' }}</td>
-                            <td class="px-6 py-4">
-                                <span class="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold">
-                                    {{ c.status }}
+                            <td class="px-5 py-4">
+                                <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                                    {{ item.grade_level }}
+                                </span>
+                                <span
+                                    v-if="item.level"
+                                    class="ml-1.5 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700"
+                                >
+                                    {{ item.level }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right space-x-2">
-                                <button @click="openEdit(c)" class="rounded-lg bg-purple-50 px-3 py-1 font-bold text-purple-700 hover:bg-purple-100">
-                                    Edit
-                                </button>
-                                <button @click="deleteClassroom(c)" class="rounded-lg bg-rose-50 px-3 py-1 font-bold text-rose-600 hover:bg-rose-100">
-                                    Hapus
-                                </button>
+                            <td class="px-5 py-4 text-xs font-semibold text-slate-700">
+                                {{ item.tutor?.name ?? 'Belum ditentukan' }}
+                                <span v-if="item.room" class="block text-[11px] font-normal text-slate-400">
+                                    {{ item.room }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4 text-xs font-bold text-slate-900">
+                                {{ formatRupiah(item.monthly_fee) }}
+                            </td>
+                            <td class="px-5 py-4 text-xs text-slate-600">
+                                <span class="font-bold text-slate-900">{{ item.students_count }}</span> / {{ item.capacity }} siswa
+                            </td>
+                            <td class="px-5 py-4">
+                                <span
+                                    class="rounded-full px-2.5 py-1 text-xs font-bold capitalize"
+                                    :class="
+                                        item.status === 'aktif'
+                                            ? 'bg-emerald-100 text-emerald-800'
+                                            : 'bg-slate-100 text-slate-600'
+                                    "
+                                >
+                                    {{ item.status }}
+                                </span>
+                            </td>
+                            <td class="px-5 py-4 text-right text-xs font-bold">
+                                <div class="flex justify-end gap-2">
+                                    <button
+                                        @click="openEdit(item)"
+                                        class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700 hover:bg-slate-50"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        @click="deleteItem(item.id)"
+                                        class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-rose-600 hover:bg-rose-50"
+                                    >
+                                        Hapus
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="classrooms.length === 0">
+                            <td colspan="7" class="px-5 py-8 text-center text-sm text-slate-400">
+                                Belum ada data kelas.
                             </td>
                         </tr>
                     </tbody>
@@ -142,64 +199,134 @@ function deleteClassroom(c: any) {
             </div>
         </div>
 
-        <!-- MODAL CREATE/EDIT -->
-        <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-            <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                    <h2 class="text-base font-extrabold text-slate-900">
-                        {{ editingClassroom ? 'Edit Data Kelas' : 'Buat Kelas Belajar Baru' }}
-                    </h2>
-                    <button @click="isModalOpen = false" class="text-slate-400 text-xl font-bold">✕</button>
-                </div>
+        <!-- MODAL FORM KELAS -->
+        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+            <div class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
+                <h2 class="mb-4 text-lg font-extrabold text-slate-900">
+                    {{ editingId ? 'Edit Data Kelas' : 'Tambah Kelas Baru' }}
+                </h2>
 
-                <form @submit.prevent="submitForm" class="space-y-4 text-xs">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Nama Rombongan Belajar *</label>
-                        <input v-model="form.name" required type="text" placeholder="Contoh: 12 IPA Intensif SNBT" class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none" />
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Mata Pelajaran *</label>
-                            <input v-model="form.subject" required type="text" placeholder="Matematika / Fisika / dll" class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none" />
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Tingkat Pendidikan *</label>
-                            <select v-model="form.grade_level" required class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none">
-                                <option value="SD">SD</option>
-                                <option value="SMP">SMP</option>
-                                <option value="SMA">SMA</option>
-                                <option value="UTBK / Alumni">UTBK / Alumni</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Tutor Pengajar</label>
-                            <select v-model="form.tutor_id" class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none">
-                                <option value="">Pilih Tutor Pengampu</option>
-                                <option v-for="t in tutors" :key="t.id" :value="t.id">{{ t.name }}</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Kapasitas Maksimal Siswa</label>
-                            <input v-model="form.capacity" type="number" min="1" required class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none" />
-                        </div>
+                <form @submit.prevent="submit" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Nama Kelas</label>
+                        <input
+                            v-model="form.name"
+                            type="text"
+                            placeholder="Contoh: 12 IPA - UTBK SNBT Unggulan"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
                     </div>
 
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Ruangan Belajar</label>
-                        <input v-model="form.room" type="text" placeholder="Ruang Galileo / Ruang Einstein" class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none" />
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Mata Pelajaran</label>
+                        <input
+                            v-model="form.subject"
+                            type="text"
+                            placeholder="Matematika / Fisika / Bahasa Inggris"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
                     </div>
 
-                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                        <button type="button" @click="isModalOpen = false" class="rounded-xl px-4 py-2 font-bold text-slate-500">Batal</button>
-                        <button type="submit" class="rounded-xl bg-purple-600 px-5 py-2 font-bold text-white hover:bg-purple-700">Simpan Kelas</button>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Periode Semester</label>
+                        <select v-model="form.academic_period_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="">-- Pilih Semester --</option>
+                            <option v-for="p in academicPeriods" :key="p.id" :value="p.id">
+                                {{ p.name }} {{ p.is_active ? '(Aktif)' : '' }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Jenjang Pendidikan</label>
+                        <select v-model="form.grade_level" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="SD">SD</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SMA">SMA</option>
+                            <option value="UTBK">UTBK / Alumni</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Level Kelas</label>
+                        <input
+                            v-model="form.level"
+                            type="text"
+                            placeholder="Basic / Reguler / Intermediate / Intensif"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Tutor Penanggung Jawab</label>
+                        <select v-model="form.tutor_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="">-- Pilih Tutor --</option>
+                            <option v-for="t in tutors" :key="t.id" :value="t.id">{{ t.name }}</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Tarif SPP / Bulan (Rp)</label>
+                        <input
+                            v-model="form.monthly_fee"
+                            type="number"
+                            min="0"
+                            step="10000"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Kapasitas Siswa</label>
+                        <input
+                            v-model="form.capacity"
+                            type="number"
+                            min="1"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Ruang / Lokasi</label>
+                        <input
+                            v-model="form.room"
+                            type="text"
+                            placeholder="Ruang Galileo / Online Zoom"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+                        />
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Status Kelas</label>
+                        <select v-model="form.status" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                            <option value="selesai">Selesai</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-2 flex justify-end gap-2 sm:col-span-2">
+                        <button
+                            type="button"
+                            @click="showModal = false"
+                            class="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600"
+                        >
+                            Batal
+                        </button>
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-700"
+                        >
+                            Simpan Kelas
+                        </button>
                     </div>
                 </form>
             </div>
         </div>
-
-    </div>
+    </AdminLayout>
 </template>

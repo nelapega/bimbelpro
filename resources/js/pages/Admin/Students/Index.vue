@@ -1,211 +1,212 @@
 <script setup lang="ts">
+import AdminLayout from '@/layouts/AdminLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import AdminLayout from '@/layouts/AdminLayout.vue';
 
-defineOptions({
-    layout: AdminLayout,
-});
+interface Student {
+    id: number;
+    user_id: number | null;
+    classroom_id: number | null;
+    academic_period_id: number | null;
+    nis: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    grade_level: string;
+    school_origin: string | null;
+    parent_name: string | null;
+    parent_phone: string | null;
+    address: string | null;
+    status: string;
+    classroom?: { id: number; name: string; level: string | null } | null;
+    academic_period?: { id: number; name: string; is_active: boolean } | null;
+}
 
 const props = defineProps<{
-    students: Array<{
-        id: number;
-        nis: string;
-        name: string;
-        email?: string;
-        phone?: string;
-        grade_level: string;
-        school_origin?: string;
-        parent_name?: string;
-        parent_phone?: string;
-        address?: string;
-        status: string;
-        classroom?: { id: number; name: string };
-    }>;
-    classrooms: Array<{ id: number; name: string }>;
-    filters: { search?: string; classroom_id?: string };
+    students: Student[];
+    classrooms: { id: number; name: string; level: string | null; grade_level: string }[];
+    academicPeriods: { id: number; name: string; is_active: boolean }[];
+    filters: { search?: string };
 }>();
 
-const searchInput = ref(props.filters.search || '');
-const classroomFilter = ref(props.filters.classroom_id || '');
+const search = ref(props.filters.search ?? '');
+const showModal = ref(false);
+const editingId = ref<number | null>(null);
 
-const isModalOpen = ref(false);
-const editingStudent = ref<typeof props.students[0] | null>(null);
+const activeSemester = props.academicPeriods.find((p) => p.is_active);
 
 const form = useForm({
     nis: '',
     name: '',
-    classroom_id: '',
-    grade_level: 'SMA',
     email: '',
     phone: '',
+    grade_level: 'SMA',
     school_origin: '',
     parent_name: '',
     parent_phone: '',
     address: '',
+    classroom_id: '' as number | string,
+    academic_period_id: (activeSemester?.id ?? '') as number | string,
     status: 'aktif',
+    create_account: true,
 });
 
-function handleFilter() {
-    router.get('/admin/siswa', {
-        search: searchInput.value || undefined,
-        classroom_id: classroomFilter.value || undefined,
-    }, { preserveState: true });
+function handleSearch() {
+    router.get('/admin/siswa', { search: search.value }, { preserveState: true, replace: true });
 }
 
-function openCreateModal() {
-    editingStudent.value = null;
+function openCreate() {
+    editingId.value = null;
     form.reset();
-    form.status = 'aktif';
-    isModalOpen.value = true;
+    form.academic_period_id = activeSemester?.id ?? '';
+    form.create_account = true;
+    showModal.value = true;
 }
 
-function openEditModal(student: typeof props.students[0]) {
-    editingStudent.value = student;
-    form.nis = student.nis;
-    form.name = student.name;
-    form.classroom_id = student.classroom ? String(student.classroom.id) : '';
-    form.grade_level = student.grade_level;
-    form.email = student.email || '';
-    form.phone = student.phone || '';
-    form.school_origin = student.school_origin || '';
-    form.parent_name = student.parent_name || '';
-    form.parent_phone = student.parent_phone || '';
-    form.address = student.address || '';
-    form.status = student.status;
-    isModalOpen.value = true;
+function openEdit(st: Student) {
+    editingId.value = st.id;
+    form.nis = st.nis;
+    form.name = st.name;
+    form.email = st.email ?? '';
+    form.phone = st.phone ?? '';
+    form.grade_level = st.grade_level;
+    form.school_origin = st.school_origin ?? '';
+    form.parent_name = st.parent_name ?? '';
+    form.parent_phone = st.parent_phone ?? '';
+    form.address = st.address ?? '';
+    form.classroom_id = st.classroom_id ?? '';
+    form.academic_period_id = st.academic_period_id ?? '';
+    form.status = st.status;
+    showModal.value = true;
 }
 
-function closeModal() {
-    isModalOpen.value = false;
-    editingStudent.value = null;
-}
-
-function submitForm() {
-    if (editingStudent.value) {
-        form.put(`/admin/siswa/${editingStudent.value.id}`, {
-            onSuccess: () => closeModal(),
+function submit() {
+    if (editingId.value) {
+        form.put(`/admin/siswa/${editingId.value}`, {
+            onSuccess: () => (showModal.value = false),
         });
     } else {
         form.post('/admin/siswa', {
-            onSuccess: () => closeModal(),
+            onSuccess: () => (showModal.value = false),
         });
     }
 }
 
-function deleteStudent(student: typeof props.students[0]) {
-    if (confirm(`Yakin ingin menghapus siswa ${student.name}?`)) {
-        router.delete(`/admin/siswa/${student.id}`);
+function activateAccount(id: number) {
+    router.post(`/admin/siswa/${id}/akun`);
+}
+
+function renewSemester(id: number) {
+    router.post(`/admin/siswa/${id}/perpanjang`);
+}
+
+function deleteStudent(id: number) {
+    if (confirm('Hapus data siswa ini?')) {
+        router.delete(`/admin/siswa/${id}`);
     }
 }
 </script>
 
 <template>
-    <Head title="Data Siswa | BimbelPro" />
+    <AdminLayout>
+        <Head title="Data Siswa" />
 
-    <div class="space-y-6">
-
-        <!-- HEADER -->
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">
-                    Data Siswa Bimbingan Belajar
-                </h1>
-                <p class="mt-1 text-xs text-slate-500">
-                    Kelola data identitas, NIS, kelas, dan kontak wali siswa.
+                <h1 class="text-2xl font-extrabold text-slate-900">Data Siswa & Portal Akun</h1>
+                <p class="mt-1 text-sm text-slate-500">
+                    Kelola biodata siswa, kontak WA orang tua, aktivasi login portal siswa, dan perpanjangan semester.
                 </p>
             </div>
 
-            <button
-                @click="openCreateModal"
-                class="inline-flex items-center gap-2 rounded-2xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-500/20 hover:bg-purple-700 transition"
-            >
-                <span>+ Tambah Siswa Baru</span>
-            </button>
+            <div class="flex gap-2">
+                <input
+                    v-model="search"
+                    @keyup.enter="handleSearch"
+                    type="text"
+                    placeholder="Cari nama / NIS / wali..."
+                    class="rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-xs focus:border-purple-500 focus:outline-none"
+                />
+                <button
+                    @click="openCreate"
+                    class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                >
+                    + Tambah Siswa
+                </button>
+            </div>
         </div>
 
-        <!-- SEARCH & FILTER BAR -->
-        <div class="flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
-            <input
-                v-model="searchInput"
-                @keyup.enter="handleFilter"
-                type="text"
-                placeholder="Cari nama atau NIS siswa..."
-                class="h-10 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs focus:border-purple-500 focus:bg-white focus:outline-none"
-            />
-
-            <select
-                v-model="classroomFilter"
-                @change="handleFilter"
-                class="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium focus:border-purple-500 focus:outline-none"
-            >
-                <option value="">Semua Kelas</option>
-                <option v-for="c in classrooms" :key="c.id" :value="c.id">{{ c.name }}</option>
-            </select>
-
-            <button
-                @click="handleFilter"
-                class="h-10 rounded-xl bg-purple-100 px-4 text-xs font-bold text-purple-800 hover:bg-purple-200"
-            >
-                Filter
-            </button>
-        </div>
-
-        <!-- STUDENTS TABLE -->
-        <div class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs text-slate-600">
-                    <thead class="bg-purple-50/50 text-[11px] font-extrabold uppercase text-purple-900 border-b border-purple-100">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
                         <tr>
-                            <th class="px-6 py-4">NIS</th>
-                            <th class="px-6 py-4">Nama Lengkap</th>
-                            <th class="px-6 py-4">Kelas & Jenjang</th>
-                            <th class="px-6 py-4">Asal Sekolah</th>
-                            <th class="px-6 py-4">Kontak Wali</th>
-                            <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
+                            <th class="px-5 py-3.5">NIS & Nama Siswa</th>
+                            <th class="px-5 py-3.5">Kelas & Semester</th>
+                            <th class="px-5 py-3.5">Orang Tua / WA</th>
+                            <th class="px-5 py-3.5">Akun Portal</th>
+                            <th class="px-5 py-3.5 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="s in students" :key="s.id" class="hover:bg-purple-50/20 transition">
-                            <td class="px-6 py-4 font-mono font-bold text-purple-700">{{ s.nis }}</td>
-                            <td class="px-6 py-4 font-extrabold text-slate-900">{{ s.name }}</td>
-                            <td class="px-6 py-4">
-                                <span class="font-bold text-slate-800">{{ s.classroom?.name ?? 'Belum Ditentukan' }}</span>
-                                <span class="block text-[10px] text-purple-600 font-semibold">{{ s.grade_level }}</span>
+                        <tr v-for="st in students" :key="st.id" class="hover:bg-purple-50/30">
+                            <td class="px-5 py-4">
+                                <span class="text-[11px] font-bold text-purple-700">{{ st.nis }}</span>
+                                <p class="font-bold text-slate-900">{{ st.name }}</p>
+                                <p class="text-xs text-slate-500">{{ st.grade_level }} · {{ st.school_origin ?? '-' }}</p>
                             </td>
-                            <td class="px-6 py-4 text-slate-600">{{ s.school_origin ?? '—' }}</td>
-                            <td class="px-6 py-4">
-                                <p class="font-semibold text-slate-800">{{ s.parent_name ?? '—' }}</p>
-                                <p class="text-[10px] text-slate-400">{{ s.parent_phone ?? '' }}</p>
+                            <td class="px-5 py-4">
+                                <p class="text-xs font-bold text-slate-800">{{ st.classroom?.name ?? 'Belum masuk kelas' }}</p>
+                                <p class="mt-0.5 text-[11px] text-slate-500">
+                                    {{ st.academic_period?.name ?? 'Belum ada semester' }}
+                                </p>
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-5 py-4 text-xs">
+                                <p class="font-bold text-slate-800">{{ st.parent_name ?? '-' }}</p>
+                                <p class="text-emerald-700">WA: {{ st.parent_phone ?? '-' }}</p>
+                            </td>
+                            <td class="px-5 py-4">
                                 <span
-                                    class="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
-                                    :class="s.status === 'aktif' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600'"
+                                    v-if="st.user_id"
+                                    class="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800"
                                 >
-                                    {{ s.status }}
+                                    ✓ Akun Aktif
                                 </span>
+                                <button
+                                    v-else
+                                    @click="activateAccount(st.id)"
+                                    class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200"
+                                >
+                                    + Aktifkan Akun
+                                </button>
                             </td>
-                            <td class="px-6 py-4 text-right space-x-2">
-                                <button
-                                    @click="openEditModal(s)"
-                                    class="rounded-lg bg-purple-50 px-3 py-1 font-bold text-purple-700 hover:bg-purple-100"
-                                >
-                                    Edit
-                                </button>
-                                <button
-                                    @click="deleteStudent(s)"
-                                    class="rounded-lg bg-rose-50 px-3 py-1 font-bold text-rose-600 hover:bg-rose-100"
-                                >
-                                    Hapus
-                                </button>
+                            <td class="px-5 py-4 text-right text-xs font-bold">
+                                <div class="flex flex-wrap justify-end gap-1.5">
+                                    <button
+                                        v-if="activeSemester && st.academic_period_id !== activeSemester.id"
+                                        @click="renewSemester(st.id)"
+                                        class="rounded-lg bg-purple-100 px-2.5 py-1.5 text-purple-800 hover:bg-purple-200"
+                                    >
+                                        Perpanjang Smt
+                                    </button>
+                                    <button
+                                        @click="openEdit(st)"
+                                        class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-slate-700 hover:bg-slate-50"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        @click="deleteStudent(st.id)"
+                                        class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-rose-600 hover:bg-rose-50"
+                                    >
+                                        Hapus
+                                    </button>
+                                </div>
                             </td>
                         </tr>
-
                         <tr v-if="students.length === 0">
-                            <td colspan="7" class="py-12 text-center text-slate-400">
-                                Tidak ada data siswa yang sesuai pencarian.
+                            <td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">
+                                Belum ada data siswa.
                             </td>
                         </tr>
                     </tbody>
@@ -213,85 +214,101 @@ function deleteStudent(student: typeof props.students[0]) {
             </div>
         </div>
 
-        <!-- FORM MODAL (ADD / EDIT) -->
-        <div
-            v-if="isModalOpen"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
-        >
-            <div class="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <h2 class="text-lg font-extrabold text-slate-900">
-                        {{ editingStudent ? 'Edit Data Siswa' : 'Tambah Siswa Baru' }}
-                    </h2>
-                    <button @click="closeModal" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
-                </div>
+        <!-- MODAL FORM SISWA -->
+        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+            <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+                <h2 class="mb-4 text-lg font-extrabold text-slate-900">
+                    {{ editingId ? 'Edit Data Siswa' : 'Pendaftaran Siswa Baru' }}
+                </h2>
 
-                <form @submit.prevent="submitForm" class="mt-5 space-y-4 text-xs">
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nomor Induk Siswa (NIS) *</label>
-                            <input v-model="form.nis" required type="text" placeholder="BP-2026-001" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none" />
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nama Lengkap *</label>
-                            <input v-model="form.name" required type="text" placeholder="Nama siswa" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none" />
-                        </div>
+                <form @submit.prevent="submit" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">NIS (Nomor Induk Siswa)</label>
+                        <input v-model="form.nis" type="text" placeholder="BP-2026-011" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
                     </div>
 
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Pilih Kelas</label>
-                            <select v-model="form.classroom_id" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none">
-                                <option value="">Tanpa Kelas (Belum Ditempatkan)</option>
-                                <option v-for="c in classrooms" :key="c.id" :value="c.id">{{ c.name }}</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Jenjang Pendidikan *</label>
-                            <select v-model="form.grade_level" required class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none">
-                                <option value="SD">SD</option>
-                                <option value="SMP">SMP</option>
-                                <option value="SMA">SMA</option>
-                                <option value="UTBK / Alumni">UTBK / Alumni</option>
-                            </select>
-                        </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Nama Lengkap Siswa</label>
+                        <input v-model="form.name" type="text" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
                     </div>
 
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Asal Sekolah</label>
-                            <input v-model="form.school_origin" type="text" placeholder="Contoh: SMAN 1 Jakarta" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none" />
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Status Siswa *</label>
-                            <select v-model="form.status" required class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none">
-                                <option value="aktif">Aktif</option>
-                                <option value="nonaktif">Nonaktif</option>
-                                <option value="lulus">Lulus</option>
-                            </select>
-                        </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Email Siswa (Untuk Login Portal)</label>
+                        <input v-model="form.email" type="email" placeholder="nama@student.com" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
                     </div>
 
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
-                            <input v-model="form.parent_name" type="text" placeholder="Nama wali" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none" />
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">Nomor WhatsApp Wali</label>
-                            <input v-model="form.parent_phone" type="text" placeholder="0812345678" class="h-10 w-full rounded-xl border border-slate-200 px-3 text-xs focus:border-purple-500 focus:outline-none" />
-                        </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">No. HP Siswa</label>
+                        <input v-model="form.phone" type="text" placeholder="0812..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
                     </div>
 
-                    <div class="mt-6 flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
-                        <button type="button" @click="closeModal" class="rounded-xl px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-100">Batal</button>
-                        <button type="submit" class="rounded-xl bg-purple-600 px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-purple-700">
-                            {{ editingStudent ? 'Perbarui Siswa' : 'Simpan Siswa' }}
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Jenjang</label>
+                        <select v-model="form.grade_level" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="SD">SD</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SMA">SMA</option>
+                            <option value="UTBK">UTBK</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Asal Sekolah</label>
+                        <input v-model="form.school_origin" type="text" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Nama Orang Tua / Wali</label>
+                        <input v-model="form.parent_name" type="text" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">No. WhatsApp Orang Tua (Format 628...)</label>
+                        <input v-model="form.parent_phone" type="text" placeholder="628123456789" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm" required />
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Penempatan Kelas</label>
+                        <select v-model="form.classroom_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option v-for="c in classrooms" :key="c.id" :value="c.id">
+                                {{ c.name }} {{ c.level ? `(${c.level})` : '' }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Periode Semester</label>
+                        <select v-model="form.academic_period_id" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm">
+                            <option value="">-- Pilih Semester --</option>
+                            <option v-for="p in academicPeriods" :key="p.id" :value="p.id">
+                                {{ p.name }} {{ p.is_active ? '(Aktif)' : '' }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-bold text-slate-700">Alamat Lengkap</label>
+                        <textarea v-model="form.address" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"></textarea>
+                    </div>
+
+                    <div v-if="!editingId" class="sm:col-span-2">
+                        <label class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/70 p-3 text-xs font-bold text-purple-900">
+                            <input v-model="form.create_account" type="checkbox" class="rounded text-purple-600" />
+                            Sekaligus buatkan akun login Portal Siswa (Password default: siswa123)
+                        </label>
+                    </div>
+
+                    <div class="mt-2 flex justify-end gap-2 sm:col-span-2">
+                        <button type="button" @click="showModal = false" class="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-600">
+                            Batal
+                        </button>
+                        <button type="submit" :disabled="form.processing" class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-700">
+                            Simpan Data Siswa
                         </button>
                     </div>
                 </form>
             </div>
         </div>
-
-    </div>
+    </AdminLayout>
 </template>
