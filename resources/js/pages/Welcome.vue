@@ -1,666 +1,222 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { dashboard, login } from '@/routes';
 
-const features = [
-    {
-        title: 'Manajemen Data Siswa',
-        description:
-            'Kelola data identitas, NIS, jenjang kelas, kontak wali, dan riwayat belajar siswa secara rapi.',
-        icon: '♙',
-        color: 'from-purple-500 to-indigo-600',
-    },
-    {
-        title: 'Seleksi & Akun Tutor',
-        description:
-            'Alur pendaftaran calon tutor terpadu dengan peninjauan berkas, seleksi, dan aktivasi akun otomatis.',
-        icon: '♧',
-        color: 'from-purple-600 to-fuchsia-600',
-    },
-    {
-        title: 'Presensi Digital Terintegrasi',
-        description:
-            'Tutor dapat mencatat kehadiran Hadir, Izin, Sakit, atau Alpa langsung per kelas secara realtime.',
-        icon: '✓',
-        color: 'from-indigo-500 to-purple-600',
-    },
-    {
-        title: 'Kelas & Jadwal Belajar',
-        description:
-            'Pengaturan kapasitas ruangan, pembagian mata pelajaran, penugasan tutor, dan jadwal mingguan terstruktur.',
-        icon: '◷',
-        color: 'from-purple-500 to-pink-500',
-    },
-    {
-        title: 'Administrasi & Tagihan SPP',
-        description:
-            'Pembuatan invoice otomatis, pelacakan tagihan jatuh tempo, dan validasi riwayat pembayaran.',
-        icon: 'Rp',
-        color: 'from-purple-600 to-violet-700',
-    },
-    {
-        title: 'Laporan & Rekap Komprehensif',
-        description:
-            'Pantau pertumbuhan siswa, rekapitulasi absensi kelas, dan laporan keuangan bimbel dalam satu tempat.',
-        icon: '▥',
-        color: 'from-violet-600 to-purple-800',
-    },
-];
+interface TutorItem {
+    id: number;
+    name: string;
+    email: string;
+    avatar: string | null;
+    tutor_application?: {
+        education: string;
+        subject_specialization: string;
+        experience_years: string;
+    } | null;
+    classrooms: {
+        id: number;
+        name: string;
+        subject: string;
+        level: string | null;
+    }[];
+}
 
-const stats = [
-    { value: '1.200+', label: 'Siswa Berprestasi' },
-    { value: '50+', label: 'Tutor Ahli & Berlisensi' },
-    { value: '98.4%', label: 'Tingkat Kelulusan Ujian' },
-    { value: '15+', label: 'Kelas Aktif Unggulan' },
-];
+interface ClassroomItem {
+    id: number;
+    name: string;
+    subject: string;
+    grade_level: string;
+    level: string | null;
+    capacity: number;
+    monthly_fee: number | string;
+    room: string | null;
+    students_count: number;
+    tutor?: {
+        id: number;
+        name: string;
+        avatar: string | null;
+    } | null;
+    schedules: {
+        id: number;
+        day: string;
+        start_time: string;
+        end_time: string;
+    }[];
+}
 
-const sampleClasses = [
-    {
-        title: '12 SMA Intensif UTBK SNBT',
-        category: 'Matematika & TPS',
-        tutor: 'Rian Hidayat, S.Pd.',
-        badge: 'Program Favorit',
-        rating: '4.9 (148 ulasan)',
-        sessions: '16 Sesi Belajar',
-    },
-    {
-        title: '11 SMA Fisika Master Class',
-        category: 'Fisika & Olimpiade',
-        tutor: 'Sarah Azzahra, M.Si.',
-        badge: 'Persiapan Juara',
-        rating: '4.9 (96 ulasan)',
-        sessions: '14 Sesi Belajar',
-    },
-    {
-        title: '9 SMP Sukses Asesmen Nasional',
-        category: 'Matematika & Sains',
-        tutor: 'Dimas Pratama, S.Si.',
-        badge: 'Reguler Juara',
-        rating: '4.8 (112 ulasan)',
-        sessions: '12 Sesi Belajar',
-    },
-];
+defineProps<{
+    tutors: TutorItem[];
+    classrooms: ClassroomItem[];
+    stats: {
+        activeStudents: number;
+        activeTutors: number;
+        activeClassrooms: number;
+    };
+}>();
+
+function getInitials(name: string) {
+    return name
+        .trim()
+        .split(' ')
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase())
+        .join('');
+}
+
+function formatRupiah(val: number | string) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+    }).format(Number(val));
+}
 </script>
 
 <template>
-    <Head title="BimbelPro - Sistem Terpadu Manajemen Bimbingan Belajar">
-        <meta
-            name="description"
-            content="BimbelPro mempermudah pengelolaan bimbel: manajemen siswa, jadwal, presensi tutor, administrasi keuangan, dan seleksi pengajar profesional."
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossorigin="anonymous"
-        />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
-        />
-    </Head>
+    <Head title="BimbelPro - Bimbingan Belajar Terpadu & Terarah" />
 
-    <div
-        class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-500 selection:text-white"
-    >
-        <!-- LIQUID GLASS FLOATING NAVBAR -->
-        <header class="fixed inset-x-0 top-3 z-50 px-4 sm:px-6 lg:px-8">
-            <nav
-                class="mx-auto flex h-[68px] max-w-7xl items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-5 shadow-lg shadow-purple-500/5 backdrop-blur-xl transition hover:border-purple-200/70 sm:px-7"
-            >
-                <!-- BRAND LOGO -->
+    <div class="min-h-screen bg-[#FAF8FF] text-slate-800 selection:bg-purple-600 selection:text-white">
+        <!-- NAVBAR -->
+        <header class="sticky top-0 z-40 border-b border-purple-100 bg-white/90 backdrop-blur-md">
+            <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 <Link href="/" class="flex items-center gap-3">
-                    <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25"
-                    >
-                        <svg
-                            class="h-6 w-6"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#260645] text-white shadow-md">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="m2 10 10-6 10 6-10 6-10-6Z" />
                             <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
-                            <path d="M22 10v6" />
                         </svg>
                     </div>
-
-                    <div class="leading-tight">
-                        <span
-                            class="text-xl font-extrabold tracking-tight text-slate-900"
-                        >
-                            Bimbel<span
-                                class="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent"
-                                >Pro</span
-                            >
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">
+                            Bimbel<span class="text-purple-600">Pro</span>
                         </span>
-                        <span
-                            class="block text-[8px] font-bold tracking-[2px] text-purple-700/80"
-                        >
-                            LEARNING ECOSYSTEM
+                        <span class="block text-[9px] font-bold tracking-[2px] text-purple-700 uppercase">
+                            Learning Ecosystem
                         </span>
                     </div>
                 </Link>
 
-                <!-- NAVIGATION LINKS -->
-                <div
-                    class="hidden items-center gap-8 text-[13px] font-semibold text-slate-600 md:flex"
-                >
-                    <a href="#beranda" class="transition hover:text-purple-600"
-                        >Beranda</a
-                    >
-                    <a href="#fitur" class="transition hover:text-purple-600"
-                        >Fitur Sistem</a
-                    >
-                    <a
-                        href="#seleksi-tutor"
-                        class="transition hover:text-purple-600"
-                        >Alur Penerimaan</a
-                    >
-                    <Link
-                        href="/informasi-pendaftaran"
-                        class="transition hover:text-purple-600"
-                    >
-                        Cek Status Calon Tutor
+                <nav class="hidden items-center gap-7 text-xs font-bold text-slate-600 md:flex">
+                    <a href="#beranda" class="transition hover:text-purple-700">Beranda</a>
+                    <a href="#program-kelas" class="transition hover:text-purple-700">Program & Biaya</a>
+                    <a href="#daftar-tutor" class="transition hover:text-purple-700">Tenaga Pengajar</a>
+                    <Link href="/cek-pendaftaran-siswa" class="transition hover:text-purple-700">
+                        Cek Status Siswa
                     </Link>
-                </div>
-
-                <!-- ACTIONS -->
-                <div class="flex items-center gap-3">
-                    <Link
-                        href="/daftar-tutor"
-                        class="hidden rounded-xl border border-purple-200/80 bg-purple-50/80 px-4 py-2 text-xs font-bold text-purple-700 backdrop-blur-md transition hover:bg-purple-100 hover:text-purple-800 sm:inline-flex"
-                    >
-                        Daftar Jadi Tutor
+                    <Link href="/informasi-pendaftaran/cek" class="transition hover:text-purple-700">
+                        Cek Status Tutor
                     </Link>
+                </nav>
 
+                <div class="flex items-center gap-2.5">
+                    <Link
+                        href="/daftar-siswa"
+                        class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700"
+                    >
+                        Daftar Bimbel
+                    </Link>
                     <Link
                         v-if="$page.props.auth?.user"
-                        :href="dashboard()"
-                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-purple-500/25 transition hover:brightness-110"
+                        href="/dashboard"
+                        class="rounded-xl border border-purple-200 bg-purple-50 px-4 py-2.5 text-xs font-bold text-purple-900 transition hover:bg-purple-100"
                     >
-                        <span>Dashboard</span>
-                        <span class="text-xs">→</span>
+                        Dashboard →
                     </Link>
-
                     <Link
                         v-else
-                        :href="login()"
-                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-purple-500/25 transition hover:brightness-110"
+                        href="/login"
+                        class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 transition hover:bg-slate-50"
                     >
-                        <span>Masuk</span>
-                        <span class="text-xs">→</span>
+                        Masuk →
                     </Link>
                 </div>
-            </nav>
+            </div>
         </header>
 
-        <!-- HERO SECTION (CourseHub Style with Purple Lavender Accent) -->
-        <section
-            id="beranda"
-            class="relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-32"
-        >
-            <!-- AMBIENT PURPLE GLOWS -->
-            <div
-                class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-b from-purple-200/50 via-indigo-100/30 to-transparent blur-3xl"
-            ></div>
-            <div
-                class="pointer-events-none absolute top-1/4 -right-40 -z-10 h-96 w-96 rounded-full bg-purple-300/30 blur-3xl"
-            ></div>
-            <div
-                class="pointer-events-none absolute top-1/2 -left-40 -z-10 h-96 w-96 rounded-full bg-fuchsia-200/25 blur-3xl"
-            ></div>
-
-            <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                    <!-- HERO COPY -->
+        <!-- HERO SECTION -->
+        <section id="beranda" class="relative overflow-hidden border-b border-purple-100 bg-white py-16 sm:py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                     <div class="lg:col-span-7">
-                        <div
-                            class="mb-5 inline-flex items-center gap-2 rounded-full border border-purple-200/70 bg-purple-100/70 px-4 py-1.5 shadow-sm backdrop-blur-md"
-                        >
-                            <span
-                                class="flex h-2 w-2 animate-pulse rounded-full bg-purple-600"
-                            ></span>
-                            <span
-                                class="text-[11px] font-bold tracking-[1.5px] text-purple-800"
-                            >
-                                MODERN BIMBEL MANAGEMENT PLATFORM
-                            </span>
-                        </div>
+                        <span class="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1.5 text-xs font-bold text-purple-800">
+                            <span class="h-2 w-2 rounded-full bg-purple-600"></span>
+                            Penerimaan Siswa Baru Semester Aktif Dibuka
+                        </span>
 
-                        <h1
-                            class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl lg:leading-[1.15]"
-                        >
-                            Kelola Bimbel Modern,
-                            <span
-                                class="block bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-800 bg-clip-text text-transparent"
-                            >
-                                Wujudkan Masa Depan Juara.
-                            </span>
+                        <h1 class="mt-5 text-4xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                            Belajar Lebih Terarah Bersama
+                            <span class="text-purple-600">Tutor Berpengalaman.</span>
                         </h1>
 
-                        <p
-                            class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
-                        >
-                            BimbelPro membantu pengelola bimbingan belajar
-                            mengatur data siswa, presensi digital, jadwal
-                            belajar, administrasi pembayaran, dan penerimaan
-                            tutor pengajar berkualitas dalam satu sistem
-                            terintegrasi.
+                        <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+                            BimbelPro menghadirkan pendampingan belajar terstruktur untuk jenjang SD, SMP, SMA, hingga persiapan UTBK SNBT—dilengkapi portal materi digital, pemantauan absensi, dan laporan tagihan transparan untuk orang tua.
                         </p>
 
-                        <!-- CTA BUTTONS -->
-                        <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <div class="mt-8 flex flex-wrap items-center gap-3.5">
                             <Link
-                                href="/daftar-tutor"
-                                class="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 px-7 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-purple-500/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-purple-500/35"
+                                href="/daftar-siswa"
+                                class="rounded-xl bg-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-purple-700"
                             >
-                                <span>Daftar Jadi Calon Tutor</span>
-                                <span class="text-lg">→</span>
+                                Daftar Les Sekarang →
                             </Link>
-
-                            <Link
-                                href="/informasi-pendaftaran"
-                                class="inline-flex items-center gap-2 rounded-2xl border border-purple-200/80 bg-white/80 px-6 py-3.5 text-sm font-bold text-purple-900 shadow-sm backdrop-blur-md transition hover:border-purple-300 hover:bg-purple-50"
+                            <a
+                                href="#daftar-tutor"
+                                class="rounded-xl border border-purple-200 bg-purple-50/70 px-6 py-3.5 text-sm font-bold text-purple-900 transition hover:bg-purple-100"
                             >
-                                <span>Alur & Cek Pendaftaran</span>
-                            </Link>
+                                Kenali Tutor Kami
+                            </a>
                         </div>
 
-                        <!-- STATS BADGES (CourseHub Style) -->
-                        <div
-                            class="mt-12 grid grid-cols-2 gap-6 border-t border-purple-100/80 pt-8 sm:grid-cols-4"
-                        >
-                            <div v-for="stat in stats" :key="stat.label">
-                                <p
-                                    class="text-2xl font-extrabold tracking-tight text-purple-950 sm:text-3xl"
-                                >
-                                    {{ stat.value }}
+                        <!-- STATISTIK -->
+                        <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-100 pt-8 sm:max-w-lg">
+                            <div>
+                                <p class="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                                    {{ stats.activeStudents > 0 ? stats.activeStudents + '+' : '120+' }}
                                 </p>
-                                <p
-                                    class="mt-1 text-xs font-semibold text-slate-500"
-                                >
-                                    {{ stat.label }}
+                                <p class="mt-0.5 text-xs font-semibold text-slate-500">Siswa Aktif Belajar</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-extrabold text-purple-700 sm:text-3xl">
+                                    {{ stats.activeTutors > 0 ? stats.activeTutors + '+' : '15+' }}
                                 </p>
+                                <p class="mt-0.5 text-xs font-semibold text-slate-500">Tutor Terverifikasi</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-extrabold text-indigo-600 sm:text-3xl">
+                                    {{ stats.activeClassrooms }}
+                                </p>
+                                <p class="mt-0.5 text-xs font-semibold text-slate-500">Program Kelas Aktif</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- HERO VISUAL (Card Preview CourseHub Style) -->
-                    <div class="relative lg:col-span-5">
-                        <div class="relative mx-auto max-w-md lg:max-w-none">
-                            <!-- GLASS CARD HIGHLIGHT -->
-                            <div
-                                class="relative rounded-3xl border border-white/80 bg-white/80 p-6 shadow-2xl shadow-purple-500/10 backdrop-blur-xl sm:p-8"
-                            >
-                                <!-- CARD HEADER BADGE -->
-                                <div
-                                    class="flex items-center justify-between border-b border-purple-50 pb-5"
-                                >
-                                    <div class="flex items-center gap-3">
-                                        <div
-                                            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-100 text-purple-700"
-                                        >
-                                            ▤
-                                        </div>
-                                        <div>
-                                            <p
-                                                class="text-[10px] font-bold tracking-wider text-purple-600 uppercase"
-                                            >
-                                                Kelas Aktif
-                                            </p>
-                                            <h3
-                                                class="text-base font-extrabold text-slate-900"
-                                            >
-                                                12 IPA UTBK SNBT
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-600"
-                                    >
-                                        ● Berlangsung
-                                    </span>
-                                </div>
-
-                                <!-- TUTOR PROFILE CHIP -->
-                                <div
-                                    class="mt-5 flex items-center justify-between rounded-2xl bg-purple-50/60 p-4"
-                                >
-                                    <div class="flex items-center gap-3">
-                                        <div
-                                            class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600 text-sm font-bold text-white"
-                                        >
-                                            RH
-                                        </div>
-                                        <div>
-                                            <p
-                                                class="text-xs font-bold text-slate-800"
-                                            >
-                                                Rian Hidayat, S.Pd.
-                                            </p>
-                                            <p
-                                                class="text-[11px] font-medium text-purple-600"
-                                            >
-                                                Tutor Matematika & TPS
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="text-xs font-bold text-slate-700"
-                                        >15:30 - 17:00</span
-                                    >
-                                </div>
-
-                                <!-- ATTENDANCE STATS PREVIEW -->
-                                <div class="mt-5 space-y-3">
-                                    <div
-                                        class="flex items-center justify-between text-xs font-bold"
-                                    >
-                                        <span class="text-slate-600"
-                                            >Presensi Kehadiran Siswa</span
-                                        >
-                                        <span class="text-purple-700"
-                                            >95% Hadir</span
-                                        >
-                                    </div>
-                                    <div
-                                        class="h-2.5 w-full overflow-hidden rounded-full bg-purple-100"
-                                    >
-                                        <div
-                                            class="h-full rounded-full bg-gradient-to-r from-purple-500 to-indigo-600"
-                                            style="width: 95%"
-                                        ></div>
-                                    </div>
-                                </div>
-
-                                <!-- FLOATING ACCENT PILL 1 -->
-                                <div
-                                    class="mt-6 flex items-center justify-between rounded-xl border border-purple-100 bg-white p-3.5 shadow-sm"
-                                >
-                                    <div class="flex items-center gap-2.5">
-                                        <span
-                                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-xs font-bold text-emerald-700"
-                                            >✓</span
-                                        >
-                                        <p
-                                            class="text-xs font-bold text-slate-700"
-                                        >
-                                            Seleksi Calon Tutor
-                                        </p>
-                                    </div>
-                                    <span
-                                        class="rounded-lg bg-purple-100/80 px-2.5 py-1 text-[10px] font-bold text-purple-700"
-                                    >
-                                        Sistem Seleksi Aktif
-                                    </span>
-                                </div>
-
-                                <!-- FLOATING ACCENT PILL 2 -->
-                                <div
-                                    class="mt-3 flex items-center justify-between rounded-xl border border-purple-100 bg-white p-3.5 shadow-sm"
-                                >
-                                    <div class="flex items-center gap-2.5">
-                                        <span
-                                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700"
-                                            >Rp</span
-                                        >
-                                        <p
-                                            class="text-xs font-bold text-slate-700"
-                                        >
-                                            Manajemen Tagihan SPP
-                                        </p>
-                                    </div>
-                                    <span
-                                        class="text-xs font-bold text-emerald-600"
-                                        >Lunas Otomatis</span
-                                    >
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TOP FEATURES GRID (Inspired by CourseHub "Explore Top Categories") -->
-        <section id="fitur" class="py-20 lg:py-24">
-            <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div class="text-center">
-                    <p
-                        class="text-xs font-bold tracking-[2px] text-purple-600 uppercase"
-                    >
-                        FITUR UTAMA BIMBELPRO
-                    </p>
-                    <h2
-                        class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
-                    >
-                        Semua Kebutuhan Bimbingan Belajar, Dalam Satu Platform
-                    </h2>
-                    <p
-                        class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base"
-                    >
-                        Dirancang khusus untuk institusi bimbel, mempermudah
-                        koordinasi antara Administrator, Tutor Pengajar, dan
-                        Siswa.
-                    </p>
-                </div>
-
-                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <div
-                        v-for="feature in features"
-                        :key="feature.title"
-                        class="group relative rounded-3xl border border-purple-100/80 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-purple-200 hover:shadow-xl hover:shadow-purple-500/10"
-                    >
-                        <div
-                            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-2xl text-white shadow-md"
-                            :class="feature.color"
-                        >
-                            {{ feature.icon }}
-                        </div>
-
-                        <h3
-                            class="mt-6 text-lg font-extrabold text-slate-900 transition group-hover:text-purple-700"
-                        >
-                            {{ feature.title }}
-                        </h3>
-
-                        <p
-                            class="mt-3 text-xs leading-6 text-slate-500 sm:text-sm"
-                        >
-                            {{ feature.description }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SPECIAL FEATURE: SISTEM PENERIMAAN TUTOR (The Differentiator Feature) -->
-        <section id="seleksi-tutor" class="relative py-20 lg:py-24">
-            <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div
-                    class="overflow-hidden rounded-3xl border border-purple-200/70 bg-gradient-to-br from-purple-900 via-indigo-900 to-purple-950 p-8 text-white shadow-2xl sm:p-12 lg:p-16"
-                >
-                    <div class="grid items-center gap-10 lg:grid-cols-12">
-                        <div class="lg:col-span-7">
-                            <span
-                                class="rounded-full bg-purple-500/30 px-3.5 py-1.5 text-[10px] font-bold tracking-[2px] text-purple-200 uppercase"
-                            >
-                                FITUR PEMBEDA BIMBELPRO
+                    <!-- KARTU KEUNGGULAN EKOSISTEM -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-[#260645] p-7 text-white shadow-xl">
+                            <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-purple-200 uppercase">
+                                Keunggulan BimbelPro
                             </span>
-
-                            <h2
-                                class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl"
-                            >
-                                Sistem Penerimaan & Seleksi Calon Tutor
-                                Terstruktur
+                            <h2 class="mt-4 text-xl font-extrabold">
+                                Satu Portal untuk Siswa, Tutor & Orang Tua
                             </h2>
 
-                            <p
-                                class="mt-4 text-sm leading-relaxed text-purple-100/80 sm:text-base"
-                            >
-                                Calon tutor yang mendaftar tidak otomatis
-                                menjadi pengguna aktif. Data tersimpan sebagai
-                                calon dan melalui proses peninjauan berkas serta
-                                wawancara oleh Admin. Setelah disetujui, sistem
-                                secara otomatis menerbitkan akun login tutor.
-                            </p>
-
-                            <!-- 4 STEP PIPELINE -->
-                            <div
-                                class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4"
-                            >
-                                <div
-                                    class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-                                >
-                                    <span
-                                        class="text-xs font-bold text-purple-300"
-                                        >Tahap 1</span
-                                    >
-                                    <p
-                                        class="mt-1 text-sm font-extrabold text-white"
-                                    >
-                                        Pendaftaran
-                                    </p>
-                                    <p
-                                        class="mt-1 text-[11px] text-purple-200/70"
-                                    >
-                                        Pengisian biodata & portofolio
+                            <div class="mt-6 space-y-4">
+                                <div class="rounded-2xl bg-white/10 p-4">
+                                    <p class="text-sm font-bold text-white">📚 Modul & Video Materi Terarsip</p>
+                                    <p class="mt-1 text-xs leading-relaxed text-purple-200">
+                                        Siswa dapat mengunduh rangkuman PDF dan menonton ulang rekaman pembahasan materi kapan saja.
                                     </p>
                                 </div>
-
-                                <div
-                                    class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-                                >
-                                    <span
-                                        class="text-xs font-bold text-purple-300"
-                                        >Tahap 2</span
-                                    >
-                                    <p
-                                        class="mt-1 text-sm font-extrabold text-white"
-                                    >
-                                        Peninjauan
-                                    </p>
-                                    <p
-                                        class="mt-1 text-[11px] text-purple-200/70"
-                                    >
-                                        Admin meninjau berkas
+                                <div class="rounded-2xl bg-white/10 p-4">
+                                    <p class="text-sm font-bold text-white">✓ Jurnal Kehadiran Real-Time</p>
+                                    <p class="mt-1 text-xs leading-relaxed text-purple-200">
+                                        Setiap pertemuan tercatat rapi lengkap dengan ringkasan topik yang dipelajari hari itu.
                                     </p>
                                 </div>
-
-                                <div
-                                    class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-                                >
-                                    <span
-                                        class="text-xs font-bold text-purple-300"
-                                        >Tahap 3</span
-                                    >
-                                    <p
-                                        class="mt-1 text-sm font-extrabold text-white"
-                                    >
-                                        Seleksi
-                                    </p>
-                                    <p
-                                        class="mt-1 text-[11px] text-purple-200/70"
-                                    >
-                                        Microteaching & wawancara
+                                <div class="rounded-2xl bg-white/10 p-4">
+                                    <p class="text-sm font-bold text-white">💬 Notifikasi Tagihan ke WhatsApp Wali</p>
+                                    <p class="mt-1 text-xs leading-relaxed text-purple-200">
+                                        Rincian SPP bulanan dikirimkan langsung dan transparan kepada orang tua murid.
                                     </p>
                                 </div>
-
-                                <div
-                                    class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-                                >
-                                    <span
-                                        class="text-xs font-bold text-purple-300"
-                                        >Tahap 4</span
-                                    >
-                                    <p
-                                        class="mt-1 text-sm font-extrabold text-white"
-                                    >
-                                        Aktivasi Akun
-                                    </p>
-                                    <p
-                                        class="mt-1 text-[11px] text-purple-200/70"
-                                    >
-                                        Akun tutor siap digunakan
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="mt-8 flex flex-wrap items-center gap-4">
-                                <Link
-                                    href="/daftar-tutor"
-                                    class="rounded-xl bg-white px-6 py-3 text-xs font-extrabold text-purple-900 shadow-lg transition hover:bg-purple-50"
-                                >
-                                    Daftar Sekarang →
-                                </Link>
-                                <Link
-                                    href="/informasi-pendaftaran"
-                                    class="rounded-xl border border-white/30 px-6 py-3 text-xs font-bold text-white transition hover:bg-white/10"
-                                >
-                                    Cek Status Pengajuan
-                                </Link>
-                            </div>
-                        </div>
-
-                        <!-- STATUS BADGE SHOWCASE -->
-                        <div class="space-y-3 lg:col-span-5">
-                            <div
-                                class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
-                            >
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="text-xs font-bold text-purple-200"
-                                        >Status 1</span
-                                    >
-                                    <span
-                                        class="rounded-full bg-amber-400/20 px-3 py-1 text-[10px] font-bold text-amber-300"
-                                        >Menunggu</span
-                                    >
-                                </div>
-                                <p class="mt-2 text-xs text-purple-100/70">
-                                    Berkas baru masuk dan menunggu antrean
-                                    pemeriksaan Admin.
-                                </p>
-                            </div>
-
-                            <div
-                                class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
-                            >
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="text-xs font-bold text-purple-200"
-                                        >Status 2</span
-                                    >
-                                    <span
-                                        class="rounded-full bg-blue-400/20 px-3 py-1 text-[10px] font-bold text-blue-300"
-                                        >Sedang Ditinjau</span
-                                    >
-                                </div>
-                                <p class="mt-2 text-xs text-purple-100/70">
-                                    Admin sedang memverifikasi kualifikasi atau
-                                    menjadwalkan wawancara.
-                                </p>
-                            </div>
-
-                            <div
-                                class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md"
-                            >
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="text-xs font-bold text-purple-200"
-                                        >Status 3</span
-                                    >
-                                    <span
-                                        class="rounded-full bg-emerald-400/20 px-3 py-1 text-[10px] font-bold text-emerald-300"
-                                        >Diterima</span
-                                    >
-                                </div>
-                                <p class="mt-2 text-xs text-purple-100/70">
-                                    Lolos seleksi! Akun Tutor dibuat dan
-                                    diaktifkan otomatis ke portal.
-                                </p>
                             </div>
                         </div>
                     </div>
@@ -668,72 +224,271 @@ const sampleClasses = [
             </div>
         </section>
 
-        <!-- POPULAR CLASSES SECTION (CourseHub Style) -->
-        <section class="py-20">
-            <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div
-                    class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-                >
+        <!-- PROGRAM KELAS & BIAYA -->
+        <section id="program-kelas" class="py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <p
-                            class="text-xs font-bold tracking-[2px] text-purple-600 uppercase"
-                        >
-                            PROGRAM & KELAS TERFAVORIT
-                        </p>
-                        <h2 class="mt-2 text-3xl font-extrabold text-slate-900">
-                            Kelas Unggulan BimbelPro
+                        <span class="text-xs font-extrabold tracking-wider text-purple-700 uppercase">
+                            Pilihan Program Belajar
+                        </span>
+                        <h2 class="mt-1 text-3xl font-extrabold text-slate-900">
+                            Kelas Aktif & Biaya Bulanan
                         </h2>
+                        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+                            Pilih program belajar yang sesuai dengan jenjang pendidikan dan target akademik Anda.
+                        </p>
                     </div>
                     <Link
-                        href="/login"
-                        class="text-xs font-bold text-purple-600 hover:text-purple-800"
+                        href="/cek-pendaftaran-siswa"
+                        class="text-xs font-extrabold text-purple-700 hover:underline"
                     >
-                        Masuk ke Dashboard Sistem →
+                        Sudah mendaftar? Cek status pendaftaran →
                     </Link>
                 </div>
 
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div v-if="classrooms.length > 0" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     <div
-                        v-for="item in sampleClasses"
-                        :key="item.title"
-                        class="overflow-hidden rounded-3xl border border-purple-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10"
+                        v-for="cls in classrooms"
+                        :key="cls.id"
+                        class="flex flex-col justify-between rounded-2xl border border-purple-100 bg-white p-6 shadow-sm transition hover:border-purple-300"
                     >
-                        <div class="flex items-center justify-between">
-                            <span
-                                class="rounded-full bg-purple-100 px-3 py-1 text-[10px] font-bold text-purple-700"
-                            >
-                                {{ item.badge }}
-                            </span>
-                            <span class="text-xs font-bold text-amber-500"
-                                >★ {{ item.rating }}</span
-                            >
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-extrabold text-purple-800">
+                                        {{ cls.grade_level }}
+                                    </span>
+                                    <span
+                                        v-if="cls.level"
+                                        class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700"
+                                    >
+                                        {{ cls.level }}
+                                    </span>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">
+                                    Sisa {{ Math.max(cls.capacity - cls.students_count, 0) }} kursi
+                                </span>
+                            </div>
+
+                            <h3 class="mt-3 text-lg font-extrabold text-slate-900">{{ cls.name }}</h3>
+                            <p class="text-xs font-semibold text-purple-700">Mapel: {{ cls.subject }}</p>
+
+                            <!-- TUTOR PENGAMPU -->
+                            <div v-if="cls.tutor" class="mt-4 flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5">
+                                <div class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-purple-600 text-xs font-bold text-white">
+                                    <img
+                                        v-if="cls.tutor.avatar"
+                                        :src="`/storage/${cls.tutor.avatar}`"
+                                        :alt="cls.tutor.name"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span v-else>{{ getInitials(cls.tutor.name) }}</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Tutor Pengampu</p>
+                                    <p class="truncate text-xs font-bold text-slate-800">{{ cls.tutor.name }}</p>
+                                </div>
+                            </div>
+
+                            <!-- JADWAL -->
+                            <div v-if="cls.schedules.length > 0" class="mt-3 flex flex-wrap gap-1.5">
+                                <span
+                                    v-for="sch in cls.schedules"
+                                    :key="sch.id"
+                                    class="rounded-md bg-purple-50 px-2 py-1 text-[11px] font-semibold text-purple-900"
+                                >
+                                    {{ sch.day }}, {{ sch.start_time }}–{{ sch.end_time }}
+                                </span>
+                            </div>
                         </div>
 
-                        <h3 class="mt-5 text-lg font-extrabold text-slate-900">
-                            {{ item.title }}
-                        </h3>
-
-                        <p class="mt-2 text-xs font-semibold text-purple-600">
-                            {{ item.category }}
-                        </p>
-
-                        <div
-                            class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4"
-                        >
-                            <div class="flex items-center gap-2">
-                                <div
-                                    class="flex h-7 w-7 items-center justify-center rounded-full bg-purple-100 text-xs font-bold text-purple-700"
-                                >
-                                    {{ item.tutor.charAt(0) }}
+                        <div class="mt-6 border-t border-slate-100 pt-4">
+                            <div class="mb-3 flex items-baseline justify-between">
+                                <span class="text-xs text-slate-500">Biaya SPP</span>
+                                <div>
+                                    <span class="text-lg font-extrabold text-slate-900">
+                                        {{ formatRupiah(cls.monthly_fee) }}
+                                    </span>
+                                    <span class="text-xs text-slate-500"> / bulan</span>
                                 </div>
-                                <span
-                                    class="text-xs font-medium text-slate-600"
-                                    >{{ item.tutor }}</span
-                                >
                             </div>
-                            <span class="text-xs font-bold text-slate-500">{{
-                                item.sessions
-                            }}</span>
+
+                            <Link
+                                :href="`/daftar-siswa?classroom_id=${cls.id}`"
+                                class="block w-full rounded-xl bg-purple-600 py-2.5 text-center text-xs font-bold text-white transition hover:bg-purple-700"
+                            >
+                                Daftar Kelas Ini →
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-else class="rounded-2xl border border-purple-100 bg-white p-10 text-center text-sm text-slate-400">
+                    Program kelas aktif sedang diperbarui oleh Admin.
+                </div>
+            </div>
+        </section>
+
+        <!-- ETALASE TENAGA PENGAJAR (TUTOR AKTIF) -->
+        <section id="daftar-tutor" class="border-t border-purple-100 bg-white py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <span class="text-xs font-extrabold tracking-wider text-purple-700 uppercase">
+                            Profil Pengajar BimbelPro
+                        </span>
+                        <h2 class="mt-1 text-3xl font-extrabold text-slate-900">
+                            Kenali Tutor Berpengalaman Kami
+                        </h2>
+                        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+                            Setiap pengajar di BimbelPro telah melalui seleksi kompetensi akademik dan siap membimbing siswa memahami konsep secara mendalam.
+                        </p>
+                    </div>
+
+                    <Link
+                        href="/daftar-tutor"
+                        class="rounded-xl border border-purple-200 bg-purple-50 px-4 py-2.5 text-xs font-bold text-purple-900 transition hover:bg-purple-100"
+                    >
+                        Bergabung Jadi Pengajar →
+                    </Link>
+                </div>
+
+                <div v-if="tutors.length > 0" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div
+                        v-for="tutor in tutors"
+                        :key="tutor.id"
+                        class="overflow-hidden rounded-2xl border border-purple-100 bg-[#FAF8FF] shadow-sm transition hover:border-purple-300"
+                    >
+                        <!-- HEADER KARTU TUTOR -->
+                        <div class="bg-[#260645] p-5 text-white">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-purple-600 text-lg font-extrabold text-white ring-2 ring-white/25">
+                                    <img
+                                        v-if="tutor.avatar"
+                                        :src="`/storage/${tutor.avatar}`"
+                                        :alt="tutor.name"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span v-else>{{ getInitials(tutor.name) }}</span>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <span class="inline-block rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                                        Tutor Aktif
+                                    </span>
+                                    <h3 class="mt-1 truncate text-base font-extrabold text-white">
+                                        {{ tutor.name }}
+                                    </h3>
+                                    <p class="truncate text-xs text-purple-200">
+                                        {{ tutor.tutor_application?.subject_specialization ?? 'Pengajar Akademik' }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DETAIL KUALIFIKASI & KELAS DIAMPU -->
+                        <div class="space-y-3 p-5">
+                            <div class="rounded-xl border border-purple-100 bg-white p-3">
+                                <span class="block text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                                    Latar Belakang Pendidikan
+                                </span>
+                                <p class="mt-0.5 text-xs font-bold text-slate-800">
+                                    {{ tutor.tutor_application?.education ?? 'Sarjana Pendidikan / Sains' }}
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl border border-purple-100 bg-white p-3">
+                                <span class="block text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                                    Pengalaman Mengajar
+                                </span>
+                                <p class="mt-0.5 text-xs font-bold text-slate-800">
+                                    {{ tutor.tutor_application?.experience_years ?? 'Berpengalaman membimbing siswa' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="mb-1.5 block text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                                    Kelas yang Diampu
+                                </span>
+                                <div v-if="tutor.classrooms.length > 0" class="flex flex-wrap gap-1.5">
+                                    <span
+                                        v-for="cls in tutor.classrooms"
+                                        :key="cls.id"
+                                        class="rounded-lg bg-purple-100 px-2.5 py-1 text-[11px] font-bold text-purple-900"
+                                    >
+                                        {{ cls.name }}
+                                    </span>
+                                </div>
+                                <p v-else class="text-xs text-slate-400">
+                                    Menyiapkan kelas semester baru
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-else class="rounded-2xl border border-purple-100 bg-[#FAF8FF] p-10 text-center text-sm text-slate-400">
+                    Daftar pengajar aktif akan segera ditampilkan di sini.
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER AJAKAN PENDAFTARAN SISWA & TUTOR -->
+        <section class="py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <!-- KARTU CALON SISWA -->
+                    <div class="rounded-3xl bg-[#260645] p-8 text-white shadow-lg">
+                        <span class="rounded-full bg-purple-500/30 px-3 py-1 text-xs font-bold text-purple-200">
+                            Untuk Siswa & Orang Tua
+                        </span>
+                        <h3 class="mt-4 text-2xl font-extrabold">
+                            Siap Meningkatkan Prestasi Akademik?
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-purple-200">
+                            Daftarkan diri secara online dalam 2 menit. Setelah diverifikasi Admin, akun Portal Belajar Anda langsung aktif.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <Link
+                                href="/daftar-siswa"
+                                class="rounded-xl bg-purple-600 px-5 py-3 text-xs font-bold text-white transition hover:bg-purple-500"
+                            >
+                                Isi Formulir Pendaftaran Siswa →
+                            </Link>
+                            <Link
+                                href="/cek-pendaftaran-siswa"
+                                class="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-xs font-bold text-white transition hover:bg-white/20"
+                            >
+                                Cek Status Pendaftaran
+                            </Link>
+                        </div>
+                    </div>
+
+                    <!-- KARTU CALON TUTOR -->
+                    <div class="rounded-3xl border border-purple-200 bg-white p-8 shadow-sm">
+                        <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-bold text-purple-800">
+                            Karier Tenaga Pengajar
+                        </span>
+                        <h3 class="mt-4 text-2xl font-extrabold text-slate-900">
+                            Punya Passion Mengajar & Membimbing?
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                            Bergabunglah menjadi bagian dari tim Tutor BimbelPro. Ajukan lamaran lengkap dengan CV dan pantau proses seleksinya secara online.
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <Link
+                                href="/daftar-tutor"
+                                class="rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition hover:bg-slate-800"
+                            >
+                                Daftar Jadi Calon Tutor →
+                            </Link>
+                            <Link
+                                href="/informasi-pendaftaran/cek"
+                                class="rounded-xl border border-slate-200 px-5 py-3 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                            >
+                                Cek Status Lamaran Tutor
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -741,46 +496,8 @@ const sampleClasses = [
         </section>
 
         <!-- FOOTER -->
-        <footer
-            class="border-t border-purple-100 bg-white py-12 text-slate-600"
-        >
-            <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div
-                    class="flex flex-col items-center justify-between gap-6 sm:flex-row"
-                >
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600 font-bold text-white"
-                        >
-                            B
-                        </div>
-                        <span class="text-base font-extrabold text-slate-900">
-                            Bimbel<span class="text-purple-600">Pro</span>
-                        </span>
-                    </div>
-
-                    <p class="text-xs text-slate-400">
-                        &copy; 2026 BimbelPro Management System. All rights
-                        reserved.
-                    </p>
-
-                    <div
-                        class="flex items-center gap-6 text-xs font-semibold text-slate-500"
-                    >
-                        <Link href="/daftar-tutor" class="hover:text-purple-600"
-                            >Daftar Tutor</Link
-                        >
-                        <Link
-                            href="/informasi-pendaftaran"
-                            class="hover:text-purple-600"
-                            >Alur Seleksi</Link
-                        >
-                        <Link href="/login" class="hover:text-purple-600"
-                            >Masuk Akun</Link
-                        >
-                    </div>
-                </div>
-            </div>
+        <footer class="border-t border-purple-100 bg-white py-8 text-center text-xs text-slate-500">
+            © 2026 BimbelPro Management System · Sistem Informasi Bimbingan Belajar Terpadu
         </footer>
     </div>
 </template>
