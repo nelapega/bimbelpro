@@ -13,19 +13,27 @@ class TutorStudentController extends Controller
 {
     public function index(Request $request): Response
     {
-        $user = $request->user();
+        $tutorId = $request->user()->id;
+        $classroomFilter = $request->integer('classroom_id');
 
-        $myClassrooms = Classroom::where('tutor_id', $user->id)->get();
-        $classroomIds = $myClassrooms->pluck('id');
+        $classrooms = Classroom::where('tutor_id', $tutorId)
+            ->orderBy('name')
+            ->get(['id', 'name', 'level']);
 
-        $students = Student::with('classroom')
+        $classroomIds = $classrooms->pluck('id');
+
+        // Hanya mengambil kolom akademik/pembelajaran (tanpa kontak wali/keuangan)
+        $students = Student::with('classroom:id,name,level')
             ->whereIn('classroom_id', $classroomIds)
-            ->latest()
-            ->get();
+            ->when($classroomFilter, fn ($q) => $q->where('classroom_id', $classroomFilter))
+            ->where('status', 'aktif')
+            ->orderBy('name')
+            ->get(['id', 'classroom_id', 'nis', 'name', 'grade_level', 'school_origin', 'status']);
 
-        return Inertia::render('Tutor/Students/Index', [
+        return Inertia::render('tutor/Students/Index', [
             'students' => $students,
-            'myClassrooms' => $myClassrooms,
+            'classrooms' => $classrooms,
+            'selectedClassroom' => $classroomFilter ?: null,
         ]);
     }
 }

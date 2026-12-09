@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
-use App\Models\TutorApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -13,14 +13,11 @@ class TutorProfileController extends Controller
 {
     public function index(Request $request): Response
     {
-        $user = $request->user();
-        $application = TutorApplication::where('user_id', $user->id)
-            ->orWhere('email', $user->email)
-            ->first();
+        $user = $request->user()->load('tutorApplication');
 
-        return Inertia::render('Tutor/Profile/Index', [
-            'tutor' => $user,
-            'application' => $application,
+        return Inertia::render('tutor/Profile/Index', [
+            'user' => $user,
+            'application' => $user->tutorApplication,
         ]);
     }
 
@@ -29,27 +26,12 @@ class TutorProfileController extends Controller
         $user = $request->user();
 
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'subject_specialization' => 'nullable|string|max:255',
-            'education' => 'nullable|string|max:255',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
         ]);
 
-        $user->update(['name' => $validated['name']]);
+        $user->update($validated);
 
-        $application = TutorApplication::where('user_id', $user->id)
-            ->orWhere('email', $user->email)
-            ->first();
-
-        if ($application) {
-            $application->update([
-                'name' => $validated['name'],
-                'phone' => $validated['phone'] ?? $application->phone,
-                'subject_specialization' => $validated['subject_specialization'] ?? $application->subject_specialization,
-                'education' => $validated['education'] ?? $application->education,
-            ]);
-        }
-
-        return back()->with('status', 'Informasi profil tutor berhasil diperbarui.');
+        return back()->with('status', 'Profil Tutor berhasil diperbarui.');
     }
 }

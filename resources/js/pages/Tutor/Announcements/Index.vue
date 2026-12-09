@@ -1,86 +1,55 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import TutorLayout from '@/layouts/TutorLayout.vue';
-
-defineOptions({
-    layout: TutorLayout,
-});
+import { Head } from '@inertiajs/vue3';
 
 defineProps<{
-    announcements: Array<{
+    announcements: {
         id: number;
         title: string;
         content: string;
         is_pinned: boolean;
         created_at: string;
-        author?: { name: string };
-    }>;
+        author?: { name: string } | null;
+    }[];
 }>();
+
+function formatDate(dateStr: string) {
+    return new Date(dateStr).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    });
+}
 </script>
 
 <template>
-    <Head title="Pengumuman Akademik | BimbelPro" />
+    <TutorLayout>
+        <Head title="Pengumuman" />
 
-    <div class="space-y-6">
-        <!-- HEADER -->
-        <div
-            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
-        >
-            <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">
-                    Pengumuman & Informasi
-                </h1>
-                <p class="mt-1 text-xs text-slate-500">
-                    Pemberitahuan resmi dan arahan pembelajaran dari
-                    Administrator bimbel.
-                </p>
-            </div>
+        <div class="mb-6">
+            <h1 class="text-2xl font-extrabold text-slate-900">Pengumuman Lembaga</h1>
+            <p class="mt-1 text-sm text-slate-500">
+                Informasi resmi dan edaran akademik dari pengelola BimbelPro.
+            </p>
         </div>
 
-        <!-- LIST OF ANNOUNCEMENTS -->
         <div class="space-y-4">
             <div
-                v-for="ann in announcements"
-                :key="ann.id"
-                class="rounded-3xl border bg-white p-6 shadow-sm transition hover:shadow-md"
-                :class="
-                    ann.is_pinned
-                        ? 'border-purple-300 ring-2 ring-purple-100'
-                        : 'border-purple-100'
-                "
+                v-for="item in announcements"
+                :key="item.id"
+                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
             >
-                <div class="flex items-center justify-between">
-                    <span
-                        v-if="ann.is_pinned"
-                        class="rounded-full bg-purple-100 px-3 py-1 text-[10px] font-bold text-purple-700"
-                    >
-                        📌 Pengumuman Penting
+                <div class="flex flex-wrap items-center gap-2">
+                    <span v-if="item.is_pinned" class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">
+                        📌 Penting
                     </span>
-                    <span class="text-xs text-slate-400">{{
-                        ann.created_at
-                    }}</span>
+                    <span class="text-xs text-slate-400">
+                        Diterbitkan {{ formatDate(item.created_at) }} oleh {{ item.author?.name ?? 'Admin' }}
+                    </span>
                 </div>
-
-                <h3 class="mt-3 text-base font-extrabold text-slate-900">
-                    {{ ann.title }}
-                </h3>
-                <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                    {{ ann.content }}
-                </p>
-
-                <div
-                    class="mt-4 border-t border-slate-100 pt-3 text-[11px] font-semibold text-slate-400"
-                >
-                    Oleh: {{ ann.author?.name ?? 'Administrator BimbelPro' }}
-                </div>
-            </div>
-
-            <div
-                v-if="announcements.length === 0"
-                class="rounded-3xl border border-dashed border-slate-200 bg-white p-12 text-center text-xs text-slate-400"
-            >
-                Belum ada pengumuman untuk Anda.
+                <h2 class="mt-2 text-lg font-extrabold text-slate-900">{{ item.title }}</h2>
+                <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600">{{ item.content }}</p>
             </div>
         </div>
-    </div>
+    </TutorLayout>
 </template>

@@ -20,6 +20,7 @@ use App\Http\Controllers\Tutor\TutorDashboardController;
 use App\Http\Controllers\Tutor\TutorProfileController;
 use App\Http\Controllers\Tutor\TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorStudentController;
+use App\Http\Controllers\Tutor\TutorMaterialController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -112,7 +113,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/laporan', [AdminReportController::class, 'index'])->name('reports.index');
     });
 
-    // ==========================================
+// ==========================================
     // 4. FITUR TUTOR (TENAGA PENGAJAR)
     // ==========================================
     Route::middleware('role:tutor')->prefix('tutor')->name('tutor.')->group(function () {
@@ -125,17 +126,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 3. Kelas Saya
         Route::get('/kelas-saya', [TutorClassroomController::class, 'index'])->name('classrooms.index');
 
-        // 4. Daftar Siswa
+        // 4. Bahan Ajar (Upload Dokumen & Video)
+        Route::get('/bahan-ajar', [TutorMaterialController::class, 'index'])->name('materials.index');
+        Route::post('/bahan-ajar', [TutorMaterialController::class, 'store'])->name('materials.store');
+        Route::delete('/bahan-ajar/{material}', [TutorMaterialController::class, 'destroy'])->name('materials.destroy');
+
+        // 5. Daftar Siswa
         Route::get('/siswa', [TutorStudentController::class, 'index'])->name('students.index');
 
-        // 5. Absensi
+        // 6. Absensi & Ringkasan Materi
         Route::get('/absensi', [TutorAttendanceController::class, 'index'])->name('attendances.index');
         Route::post('/absensi', [TutorAttendanceController::class, 'store'])->name('attendances.store');
 
-        // 6. Pengumuman
+        // 7. Pengumuman
         Route::get('/pengumuman', [TutorAnnouncementController::class, 'index'])->name('announcements.index');
 
-        // 7. Profil Saya
+        // 8. Profil Saya
         Route::get('/profil', [TutorProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [TutorProfileController::class, 'update'])->name('profile.update');
     });

@@ -11,13 +11,13 @@ class TutorAnnouncementController extends Controller
 {
     public function index(): Response
     {
-        $announcements = Announcement::with('author')
+        $announcements = Announcement::with('author:id,name')
             ->whereIn('target_role', ['all', 'tutor'])
             ->orderByDesc('is_pinned')
             ->latest()
             ->get();
 
-        return Inertia::render('Tutor/Announcements/Index', [
+        return Inertia::render('tutor/Announcements/Index', [
             'announcements' => $announcements,
         ]);
     }

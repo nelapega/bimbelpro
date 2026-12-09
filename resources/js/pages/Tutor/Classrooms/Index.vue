@@ -1,141 +1,87 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
 import TutorLayout from '@/layouts/TutorLayout.vue';
-
-defineOptions({
-    layout: TutorLayout,
-});
+import { Head, Link } from '@inertiajs/vue3';
 
 defineProps<{
-    classrooms: Array<{
+    classrooms: {
         id: number;
         name: string;
         subject: string;
         grade_level: string;
-        capacity: number;
-        room?: string | null;
+        level: string | null;
+        room: string | null;
+        status: string;
         students_count: number;
-        students: Array<{ id: number; name: string; nis: string }>;
-        schedules: Array<{
-            id: number;
-            day: string;
-            start_time: string;
-            end_time: string;
-        }>;
-    }>;
+        learning_materials_count: number;
+        academic_period?: { name: string } | null;
+        schedules: { id: number; day: string; start_time: string; end_time: string }[];
+    }[];
 }>();
 </script>
 
 <template>
-    <Head title="Kelas Saya | BimbelPro" />
+    <TutorLayout>
+        <Head title="Kelas Saya" />
 
-    <div class="space-y-6">
-        <!-- HEADER -->
-        <div
-            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
-        >
-            <div>
-                <h1 class="text-2xl font-extrabold text-slate-900">
-                    Kelas Bimbingan Saya
-                </h1>
-                <p class="mt-1 text-xs text-slate-500">
-                    Rombongan belajar dan siswa yang ditugaskan oleh
-                    Administrator kepada Anda.
-                </p>
-            </div>
+        <div class="mb-6">
+            <h1 class="text-2xl font-extrabold text-slate-900">Kelas yang Ditugaskan</h1>
+            <p class="mt-1 text-sm text-slate-500">
+                Daftar kelas aktif yang menjadi tanggung jawab mengajar Anda.
+            </p>
         </div>
 
-        <!-- CLASSROOMS CARDS -->
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div
-                v-for="c in classrooms"
-                :key="c.id"
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm transition hover:shadow-lg hover:shadow-purple-500/5"
+                v-for="cls in classrooms"
+                :key="cls.id"
+                class="flex flex-col justify-between rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
             >
-                <div class="flex items-center justify-between">
-                    <span
-                        class="rounded-full bg-purple-100 px-3 py-1 text-[10px] font-bold text-purple-700"
-                    >
-                        {{ c.grade_level }}
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                            {{ cls.grade_level }} {{ cls.level ? `· ${cls.level}` : '' }}
+                        </span>
+                        <span class="text-xs font-semibold text-slate-400">
+                            {{ cls.academic_period?.name ?? 'Semester Aktif' }}
+                        </span>
+                    </div>
+
+                    <h2 class="mt-3 text-lg font-extrabold text-slate-900">{{ cls.name }}</h2>
+                    <p class="text-xs font-semibold text-purple-700">Mata Pelajaran: {{ cls.subject }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Ruang: {{ cls.room ?? '-' }}</p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span
+                            v-for="sch in cls.schedules"
+                            :key="sch.id"
+                            class="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
+                        >
+                            {{ sch.day }}, {{ sch.start_time }}–{{ sch.end_time }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <span class="text-xs text-slate-600">
+                        <strong class="text-slate-900">{{ cls.students_count }}</strong> Siswa ·
+                        <strong class="text-slate-900">{{ cls.learning_materials_count }}</strong> Bahan Ajar
                     </span>
-                    <span class="text-xs font-bold text-slate-500"
-                        >{{ c.students_count }} / {{ c.capacity }} Siswa</span
-                    >
-                </div>
-
-                <h3 class="mt-4 text-lg font-extrabold text-slate-900">
-                    {{ c.name }}
-                </h3>
-                <p class="mt-1 text-xs font-semibold text-purple-700">
-                    {{ c.subject }} • {{ c.room ?? 'Ruang Belajar' }}
-                </p>
-
-                <!-- SCHEDULE PILLS -->
-                <div class="mt-5 border-t border-slate-100 pt-4">
-                    <p
-                        class="mb-2 text-[11px] font-bold text-slate-400 uppercase"
-                    >
-                        Jadwal Sesi
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            v-for="sc in c.schedules"
-                            :key="sc.id"
-                            class="rounded-xl bg-purple-50 px-2.5 py-1 text-xs font-bold text-purple-800"
+                    <div class="flex gap-2">
+                        <Link
+                            :href="`/tutor/bahan-ajar?classroom_id=${cls.id}`"
+                            class="rounded-xl bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100"
                         >
-                            {{ sc.day }} ({{ sc.start_time }}-{{ sc.end_time }})
-                        </span>
-                        <span
-                            v-if="c.schedules.length === 0"
-                            class="text-xs text-slate-400 italic"
+                            Bahan Ajar
+                        </Link>
+                        <Link
+                            :href="`/tutor/absensi?classroom_id=${cls.id}`"
+                            class="rounded-xl bg-purple-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-700"
                         >
-                            Belum ada jadwal
-                        </span>
+                            Absensi
+                        </Link>
                     </div>
-                </div>
-
-                <!-- STUDENT PREVIEWS -->
-                <div class="mt-5 border-t border-slate-100 pt-4">
-                    <p
-                        class="mb-2 text-[11px] font-bold text-slate-400 uppercase"
-                    >
-                        Siswa Terdaftar ({{ c.students.length }})
-                    </p>
-                    <div
-                        class="max-h-36 scrollbar-thin space-y-1.5 overflow-y-auto"
-                    >
-                        <div
-                            v-for="st in c.students"
-                            :key="st.id"
-                            class="flex items-center justify-between rounded-xl bg-slate-50/70 px-3 py-1.5 text-xs"
-                        >
-                            <span class="font-bold text-slate-800">{{
-                                st.name
-                            }}</span>
-                            <span
-                                class="font-mono text-[10px] text-purple-600"
-                                >{{ st.nis }}</span
-                            >
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 flex items-center justify-end">
-                    <Link
-                        href="/tutor/absensi"
-                        class="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700"
-                    >
-                        Isi Absensi Kelas Ini →
-                    </Link>
                 </div>
             </div>
         </div>
-
-        <div
-            v-if="classrooms.length === 0"
-            class="rounded-3xl border border-dashed border-slate-200 bg-white p-12 text-center text-xs text-slate-400"
-        >
-            Belum ada kelas yang ditugaskan kepada Anda oleh Administrator.
-        </div>
-    </div>
+    </TutorLayout>
 </template>
