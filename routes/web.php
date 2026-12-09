@@ -128,6 +128,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/tagihan/{invoice}/tolak-bayar', [AdminInvoiceController::class, 'rejectPayment'])->name('invoices.reject-payment');
         Route::post('/tagihan/{invoice}/kirim-wa', [AdminInvoiceController::class, 'markWhatsappSent'])->name('invoices.mark-wa');
         Route::delete('/tagihan/{invoice}', [AdminInvoiceController::class, 'destroy'])->name('invoices.destroy');
+        Route::get('/tagihan/{invoice}/kwitansi', [AdminInvoiceController::class, 'receipt'])->name('invoices.receipt');
 
         // 9. Pembayaran
         Route::get('/pembayaran', [AdminPaymentController::class, 'index'])->name('payments.index');
@@ -188,12 +189,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 4. Rekap Absensi & Jurnal Materi
         Route::get('/absensi', [StudentAttendanceController::class, 'index'])->name('attendances.index');
 
-        // 5. Status Tagihan SPP & Upload Bukti Transfer
+        // 5. Status Tagihan SPP, Upload Bukti & Cetak Kwitansi
         Route::get('/tagihan', [StudentInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/tagihan/{invoice}/upload-bukti', [StudentInvoiceController::class, 'uploadProof'])->name('invoices.upload-proof');
+        Route::get('/tagihan/{invoice}/kwitansi', [StudentInvoiceController::class, 'receipt'])->name('invoices.receipt');
 
-        // 6. Pengaturan Profil & Akun Siswa
+        // 6. Pengaturan Profil, Foto, Kartu Pelajar & Akun Siswa
         Route::get('/profil', [StudentProfileController::class, 'index'])->name('profile.index');
+        Route::get('/kartu-pelajar', [StudentProfileController::class, 'idCard'])->name('profile.id-card');
         Route::put('/profil', [StudentProfileController::class, 'update'])->name('profile.update');
         Route::post('/profil/foto', [StudentProfileController::class, 'updateAvatar'])->name('profile.avatar');
         Route::put('/profil/password', [StudentProfileController::class, 'updatePassword'])->name('profile.password');
