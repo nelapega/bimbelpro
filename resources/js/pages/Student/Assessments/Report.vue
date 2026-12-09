@@ -45,7 +45,7 @@ function printReport() {
 <template>
     <Head :title="`Rapor Perkembangan - ${student.nis}`" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 text-slate-800 print:bg-white print:py-0">
+    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-0">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 print:max-w-full print:px-0">
             <div class="mb-6 flex items-center justify-between print:hidden">
                 <Link

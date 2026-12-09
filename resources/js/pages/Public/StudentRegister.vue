@@ -45,7 +45,7 @@ function formatRupiah(val: number | string) {
 <template>
     <Head title="Pendaftaran Siswa Baru | BimbelPro" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 text-slate-800">
+    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <div class="mb-6 flex items-center justify-between">
                 <Link href="/" class="text-xs font-bold text-purple-700 hover:underline">

@@ -9,7 +9,7 @@
 
 @theme inline {
     --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
@@ -70,6 +70,7 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+
     *,
     ::after,
     ::before,
@@ -80,10 +81,11 @@
 }
 
 @layer utilities {
+
     body,
     html {
         --font-sans:
-            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+            'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
             'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
             'Noto Color Emoji';
     }
@@ -166,7 +168,35 @@
     * {
         @apply border-border outline-ring/50;
     }
+
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+/* =========================================================
+   GLOBAL RESPONSIVE ADJUSTMENTS (MOBILE & TABLET)
+   ========================================================= */
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+
+    /* Mencegah kolom tabel terhimpit vertikal di layar HP; tabel otomatis bisa digeser (swipe) */
+    main .overflow-x-auto>table {
+        min-width: 680px;
+    }
+
+    main table th {
+        white-space: nowrap;
+    }
+
+    /* Memastikan semua popup/modal bisa di-scroll saat keyboard HP muncul */
+    div.fixed.inset-0>div {
+        max-height: 90dvh;
+        overflow-y: auto;
     }
 }

@@ -41,7 +41,7 @@ function printCard() {
 <template>
     <Head :title="`Kartu Pelajar - ${student.nis}`" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 text-slate-800 print:bg-white print:py-4">
+    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-4">
         <div class="mx-auto max-w-4xl px-4 sm:px-6">
             <!-- BAR NAVIGASI ATAS (TERSEMBUNYI SAAT PRINT) -->
             <div class="mb-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
