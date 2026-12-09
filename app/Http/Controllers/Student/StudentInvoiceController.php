@@ -73,4 +73,24 @@ class StudentInvoiceController extends Controller
 
         return back()->with('status', 'Bukti transfer berhasil dikirim! Admin akan segera memverifikasi pembayaran Anda.');
     }
+
+    public function receipt(Request $request, Invoice $invoice): Response
+    {
+        $student = $request->user()->student;
+
+        if (! $student || $invoice->student_id !== $student->id) {
+            abort(403, 'Tagihan ini bukan milik akun Anda.');
+        }
+
+        if ($invoice->status !== 'lunas') {
+            abort(403, 'Kwitansi hanya tersedia untuk tagihan yang sudah lunas.');
+        }
+
+        $invoice->load('student.classroom:id,name,subject');
+
+        return Inertia::render('Student/Invoices/Receipt', [
+            'invoice' => $invoice,
+            'backUrl' => '/siswa/tagihan',
+        ]);
+    }
 }

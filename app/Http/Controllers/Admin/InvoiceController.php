@@ -203,4 +203,18 @@ class InvoiceController extends Controller
 
         return back()->with('status', 'Tagihan berhasil dihapus.');
     }
+
+    public function receipt(Invoice $invoice): Response
+    {
+        if ($invoice->status !== 'lunas') {
+            abort(403, 'Kwitansi hanya tersedia untuk tagihan yang sudah lunas.');
+        }
+
+        $invoice->load('student.classroom:id,name,subject');
+
+        return Inertia::render('Student/Invoices/Receipt', [
+            'invoice' => $invoice,
+            'backUrl' => '/admin/tagihan',
+        ]);
+    }
 }

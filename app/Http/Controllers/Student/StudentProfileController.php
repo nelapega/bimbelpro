@@ -82,4 +82,23 @@ class StudentProfileController extends Controller
 
         return back()->with('status', 'Kata sandi baru berhasil disimpan.');
     }
+
+    public function idCard(Request $request): Response
+    {
+        $user = $request->user();
+        $student = $user->student()->with([
+            'classroom:id,name,subject,grade_level,level',
+            'academicPeriod:id,name',
+        ])->firstOrFail();
+
+        return Inertia::render('Student/Profile/IdCard', [
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'avatar' => $user->avatar,
+            ],
+            'student' => $student,
+        ]);
+    }
 }
