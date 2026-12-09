@@ -21,7 +21,13 @@ class Invoice extends Model
         'amount',
         'due_date',
         'status',
-        'wa_sent_at',
+        'payment_proof',
+        'payment_method',
+        'payment_sender',
+        'payment_submitted_at',
+        'verification_status',
+        'rejection_reason',
+        'whatsapp_sent_at',
         'notes',
     ];
 

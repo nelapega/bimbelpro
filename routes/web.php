@@ -120,10 +120,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 7. Absensi
         Route::get('/absensi', [AdminAttendanceController::class, 'index'])->name('attendances.index');
 
-        // 8. Tagihan (+ Generate Bulanan Otomatis & Log Kirim WA)
+    // 8. Tagihan (+ Generate Bulanan Otomatis, Verifikasi Bukti Bayar & Log Kirim WA)
         Route::get('/tagihan', [AdminInvoiceController::class, 'index'])->name('invoices.index');
         Route::post('/tagihan', [AdminInvoiceController::class, 'store'])->name('invoices.store');
         Route::post('/tagihan/generate-bulanan', [AdminInvoiceController::class, 'generateMonthly'])->name('invoices.generate-monthly');
+        Route::post('/tagihan/{invoice}/verifikasi-bayar', [AdminInvoiceController::class, 'verifyPayment'])->name('invoices.verify-payment');
+        Route::post('/tagihan/{invoice}/tolak-bayar', [AdminInvoiceController::class, 'rejectPayment'])->name('invoices.reject-payment');
         Route::post('/tagihan/{invoice}/kirim-wa', [AdminInvoiceController::class, 'markWhatsappSent'])->name('invoices.mark-wa');
         Route::delete('/tagihan/{invoice}', [AdminInvoiceController::class, 'destroy'])->name('invoices.destroy');
 
@@ -186,8 +188,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 4. Rekap Absensi & Jurnal Materi
         Route::get('/absensi', [StudentAttendanceController::class, 'index'])->name('attendances.index');
 
-        // 5. Status Tagihan SPP
+        // 5. Status Tagihan SPP & Upload Bukti Transfer
         Route::get('/tagihan', [StudentInvoiceController::class, 'index'])->name('invoices.index');
+        Route::post('/tagihan/{invoice}/upload-bukti', [StudentInvoiceController::class, 'uploadProof'])->name('invoices.upload-proof');
 
         // 6. Pengaturan Profil & Akun Siswa
         Route::get('/profil', [StudentProfileController::class, 'index'])->name('profile.index');
