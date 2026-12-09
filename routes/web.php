@@ -12,14 +12,19 @@ use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Admin\TutorApplicationController as AdminTutorApplicationController;
 use App\Http\Controllers\Admin\TutorController as AdminTutorController;
 use App\Http\Controllers\Public\TutorRegistrationController;
+use App\Http\Controllers\Student\StudentAttendanceController;
+use App\Http\Controllers\Student\StudentClassroomController;
+use App\Http\Controllers\Student\StudentDashboardController;
+use App\Http\Controllers\Student\StudentInvoiceController;
+use App\Http\Controllers\Student\StudentScheduleController;
 use App\Http\Controllers\Tutor\TutorAnnouncementController;
 use App\Http\Controllers\Tutor\TutorAttendanceController;
 use App\Http\Controllers\Tutor\TutorClassroomController;
 use App\Http\Controllers\Tutor\TutorDashboardController;
+use App\Http\Controllers\Tutor\TutorMaterialController;
 use App\Http\Controllers\Tutor\TutorProfileController;
 use App\Http\Controllers\Tutor\TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorStudentController;
-use App\Http\Controllers\Tutor\TutorMaterialController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +56,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return redirect()->intended(route('tutor.dashboard', absolute: false));
         }
 
+        if ($user->isStudent()) {
+            return redirect()->intended(route('student.dashboard', absolute: false));
+        }
+
         abort(403, 'Role pengguna tidak dikenali.');
     })->name('dashboard');
 
@@ -79,6 +88,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/siswa/{student}/akun', [AdminStudentController::class, 'createAccount'])->name('students.create-account');
         Route::post('/siswa/{student}/perpanjang', [AdminStudentController::class, 'renewSemester'])->name('students.renew-semester');
         Route::delete('/siswa/{student}', [AdminStudentController::class, 'destroy'])->name('students.destroy');
+
         // 4. Data Tutor
         Route::get('/tutor', [AdminTutorController::class, 'index'])->name('tutors.index');
         Route::put('/tutor/{user}', [AdminTutorController::class, 'update'])->name('tutors.update');
@@ -112,7 +122,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/laporan', [AdminReportController::class, 'index'])->name('reports.index');
     });
 
-// ==========================================
+    // ==========================================
     // 4. FITUR TUTOR (TENAGA PENGAJAR)
     // ==========================================
     Route::middleware('role:tutor')->prefix('tutor')->name('tutor.')->group(function () {
@@ -143,6 +153,26 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 8. Profil Saya
         Route::get('/profil', [TutorProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [TutorProfileController::class, 'update'])->name('profile.update');
+    });
+
+    // ==========================================
+    // 5. FITUR SISWA (PORTAL BELAJAR)
+    // ==========================================
+    Route::middleware('role:student')->prefix('siswa')->name('student.')->group(function () {
+        // 1. Dashboard Siswa
+        Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+
+        // 2. Kelas & Bahan Ajar (Modul Dokumen & Video)
+        Route::get('/kelas', [StudentClassroomController::class, 'index'])->name('classrooms.index');
+
+        // 3. Jadwal Belajar
+        Route::get('/jadwal', [StudentScheduleController::class, 'index'])->name('schedules.index');
+
+        // 4. Rekap Absensi & Jurnal Materi
+        Route::get('/absensi', [StudentAttendanceController::class, 'index'])->name('attendances.index');
+
+        // 5. Status Tagihan SPP
+        Route::get('/tagihan', [StudentInvoiceController::class, 'index'])->name('invoices.index');
     });
 
 });
