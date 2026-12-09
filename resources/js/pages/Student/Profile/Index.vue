@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import StudentLayout from '@/layouts/StudentLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
 const props = defineProps<{
     user: {
@@ -25,6 +26,11 @@ const props = defineProps<{
         } | null;
     } | null;
 }>();
+
+const initials = computed(() => {
+    const parts = (props.student?.name || props.user.name || 'S').trim().split(' ');
+    return parts.slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
+});
 
 const profileForm = useForm({
     name: props.user.name,
@@ -57,99 +63,181 @@ function submitPassword() {
     <StudentLayout>
         <Head title="Pengaturan Akun Siswa" />
 
+        <!-- HEADER HALAMAN -->
         <div class="mb-6">
-            <h1 class="text-2xl font-extrabold text-slate-900">Profil & Pengaturan Akun</h1>
+            <h1 class="text-2xl font-extrabold text-slate-900">
+                Profil & Pengaturan Akun
+            </h1>
             <p class="mt-1 text-sm text-slate-500">
-                Kelola informasi login dan periksa data akademik yang terdaftar pada sistem BimbelPro.
+                Kelola informasi login dan periksa ringkasan identitas akademik Anda di BimbelPro.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <!-- BIODATA AKADEMIK SISWA (READ-ONLY) -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
-                <div class="mb-4 flex items-center justify-between">
-                    <h2 class="text-base font-extrabold text-slate-900">Identitas Akademik</h2>
-                    <span v-if="student?.nis" class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-extrabold text-purple-800">
-                        {{ student.nis }}
-                    </span>
-                </div>
-
-                <dl v-if="student" class="space-y-3.5 text-sm">
-                    <div>
-                        <dt class="text-xs font-bold text-slate-400">Kelas Terdaftar</dt>
-                        <dd class="mt-0.5 font-bold text-slate-900">
-                            {{ student.classroom?.name ?? 'Belum ditempatkan' }}
-                            <span v-if="student.classroom?.level" class="ml-1 rounded bg-purple-50 px-2 py-0.5 text-[11px] font-bold text-purple-700">
-                                {{ student.classroom.level }}
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
+            <!-- KARTU IDENTITAS AKADEMIK (KIRI - 5 KOLOM) -->
+            <div class="xl:col-span-5">
+                <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+                    <!-- BANNER KARTU SISWA -->
+                    <div class="bg-[#260645] p-6 text-white">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-purple-200 uppercase">
+                                Kartu Identitas Siswa
                             </span>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="text-xs font-bold text-slate-400">Periode Semester</dt>
-                        <dd class="mt-0.5 font-semibold text-slate-800">
-                            {{ student.academic_period?.name ?? '-' }}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="text-xs font-bold text-slate-400">Jenjang & Asal Sekolah</dt>
-                        <dd class="mt-0.5 font-semibold text-slate-800">
-                            {{ student.grade_level }} · {{ student.school_origin ?? '-' }}
-                        </dd>
-                    </div>
-                    <div class="border-t border-slate-100 pt-3">
-                        <dt class="text-xs font-bold text-slate-400">Orang Tua / Wali</dt>
-                        <dd class="mt-0.5 font-semibold text-slate-800">{{ student.parent_name ?? '-' }}</dd>
-                        <dd class="text-xs text-slate-500">WhatsApp Tagihan: {{ student.parent_phone ?? '-' }}</dd>
-                    </div>
-                </dl>
+                            <span
+                                v-if="student?.nis"
+                                class="rounded-lg bg-purple-600 px-3 py-1 text-xs font-extrabold text-white"
+                            >
+                                {{ student.nis }}
+                            </span>
+                        </div>
 
-                <p v-else class="text-xs text-slate-400">
-                    Data profil akademik belum terhubung dengan akun ini.
-                </p>
+                        <div class="mt-5 flex items-center gap-3.5">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-purple-600 text-base font-extrabold text-white shadow-md">
+                                {{ initials }}
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="truncate text-lg font-extrabold text-white">
+                                    {{ student?.name ?? user.name }}
+                                </h2>
+                                <p class="truncate text-xs text-purple-200">
+                                    {{ user.email }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="mt-5 rounded-xl bg-purple-50/70 p-3.5 text-[11px] leading-relaxed text-purple-900">
-                    Jika terdapat perubahan kelas, asal sekolah, atau nomor WhatsApp wali, silakan hubungi Admin BimbelPro.
+                    <!-- RINCIAN DATA AKADEMIK -->
+                    <div class="p-6">
+                        <div v-if="student" class="space-y-3">
+                            <!-- KELAS TERDAFTAR -->
+                            <div class="rounded-xl border border-purple-100 bg-purple-50/40 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold tracking-wider text-purple-800 uppercase">
+                                        Kelas Terdaftar
+                                    </span>
+                                    <span
+                                        v-if="student.classroom?.level"
+                                        class="rounded-md bg-purple-600 px-2.5 py-0.5 text-[10px] font-bold text-white"
+                                    >
+                                        {{ student.classroom.level }}
+                                    </span>
+                                </div>
+                                <p class="mt-1 text-sm font-extrabold text-slate-900">
+                                    {{ student.classroom?.name ?? 'Belum ditempatkan' }}
+                                </p>
+                                <p v-if="student.classroom?.subject" class="mt-0.5 text-xs text-slate-600">
+                                    Program: {{ student.classroom.subject }}
+                                </p>
+                            </div>
+
+                            <!-- PERIODE SEMESTER -->
+                            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+                                <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                                    Periode Semester
+                                </span>
+                                <p class="mt-1 text-sm font-bold text-slate-900">
+                                    {{ student.academic_period?.name ?? '-' }}
+                                </p>
+                            </div>
+
+                            <!-- JENJANG & ASAL SEKOLAH -->
+                            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+                                <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                                    Jenjang & Asal Sekolah
+                                </span>
+                                <div class="mt-1 flex flex-wrap items-center gap-2">
+                                    <span class="rounded-md bg-indigo-100 px-2 py-0.5 text-xs font-extrabold text-indigo-800">
+                                        {{ student.grade_level }}
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-900">
+                                        {{ student.school_origin ?? '-' }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- ORANG TUA / WALI -->
+                            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+                                <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+                                    Orang Tua / Wali Murid
+                                </span>
+                                <p class="mt-1 text-sm font-bold text-slate-900">
+                                    {{ student.parent_name ?? '-' }}
+                                </p>
+                                <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200/70">
+                                    <span>WhatsApp Tagihan:</span>
+                                    <span class="font-bold">{{ student.parent_phone ?? '-' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p v-else class="rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">
+                            Data profil akademik belum terhubung dengan akun ini.
+                        </p>
+
+                        <!-- CATATAN BANTUAN -->
+                        <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3.5 text-xs leading-relaxed text-purple-900">
+                            <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-purple-600 text-[10px] font-bold text-white">
+                                i
+                            </span>
+                            <p>
+                                Jika terdapat perubahan kelas, asal sekolah, atau nomor WhatsApp wali, silakan hubungi Admin BimbelPro.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- FORM UBAH PROFIL & KATA SANDI -->
-            <div class="space-y-6 lg:col-span-2">
+            <!-- KOLOM KANAN: FORM AKUN & KATA SANDI (7 KOLOM) -->
+            <div class="space-y-6 xl:col-span-7">
                 <!-- UBAH NAMA & EMAIL -->
                 <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
-                    <h2 class="mb-4 text-base font-extrabold text-slate-900">Informasi Akun Login</h2>
+                    <div class="mb-5 border-b border-slate-100 pb-3.5">
+                        <h2 class="text-base font-extrabold text-slate-900">Informasi Akun Login</h2>
+                        <p class="mt-0.5 text-xs text-slate-500">
+                            Perbarui nama tampilan atau alamat email yang digunakan untuk masuk ke portal siswa.
+                        </p>
+                    </div>
 
                     <form @submit.prevent="submitProfile" class="space-y-4">
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label class="mb-1 block text-xs font-bold text-slate-700">Nama Lengkap Siswa</label>
+                                <label class="mb-1.5 block text-xs font-bold text-slate-700">
+                                    Nama Lengkap Siswa
+                                </label>
                                 <input
                                     v-model="profileForm.name"
                                     type="text"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
                                     required
                                 />
-                                <p v-if="profileForm.errors.name" class="mt-1 text-xs text-rose-600">{{ profileForm.errors.name }}</p>
+                                <p v-if="profileForm.errors.name" class="mt-1 text-xs text-rose-600">
+                                    {{ profileForm.errors.name }}
+                                </p>
                             </div>
 
                             <div>
-                                <label class="mb-1 block text-xs font-bold text-slate-700">Alamat Email Login</label>
+                                <label class="mb-1.5 block text-xs font-bold text-slate-700">
+                                    Alamat Email Login
+                                </label>
                                 <input
                                     v-model="profileForm.email"
                                     type="email"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
                                     required
                                 />
-                                <p v-if="profileForm.errors.email" class="mt-1 text-xs text-rose-600">{{ profileForm.errors.email }}</p>
+                                <p v-if="profileForm.errors.email" class="mt-1 text-xs text-rose-600">
+                                    {{ profileForm.errors.email }}
+                                </p>
                             </div>
                         </div>
 
-                        <div class="flex justify-end">
+                        <div class="flex justify-end pt-2">
                             <button
                                 type="submit"
                                 :disabled="profileForm.processing"
-                                class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-purple-700 disabled:opacity-50"
+                                class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
                             >
-                                {{ profileForm.processing ? 'Menyimpan...' : 'Simpan Profil' }}
+                                {{ profileForm.processing ? 'Menyimpan...' : 'Simpan Perubahan Profil' }}
                             </button>
                         </div>
                     </form>
@@ -157,16 +245,23 @@ function submitPassword() {
 
                 <!-- UBAH KATA SANDI -->
                 <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
-                    <h2 class="mb-4 text-base font-extrabold text-slate-900">Keamanan & Ganti Kata Sandi</h2>
+                    <div class="mb-5 border-b border-slate-100 pb-3.5">
+                        <h2 class="text-base font-extrabold text-slate-900">Keamanan & Ganti Kata Sandi</h2>
+                        <p class="mt-0.5 text-xs text-slate-500">
+                            Gunakan kombinasi kata sandi yang kuat agar akun belajar Anda tetap aman.
+                        </p>
+                    </div>
 
                     <form @submit.prevent="submitPassword" class="space-y-4">
                         <div>
-                            <label class="mb-1 block text-xs font-bold text-slate-700">Kata Sandi Saat Ini</label>
+                            <label class="mb-1.5 block text-xs font-bold text-slate-700">
+                                Kata Sandi Saat Ini
+                            </label>
                             <input
                                 v-model="passwordForm.current_password"
                                 type="password"
                                 placeholder="Masukkan kata sandi lama"
-                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none"
+                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
                                 required
                             />
                             <p v-if="passwordForm.errors.current_password" class="mt-1 text-xs text-rose-600">
@@ -176,12 +271,14 @@ function submitPassword() {
 
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <label class="mb-1 block text-xs font-bold text-slate-700">Kata Sandi Baru (Min. 6 Karakter)</label>
+                                <label class="mb-1.5 block text-xs font-bold text-slate-700">
+                                    Kata Sandi Baru (Min. 6 Karakter)
+                                </label>
                                 <input
                                     v-model="passwordForm.password"
                                     type="password"
                                     placeholder="Kata sandi baru"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
                                     required
                                 />
                                 <p v-if="passwordForm.errors.password" class="mt-1 text-xs text-rose-600">
@@ -190,22 +287,24 @@ function submitPassword() {
                             </div>
 
                             <div>
-                                <label class="mb-1 block text-xs font-bold text-slate-700">Konfirmasi Kata Sandi Baru</label>
+                                <label class="mb-1.5 block text-xs font-bold text-slate-700">
+                                    Konfirmasi Kata Sandi Baru
+                                </label>
                                 <input
                                     v-model="passwordForm.password_confirmation"
                                     type="password"
                                     placeholder="Ulangi kata sandi baru"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-purple-500 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
                                     required
                                 />
                             </div>
                         </div>
 
-                        <div class="flex justify-end">
+                        <div class="flex justify-end pt-2">
                             <button
                                 type="submit"
                                 :disabled="passwordForm.processing"
-                                class="rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800 disabled:opacity-50"
+                                class="rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50"
                             >
                                 {{ passwordForm.processing ? 'Memperbarui...' : 'Perbarui Kata Sandi' }}
                             </button>
