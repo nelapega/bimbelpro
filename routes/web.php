@@ -18,6 +18,8 @@ use App\Http\Controllers\Student\StudentDashboardController;
 use App\Http\Controllers\Student\StudentInvoiceController;
 use App\Http\Controllers\Student\StudentScheduleController;
 use App\Http\Controllers\Student\StudentProfileController;
+use App\Http\Controllers\Student\StudentAssessmentController;
+use App\Http\Controllers\Tutor\TutorAssessmentController;
 use App\Http\Controllers\Tutor\TutorAnnouncementController;
 use App\Http\Controllers\Tutor\TutorAttendanceController;
 use App\Http\Controllers\Tutor\TutorClassroomController;
@@ -163,6 +165,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/absensi', [TutorAttendanceController::class, 'index'])->name('attendances.index');
         Route::post('/absensi', [TutorAttendanceController::class, 'store'])->name('attendances.store');
 
+        // 6B. Nilai Tryout & Evaluasi Siswa
+        Route::get('/nilai', [TutorAssessmentController::class, 'index'])->name('assessments.index');
+        Route::post('/nilai', [TutorAssessmentController::class, 'store'])->name('assessments.store');
+        Route::delete('/nilai/{assessment}', [TutorAssessmentController::class, 'destroy'])->name('assessments.destroy');
+
         // 7. Pengumuman
         Route::get('/pengumuman', [TutorAnnouncementController::class, 'index'])->name('announcements.index');
 
@@ -188,6 +195,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // 4. Rekap Absensi & Jurnal Materi
         Route::get('/absensi', [StudentAttendanceController::class, 'index'])->name('attendances.index');
+
+        // 4B. Nilai Tryout & Rapor Perkembangan
+        Route::get('/nilai', [StudentAssessmentController::class, 'index'])->name('assessments.index');
+        Route::get('/rapor', [StudentAssessmentController::class, 'report'])->name('assessments.report');
 
         // 5. Status Tagihan SPP, Upload Bukti & Cetak Kwitansi
         Route::get('/tagihan', [StudentInvoiceController::class, 'index'])->name('invoices.index');
