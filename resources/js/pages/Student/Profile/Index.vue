@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import StudentLayout from '@/layouts/StudentLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps<{
     user: {
         id: number;
         name: string;
         email: string;
+        avatar: string | null;
     };
     student?: {
         nis: string;
@@ -27,9 +28,15 @@ const props = defineProps<{
     } | null;
 }>();
 
+const fileInput = ref<HTMLInputElement | null>(null);
+
 const initials = computed(() => {
     const parts = (props.student?.name || props.user.name || 'S').trim().split(' ');
     return parts.slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
+});
+
+const avatarForm = useForm({
+    avatar: null as File | null,
 });
 
 const profileForm = useForm({
@@ -42,6 +49,26 @@ const passwordForm = useForm({
     password: '',
     password_confirmation: '',
 });
+
+function triggerFileInput() {
+    fileInput.value?.click();
+}
+
+function handleAvatarChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file = target.files?.[0];
+    if (!file) return;
+
+    avatarForm.avatar = file;
+    avatarForm.post('/siswa/profil/foto', {
+        forceFormData: true,
+        preserveScroll: true,
+        onFinish: () => {
+            avatarForm.reset();
+            if (fileInput.value) fileInput.value.value = '';
+        },
+    });
+}
 
 function submitProfile() {
     profileForm.put('/siswa/profil', {
@@ -69,7 +96,7 @@ function submitPassword() {
                 Profil & Pengaturan Akun
             </h1>
             <p class="mt-1 text-sm text-slate-500">
-                Kelola informasi login dan periksa ringkasan identitas akademik Anda di BimbelPro.
+                Kelola foto profil, informasi login, dan periksa ringkasan identitas akademik Anda.
             </p>
         </div>
 
@@ -91,25 +118,64 @@ function submitPassword() {
                             </span>
                         </div>
 
-                        <div class="mt-5 flex items-center gap-3.5">
-                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-purple-600 text-base font-extrabold text-white shadow-md">
-                                {{ initials }}
+                        <div class="mt-5 flex items-center gap-4">
+                            <!-- FOTO PROFIL / AVATAR -->
+                            <div class="relative shrink-0">
+                                <button
+                                    type="button"
+                                    @click="triggerFileInput"
+                                    title="Klik untuk ganti foto profil"
+                                    class="group relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-purple-600 text-lg font-extrabold text-white shadow-md ring-2 ring-white/25 transition hover:ring-purple-300"
+                                >
+                                    <img
+                                        v-if="user.avatar"
+                                        :src="`/storage/${user.avatar}`"
+                                        :alt="student?.name ?? user.name"
+                                        class="h-full w-full object-cover"
+                                    />
+                                    <span v-else>{{ initials }}</span>
+
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition group-hover:opacity-100">
+                                        <span class="text-[10px] font-bold text-white">Ubah</span>
+                                    </div>
+                                </button>
+
+                                <input
+                                    ref="fileInput"
+                                    type="file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    class="hidden"
+                                    @change="handleAvatarChange"
+                                />
                             </div>
-                            <div class="min-w-0">
+
+                            <div class="min-w-0 flex-1">
                                 <h2 class="truncate text-lg font-extrabold text-white">
                                     {{ student?.name ?? user.name }}
                                 </h2>
                                 <p class="truncate text-xs text-purple-200">
                                     {{ user.email }}
                                 </p>
+                                <button
+                                    type="button"
+                                    @click="triggerFileInput"
+                                    :disabled="avatarForm.processing"
+                                    class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-white/25 disabled:opacity-50"
+                                >
+                                    <span>📷</span>
+                                    {{ avatarForm.processing ? 'Mengunggah...' : 'Ganti Foto Profil' }}
+                                </button>
                             </div>
                         </div>
+
+                        <p v-if="avatarForm.errors.avatar" class="mt-2 text-xs text-rose-300">
+                            {{ avatarForm.errors.avatar }}
+                        </p>
                     </div>
 
                     <!-- RINCIAN DATA AKADEMIK -->
                     <div class="p-6">
                         <div v-if="student" class="space-y-3">
-                            <!-- KELAS TERDAFTAR -->
                             <div class="rounded-xl border border-purple-100 bg-purple-50/40 p-3.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-[11px] font-bold tracking-wider text-purple-800 uppercase">
@@ -130,7 +196,6 @@ function submitPassword() {
                                 </p>
                             </div>
 
-                            <!-- PERIODE SEMESTER -->
                             <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
                                 <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                                     Periode Semester
@@ -140,7 +205,6 @@ function submitPassword() {
                                 </p>
                             </div>
 
-                            <!-- JENJANG & ASAL SEKOLAH -->
                             <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
                                 <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                                     Jenjang & Asal Sekolah
@@ -155,7 +219,6 @@ function submitPassword() {
                                 </div>
                             </div>
 
-                            <!-- ORANG TUA / WALI -->
                             <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
                                 <span class="block text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                                     Orang Tua / Wali Murid
@@ -174,7 +237,6 @@ function submitPassword() {
                             Data profil akademik belum terhubung dengan akun ini.
                         </p>
 
-                        <!-- CATATAN BANTUAN -->
                         <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3.5 text-xs leading-relaxed text-purple-900">
                             <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-purple-600 text-[10px] font-bold text-white">
                                 i
@@ -189,7 +251,6 @@ function submitPassword() {
 
             <!-- KOLOM KANAN: FORM AKUN & KATA SANDI (7 KOLOM) -->
             <div class="space-y-6 xl:col-span-7">
-                <!-- UBAH NAMA & EMAIL -->
                 <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
                     <div class="mb-5 border-b border-slate-100 pb-3.5">
                         <h2 class="text-base font-extrabold text-slate-900">Informasi Akun Login</h2>
@@ -243,7 +304,6 @@ function submitPassword() {
                     </form>
                 </div>
 
-                <!-- UBAH KATA SANDI -->
                 <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
                     <div class="mb-5 border-b border-slate-100 pb-3.5">
                         <h2 class="text-base font-extrabold text-slate-900">Keamanan & Ganti Kata Sandi</h2>

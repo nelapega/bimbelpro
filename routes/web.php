@@ -151,9 +151,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 7. Pengumuman
         Route::get('/pengumuman', [TutorAnnouncementController::class, 'index'])->name('announcements.index');
 
-        // 8. Profil Saya
+        // 8. Profil Saya & Upload Foto
         Route::get('/profil', [TutorProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [TutorProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profil/foto', [TutorProfileController::class, 'updateAvatar'])->name('profile.avatar');
+        Route::put('/profil/password', [TutorProfileController::class, 'updatePassword'])->name('profile.password');
     });
 
     // ==========================================
@@ -178,6 +180,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 6. Pengaturan Profil & Akun Siswa
         Route::get('/profil', [StudentProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [StudentProfileController::class, 'update'])->name('profile.update');
+        Route::post('/profil/foto', [StudentProfileController::class, 'updateAvatar'])->name('profile.avatar');
         Route::put('/profil/password', [StudentProfileController::class, 'updatePassword'])->name('profile.password');
     });
 

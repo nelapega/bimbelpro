@@ -98,8 +98,14 @@ function logout() {
 
             <div class="border-t border-white/10 bg-purple-950/40 p-4">
                 <div class="mb-3 flex items-center gap-3 rounded-xl bg-white/10 p-3">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-xs font-bold text-white shadow-sm">
-                        T
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-xs font-bold text-white shadow-sm">
+                        <img
+                            v-if="$page.props.auth?.user?.avatar"
+                            :src="`/storage/${$page.props.auth.user.avatar}`"
+                            alt="Foto Profil Tutor"
+                            class="h-full w-full object-cover"
+                        />
+                        <span v-else>T</span>
                     </div>
                     <div class="min-w-0">
                         <p class="truncate text-xs font-bold">{{ $page.props.auth?.user?.name ?? 'Tutor BimbelPro' }}</p>
@@ -128,8 +134,14 @@ function logout() {
                 </div>
 
                 <div class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5">
-                    <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600 text-xs font-bold text-white">
-                        T
+                    <div class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-purple-600 text-xs font-bold text-white">
+                        <img
+                            v-if="$page.props.auth?.user?.avatar"
+                            :src="`/storage/${$page.props.auth.user.avatar}`"
+                            alt="Foto Profil Tutor"
+                            class="h-full w-full object-cover"
+                        />
+                        <span v-else>T</span>
                     </div>
                     <span class="text-xs font-bold text-slate-800">
                         {{ $page.props.auth?.user?.name ?? 'Tutor' }}
