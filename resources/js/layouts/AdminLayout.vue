@@ -23,6 +23,7 @@ const menuGroups = [
         items: [
             { label: 'Periode Semester', icon: '❖', href: '/admin/semester' },
             { label: 'Data Siswa', icon: '♙', href: '/admin/siswa' },
+            { label: 'Pendaftaran Siswa', icon: '✦', href: '/admin/pendaftaran-siswa' },
             { label: 'Data Tutor', icon: '♧', href: '/admin/tutor' },
             { label: 'Data Kelas', icon: '▤', href: '/admin/kelas' },
             { label: 'Jadwal Belajar', icon: '◷', href: '/admin/jadwal' },
