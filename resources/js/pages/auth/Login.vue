@@ -59,7 +59,7 @@ defineProps<{
                     :tabindex="1"
                     autocomplete="email"
                     placeholder="nama@bimbelpro.com"
-                    class="h-12 rounded-xl border-slate-200 bg-white px-4 text-sm shadow-none transition placeholder:text-slate-400 focus-visible:border-purple-500 focus-visible:ring-purple-100"
+                    class="h-12 rounded-xl border-slate-300 !bg-white px-4 text-sm !text-slate-900 shadow-none transition placeholder:text-slate-400 focus-visible:border-purple-500 focus-visible:ring-purple-100"
                 />
 
                 <InputError :message="errors.email" />
@@ -92,7 +92,7 @@ defineProps<{
                     :tabindex="2"
                     autocomplete="current-password"
                     placeholder="Masukkan kata sandi akun"
-                    class="h-12 rounded-xl border-slate-200 focus-visible:border-purple-500 focus-visible:ring-purple-100"
+                    class="h-12 rounded-xl border-slate-300 !bg-white !text-slate-900 focus-visible:border-purple-500 focus-visible:ring-purple-100"
                 />
 
                 <InputError :message="errors.password" />
@@ -103,7 +103,7 @@ defineProps<{
                 <Checkbox id="remember" name="remember" :tabindex="3" />
                 <Label
                     for="remember"
-                    class="cursor-pointer text-xs font-medium text-slate-500"
+                    class="cursor-pointer text-xs font-medium text-slate-600"
                 >
                     Ingat saya di perangkat ini
                 </Label>
@@ -112,7 +112,7 @@ defineProps<{
             <!-- LOGIN BUTTON -->
             <Button
                 type="submit"
-                class="mt-2 h-12 w-full rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-purple-500/25 transition hover:brightness-110"
+                class="mt-2 h-12 w-full rounded-xl !bg-purple-600 text-sm font-bold !text-white shadow-lg shadow-purple-500/25 transition hover:!bg-purple-700 disabled:opacity-50"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"
@@ -145,7 +145,7 @@ defineProps<{
                         Khusus Pengguna Terdaftar
                     </p>
                     <p class="mt-1 text-[11px] leading-5 text-purple-800/80">
-                        Akun Admin dan Tutor diterbitkan oleh sistem BimbelPro.
+                        Akun Admin, Tutor, dan Siswa diterbitkan oleh sistem BimbelPro.
                         Belum memiliki akun pengajar?
                     </p>
                     <div class="mt-2">
@@ -161,3 +161,23 @@ defineProps<{
         </div>
     </Form>
 </template>
+
+<style scoped>
+:deep(input) {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+:deep(input::placeholder) {
+    color: #94a3b8 !important;
+}
+
+:deep(input:-webkit-autofill),
+:deep(input:-webkit-autofill:hover),
+:deep(input:-webkit-autofill:focus) {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #0f172a !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+</style>
