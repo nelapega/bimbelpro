@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const page = usePage();
 const currentPath = computed(() => page.url);
+const mobileMenuOpen = ref(false);
 
 const menuGroups = [
     {
@@ -40,29 +41,52 @@ function isItemActive(href: string) {
 }
 
 function logout() {
+    mobileMenuOpen.value = false;
     router.post('/logout');
 }
 </script>
 
 <template>
     <div class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-500 selection:text-white">
-        <!-- SIDEBAR -->
-        <aside class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-purple-900/40 bg-[#260645] text-white shadow-xl lg:flex">
-            <div class="flex h-[80px] items-center gap-3 border-b border-white/10 px-6">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-md shadow-purple-900/30">
-                    <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m2 10 10-6 10 6-10 6-10-6Z" />
-                        <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
-                    </svg>
+        <!-- OVERLAY GELAP SAAT MENU MOBILE TERBUKA -->
+        <div
+            v-if="mobileMenuOpen"
+            @click="mobileMenuOpen = false"
+            class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs lg:hidden"
+        ></div>
+
+        <!-- SIDEBAR (DESKTOP TETAP + DRAWER MOBILE) -->
+        <aside
+            class="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-purple-900/40 bg-[#260645] text-white shadow-xl transition-transform duration-300 ease-in-out lg:z-40 lg:translate-x-0"
+            :class="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'"
+        >
+            <div class="flex h-[80px] items-center justify-between border-b border-white/10 px-6">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-md shadow-purple-900/30">
+                        <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m2 10 10-6 10 6-10 6-10-6Z" />
+                            <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight">
+                            Bimbel<span class="text-purple-300">Pro</span>
+                        </h1>
+                        <p class="text-[9px] font-bold tracking-[2px] text-purple-200">
+                            PORTAL TUTOR
+                        </p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-xl font-extrabold tracking-tight">
-                        Bimbel<span class="text-purple-300">Pro</span>
-                    </h1>
-                    <p class="text-[9px] font-bold tracking-[2px] text-purple-200">
-                        PORTAL TUTOR
-                    </p>
-                </div>
+
+                <!-- TOMBOL TUTUP DI LAYAR HP -->
+                <button
+                    type="button"
+                    @click="mobileMenuOpen = false"
+                    aria-label="Tutup menu navigasi"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-purple-200 transition hover:bg-white/20 hover:text-white lg:hidden"
+                >
+                    ✕
+                </button>
             </div>
 
             <div class="scrollbar-thin flex-1 overflow-y-auto px-4 py-6">
@@ -75,6 +99,7 @@ function logout() {
                             v-for="item in group.items"
                             :key="item.label"
                             :href="item.href"
+                            @click="mobileMenuOpen = false"
                             class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition"
                             :class="[
                                 isItemActive(item.href)
@@ -126,15 +151,30 @@ function logout() {
 
         <!-- MAIN CONTENT -->
         <div class="min-h-screen lg:pl-[260px]">
-            <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-purple-100/80 bg-white/80 px-5 backdrop-blur-xl sm:px-8">
+            <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-purple-100/80 bg-white/80 px-4 backdrop-blur-xl sm:px-8">
                 <div class="flex items-center gap-3">
-                    <div class="flex h-2.5 w-2.5 animate-pulse rounded-full bg-purple-600"></div>
+                    <!-- TOMBOL HAMBURGER MOBILE -->
+                    <button
+                        type="button"
+                        @click="mobileMenuOpen = true"
+                        aria-label="Buka menu navigasi"
+                        class="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 text-purple-900 transition hover:bg-purple-100 lg:hidden"
+                    >
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    <div class="hidden h-2.5 w-2.5 animate-pulse rounded-full bg-purple-600 sm:block"></div>
                     <span class="text-xs font-extrabold tracking-wider text-purple-900 uppercase">
                         BimbelPro Teaching Workspace
                     </span>
                 </div>
 
-                <div class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5">
+                <Link
+                    href="/tutor/profil"
+                    class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5 transition hover:bg-purple-100/70"
+                >
                     <div class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-purple-600 text-xs font-bold text-white">
                         <img
                             v-if="$page.props.auth?.user?.avatar"
@@ -144,17 +184,17 @@ function logout() {
                         />
                         <span v-else>T</span>
                     </div>
-                    <span class="text-xs font-bold text-slate-800">
+                    <span class="max-w-[120px] truncate text-xs font-bold text-slate-800 sm:max-w-none">
                         {{ $page.props.auth?.user?.name ?? 'Tutor' }}
                     </span>
-                </div>
+                </Link>
             </header>
 
-            <div v-if="$page.props.flash?.status" class="mx-5 mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800 shadow-sm sm:mx-8">
+            <div v-if="$page.props.flash?.status" class="mx-4 mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800 shadow-sm sm:mx-8">
                 ✓ {{ $page.props.flash.status }}
             </div>
 
-            <main class="p-5 sm:p-8">
+            <main class="p-4 sm:p-8">
                 <slot />
             </main>
         </div>

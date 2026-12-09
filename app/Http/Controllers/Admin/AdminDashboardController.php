@@ -42,7 +42,7 @@ class AdminDashboardController extends Controller
 
         $recentApplications = TutorApplication::latest()->take(5)->get();
 
-        return Inertia::render('Admin/Dashboard', [
+        return Inertia::render('admin/Dashboard', [
             'stats' => [
                 'totalStudents' => $totalStudents,
                 'totalTutors' => $totalTutors,
