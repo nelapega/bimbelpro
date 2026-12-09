@@ -26,20 +26,27 @@ use App\Http\Controllers\Tutor\TutorMaterialController;
 use App\Http\Controllers\Tutor\TutorProfileController;
 use App\Http\Controllers\Tutor\TutorScheduleController;
 use App\Http\Controllers\Tutor\TutorStudentController;
+use App\Http\Controllers\Admin\StudentRegistrationController as AdminStudentRegistrationController;
+use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\StudentRegistrationController as PublicStudentRegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
 // 1. HALAMAN UMUM (SEBELUM LOGIN)
 // ==========================================
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Pendaftaran Calon Siswa Baru (Publik)
+Route::get('/daftar-siswa', [PublicStudentRegistrationController::class, 'create'])->name('student.register');
+Route::post('/daftar-siswa', [PublicStudentRegistrationController::class, 'store'])->name('student.register.store');
+Route::get('/cek-pendaftaran-siswa', [PublicStudentRegistrationController::class, 'checkStatus'])->name('student.register.status');
 
 // Pendaftaran Calon Tutor (Publik)
 Route::get('/daftar-tutor', [TutorRegistrationController::class, 'create'])->name('tutor.register');
 Route::post('/daftar-tutor', [TutorRegistrationController::class, 'store'])->name('tutor.register.store');
 Route::get('/informasi-pendaftaran', [TutorRegistrationController::class, 'info'])->name('tutor.register.info');
 Route::get('/informasi-pendaftaran/cek', [TutorRegistrationController::class, 'checkStatus'])->name('tutor.register.status');
-
 // ==========================================
 // 2. HALAMAN PENGGUNA TERAUTENTIKASI
 // ==========================================
@@ -89,6 +96,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/siswa/{student}/akun', [AdminStudentController::class, 'createAccount'])->name('students.create-account');
         Route::post('/siswa/{student}/perpanjang', [AdminStudentController::class, 'renewSemester'])->name('students.renew-semester');
         Route::delete('/siswa/{student}', [AdminStudentController::class, 'destroy'])->name('students.destroy');
+
+        // 3B. Verifikasi Pendaftaran Siswa Baru
+        Route::get('/pendaftaran-siswa', [AdminStudentRegistrationController::class, 'index'])->name('student-registrations.index');
+        Route::post('/pendaftaran-siswa/{registration}/terima', [AdminStudentRegistrationController::class, 'approve'])->name('student-registrations.approve');
+        Route::post('/pendaftaran-siswa/{registration}/tolak', [AdminStudentRegistrationController::class, 'reject'])->name('student-registrations.reject');
 
         // 4. Data Tutor
         Route::get('/tutor', [AdminTutorController::class, 'index'])->name('tutors.index');
