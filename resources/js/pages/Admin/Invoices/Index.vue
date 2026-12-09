@@ -291,6 +291,14 @@ function formatRupiah(val: number | string) {
 
                             <td class="px-5 py-4 text-right text-xs font-bold">
                                 <div class="flex flex-wrap items-center justify-end gap-2">
+                                    <a
+                                     v-if="inv.status === 'lunas'"
+                                     :href="`/admin/tagihan/${inv.id}/kwitansi`"
+                                     class="rounded-xl bg-emerald-600 px-3 py-2 text-white shadow-xs hover:bg-emerald-700"
+                                 >
+                                     🧾 Kwitansi
+                                 </a>
+                                 
                                     <button
                                         v-if="inv.payment_proof"
                                         @click="openProofModal(inv)"

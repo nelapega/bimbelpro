@@ -90,14 +90,25 @@ function submitPassword() {
     <StudentLayout>
         <Head title="Pengaturan Akun Siswa" />
 
-        <!-- HEADER HALAMAN -->
-        <div class="mb-6">
-            <h1 class="text-2xl font-extrabold text-slate-900">
-                Profil & Pengaturan Akun
-            </h1>
-            <p class="mt-1 text-sm text-slate-500">
-                Kelola foto profil, informasi login, dan periksa ringkasan identitas akademik Anda.
-            </p>
+    <!-- HEADER HALAMAN -->
+        <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+                <h1 class="text-2xl font-extrabold text-slate-900">
+                    Profil & Pengaturan Akun
+                </h1>
+                <p class="mt-1 text-sm text-slate-500">
+                    Kelola foto profil, informasi login, dan periksa ringkasan identitas akademik Anda.
+                </p>
+            </div>
+
+            <a
+                v-if="student"
+                href="/siswa/kartu-pelajar"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#260645] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-900"
+            >
+                <span>🪪</span>
+                Cetak Kartu Pelajar
+            </a>
         </div>
 
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
