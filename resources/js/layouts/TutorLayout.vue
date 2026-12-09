@@ -20,6 +20,7 @@ const menuGroups = [
             { label: 'Bahan Ajar', icon: '✦', href: '/tutor/bahan-ajar', badge: 'Materi' },
             { label: 'Daftar Siswa', icon: '♙', href: '/tutor/siswa' },
             { label: 'Absensi Siswa', icon: '✓', href: '/tutor/absensi' },
+            { label: 'Nilai & Evaluasi', icon: '★', href: '/tutor/nilai' },
         ],
     },
     {

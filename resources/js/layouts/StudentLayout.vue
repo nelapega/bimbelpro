@@ -13,6 +13,7 @@ const menuGroups = [
             { label: 'Kelas & Bahan Ajar', icon: '▤', href: '/siswa/kelas' },
             { label: 'Jadwal Belajar', icon: '◷', href: '/siswa/jadwal' },
             { label: 'Rekap Absensi', icon: '✓', href: '/siswa/absensi' },
+            { label: 'Nilai & Rapor', icon: '★', href: '/siswa/nilai' },
         ],
     },
     {
