@@ -17,6 +17,7 @@ use App\Http\Controllers\Student\StudentClassroomController;
 use App\Http\Controllers\Student\StudentDashboardController;
 use App\Http\Controllers\Student\StudentInvoiceController;
 use App\Http\Controllers\Student\StudentScheduleController;
+use App\Http\Controllers\Student\StudentProfileController;
 use App\Http\Controllers\Tutor\TutorAnnouncementController;
 use App\Http\Controllers\Tutor\TutorAttendanceController;
 use App\Http\Controllers\Tutor\TutorClassroomController;
@@ -173,6 +174,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // 5. Status Tagihan SPP
         Route::get('/tagihan', [StudentInvoiceController::class, 'index'])->name('invoices.index');
+
+        // 6. Pengaturan Profil & Akun Siswa
+        Route::get('/profil', [StudentProfileController::class, 'index'])->name('profile.index');
+        Route::put('/profil', [StudentProfileController::class, 'update'])->name('profile.update');
+        Route::put('/profil/password', [StudentProfileController::class, 'updatePassword'])->name('profile.password');
     });
 
 });

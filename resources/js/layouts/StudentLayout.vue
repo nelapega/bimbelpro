@@ -18,8 +18,8 @@ const menuGroups = [
     {
         title: 'ADMINISTRASI',
         items: [
-            { label: 'Status Tagihan', icon: '▱', href: '/siswa/tagihan' },
-            { label: 'Pengaturan Akun', icon: '⚙', href: '/settings/profile' },
+            { label: 'Status Tagihan', icon: '▭', href: '/siswa/tagihan' },
+            { label: 'Pengaturan Akun', icon: '⚙', href: '/siswa/profil' },
         ],
     },
 ];
@@ -37,26 +37,12 @@ function logout() {
 </script>
 
 <template>
-    <div
-        class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-500 selection:text-white"
-    >
+    <div class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-500 selection:text-white">
         <!-- SIDEBAR -->
-        <aside
-            class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-purple-900/40 bg-[#260645] text-white shadow-xl lg:flex"
-        >
-            <div
-                class="flex h-[80px] items-center gap-3 border-b border-white/10 px-6"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-md shadow-purple-900/30"
-                >
-                    <svg
-                        class="h-6 w-6 text-white"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
+        <aside class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r border-purple-900/40 bg-[#260645] text-white shadow-xl lg:flex">
+            <div class="flex h-[80px] items-center gap-3 border-b border-white/10 px-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-md shadow-purple-900/30">
+                    <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="m2 10 10-6 10 6-10 6-10-6Z" />
                         <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
                     </svg>
@@ -65,31 +51,21 @@ function logout() {
                     <h1 class="text-xl font-extrabold tracking-tight">
                         Bimbel<span class="text-purple-300">Pro</span>
                     </h1>
-                    <p
-                        class="text-[9px] font-bold tracking-[2px] text-purple-200"
-                    >
+                    <p class="text-[9px] font-bold tracking-[2px] text-purple-200">
                         PORTAL SISWA
                     </p>
                 </div>
             </div>
 
-            <div class="flex-1 scrollbar-thin overflow-y-auto px-4 py-6">
-                <div
-                    v-for="group in menuGroups"
-                    :key="group.title"
-                    class="mb-6"
-                >
-                    <p
-                        class="mb-2.5 px-3 text-[10px] font-bold tracking-[1.8px] text-purple-300/70"
-                    >
+            <div class="scrollbar-thin flex-1 overflow-y-auto px-4 py-6">
+                <div v-for="group in menuGroups" :key="group.title" class="mb-6">
+                    <p class="mb-2.5 px-3 text-[10px] font-bold tracking-[1.8px] text-purple-300/70">
                         {{ group.title }}
                     </p>
                     <div class="space-y-1">
                         <Link
-                            v-for="item in menuGroups.flatMap(
-                                () => group.items,
-                            )"
-                            :key="item.label"
+                            v-for="item in group.items"
+                            :key="item.href"
                             :href="item.href"
                             class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition"
                             :class="[
@@ -98,10 +74,7 @@ function logout() {
                                     : 'text-purple-100/75 hover:bg-white/10 hover:text-white',
                             ]"
                         >
-                            <span
-                                class="flex h-6 w-6 items-center justify-center text-base"
-                                >{{ item.icon }}</span
-                            >
+                            <span class="flex h-6 w-6 items-center justify-center text-base">{{ item.icon }}</span>
                             {{ item.label }}
                         </Link>
                     </div>
@@ -109,21 +82,12 @@ function logout() {
             </div>
 
             <div class="border-t border-white/10 bg-purple-950/40 p-4">
-                <div
-                    class="mb-3 flex items-center gap-3 rounded-xl bg-white/10 p-3"
-                >
-                    <div
-                        class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-xs font-bold text-white shadow-sm"
-                    >
+                <div class="mb-3 flex items-center gap-3 rounded-xl bg-white/10 p-3">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-xs font-bold text-white shadow-sm">
                         S
                     </div>
                     <div class="min-w-0">
-                        <p class="truncate text-xs font-bold">
-                            {{
-                                $page.props.auth?.user?.name ??
-                                'Siswa BimbelPro'
-                            }}
-                        </p>
+                        <p class="truncate text-xs font-bold">{{ $page.props.auth?.user?.name ?? 'Siswa BimbelPro' }}</p>
                         <p class="text-[10px] text-purple-200">Siswa Aktif</p>
                     </div>
                 </div>
@@ -140,26 +104,16 @@ function logout() {
 
         <!-- MAIN CONTENT -->
         <div class="min-h-screen lg:pl-[260px]">
-            <header
-                class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-purple-100/80 bg-white/80 px-5 backdrop-blur-xl sm:px-8"
-            >
+            <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-purple-100/80 bg-white/80 px-5 backdrop-blur-xl sm:px-8">
                 <div class="flex items-center gap-3">
-                    <div
-                        class="flex h-2.5 w-2.5 animate-pulse rounded-full bg-purple-600"
-                    ></div>
-                    <span
-                        class="text-xs font-extrabold tracking-wider text-purple-900 uppercase"
-                    >
+                    <div class="flex h-2.5 w-2.5 animate-pulse rounded-full bg-purple-600"></div>
+                    <span class="text-xs font-extrabold tracking-wider text-purple-900 uppercase">
                         BimbelPro Student Space
                     </span>
                 </div>
 
-                <div
-                    class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5"
-                >
-                    <div
-                        class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600 text-xs font-bold text-white"
-                    >
+                <div class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5">
+                    <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600 text-xs font-bold text-white">
                         S
                     </div>
                     <span class="text-xs font-bold text-slate-800">
@@ -168,10 +122,7 @@ function logout() {
                 </div>
             </header>
 
-            <div
-                v-if="$page.props.flash?.status"
-                class="mx-5 mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800 shadow-sm sm:mx-8"
-            >
+            <div v-if="$page.props.flash?.status" class="mx-5 mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-bold text-emerald-800 shadow-sm sm:mx-8">
                 ✓ {{ $page.props.flash.status }}
             </div>
 
