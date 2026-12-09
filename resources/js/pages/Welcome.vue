@@ -73,7 +73,7 @@ function formatRupiah(val: number | string) {
 <template>
     <Head title="BimbelPro - Bimbingan Belajar Terpadu & Terarah" />
 
-    <div class="min-h-screen bg-[#FAF8FF] text-slate-800 selection:bg-purple-600 selection:text-white">
+    <div class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-600 selection:text-white">
         <!-- NAVBAR -->
         <header class="sticky top-0 z-40 border-b border-purple-100 bg-white/90 backdrop-blur-md">
             <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
