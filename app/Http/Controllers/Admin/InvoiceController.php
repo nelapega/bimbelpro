@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
+use App\Models\Payment;
 use App\Models\Student;
-use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -16,38 +18,28 @@ class InvoiceController extends Controller
 {
     public function index(Request $request): Response
     {
-        $status = $request->string('status')->toString();
-        $month = $request->string('month')->toString();
+        $filter = $request->string('filter')->toString();
 
-        $invoices = Invoice::with([
-            'student:id,nis,name,parent_name,parent_phone,classroom_id',
-            'student.classroom:id,name,level',
-        ])
-            ->withSum('payments', 'amount')
-            ->when($status, fn ($q) => $q->where('status', $status))
-            ->when($month, fn ($q) => $q->where('billing_month', $month))
+        $invoices = Invoice::with(['student.classroom:id,name'])
+            ->when($filter === 'pending_verification', fn ($q) => $q->where('verification_status', 'pending'))
+            ->when($filter === 'belum_lunas', fn ($q) => $q->where('status', 'belum_lunas'))
+            ->when($filter === 'lunas', fn ($q) => $q->where('status', 'lunas'))
+            ->orderByRaw("CASE WHEN verification_status = 'pending' THEN 0 ELSE 1 END")
             ->latest()
             ->get();
 
         $students = Student::with('classroom:id,name,monthly_fee')
             ->where('status', 'aktif')
             ->orderBy('name')
-            ->get(['id', 'nis', 'name', 'classroom_id']);
+            ->get(['id', 'nis', 'name', 'classroom_id', 'parent_phone']);
 
-        $summary = [
-            'totalUnpaid' => (float) Invoice::whereIn('status', ['belum_lunas', 'terlambat'])->sum('amount'),
-            'totalPaid' => (float) Invoice::where('status', 'lunas')->sum('amount'),
-            'unpaidCount' => Invoice::whereIn('status', ['belum_lunas', 'terlambat'])->count(),
-        ];
+        $pendingVerificationCount = Invoice::where('verification_status', 'pending')->count();
 
-        return Inertia::render('Admin/Invoices/Index', [
+        return Inertia::render('admin/Invoices/Index', [
             'invoices' => $invoices,
             'students' => $students,
-            'summary' => $summary,
-            'filters' => [
-                'status' => $status,
-                'month' => $month,
-            ],
+            'pendingVerificationCount' => $pendingVerificationCount,
+            'filters' => ['filter' => $filter],
         ]);
     }
 
@@ -56,30 +48,22 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'student_id' => ['required', 'exists:students,id'],
             'title' => ['required', 'string', 'max:255'],
-            'billing_month' => ['nullable', 'string', 'max:20'],
-            'amount' => ['required', 'numeric', 'min:1000'],
+            'billing_month' => ['required', 'string', 'max:20'],
+            'amount' => ['required', 'numeric', 'min:0'],
             'due_date' => ['required', 'date'],
-            'notes' => ['nullable', 'string'],
+            'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $prefix = $validated['billing_month']
-            ? str_replace('-', '', $validated['billing_month'])
-            : now()->format('Ym');
-
-        $sequence = str_pad((string) (Invoice::count() + 1), 3, '0', STR_PAD_LEFT);
+        $monthCode = str_replace('-', '', $validated['billing_month']);
 
         Invoice::create([
-            'student_id' => $validated['student_id'],
-            'invoice_number' => "INV-{$prefix}-{$sequence}-".rand(10, 99),
-            'title' => $validated['title'],
-            'billing_month' => $validated['billing_month'] ?: now()->format('Y-m'),
-            'amount' => $validated['amount'],
-            'due_date' => $validated['due_date'],
+            ...$validated,
+            'invoice_number' => "INV-{$monthCode}-".str_pad((string) $validated['student_id'], 3, '0', STR_PAD_LEFT).'-'.rand(10, 99),
             'status' => 'belum_lunas',
-            'notes' => $validated['notes'] ?? null,
+            'verification_status' => 'none',
         ]);
 
-        return back()->with('status', 'Tagihan manual berhasil dibuat.');
+        return back()->with('status', 'Tagihan baru berhasil dibuat.');
     }
 
     public function generateMonthly(Request $request): RedirectResponse
@@ -87,82 +71,132 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'billing_month' => ['required', 'date_format:Y-m'],
             'due_date' => ['required', 'date'],
-            'notes' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $monthCarbon = Carbon::createFromFormat('!Y-m', $validated['billing_month']);
-        if (! $monthCarbon instanceof Carbon) {
-            abort(422, 'Format bulan tagihan tidak valid.');
-        }
-        $monthCarbon->setLocale('id');
-        $monthLabel = $monthCarbon->translatedFormat('F Y');
-        $prefix = str_replace('-', '', $validated['billing_month']);
+        $billingMonth = $validated['billing_month'];
+        $monthCode = str_replace('-', '', $billingMonth);
+        $monthLabel = \Carbon\Carbon::createFromFormat('Y-m', $billingMonth)->locale('id')->translatedFormat('F Y');
 
-        $activeStudents = Student::with('classroom')
+        $students = Student::with('classroom:id,name,monthly_fee')
             ->where('status', 'aktif')
             ->whereNotNull('classroom_id')
             ->get();
 
         $createdCount = 0;
-        $skippedCount = 0;
 
-        DB::transaction(function () use ($activeStudents, $validated, $monthLabel, $prefix, &$createdCount, &$skippedCount) {
-            foreach ($activeStudents as $student) {
-                $classroom = $student->classroom;
-                $fee = $classroom !== null ? (float) $classroom->monthly_fee : 0.0;
+        foreach ($students as $student) {
+            $fee = (float) ($student->classroom?->monthly_fee ?? 0);
+            if ($fee <= 0) {
+                continue;
+            }
 
-                if ($classroom === null || $fee <= 0) {
-                    $skippedCount++;
+            $exists = Invoice::where('student_id', $student->id)
+                ->where('billing_month', $billingMonth)
+                ->exists();
 
-                    continue;
-                }
-
-                $alreadyExists = Invoice::where('student_id', $student->id)
-                    ->where('billing_month', $validated['billing_month'])
-                    ->exists();
-
-                if ($alreadyExists) {
-                    $skippedCount++;
-
-                    continue;
-                }
-
-                $invNumber = "INV-{$prefix}-".str_pad((string) $student->id, 3, '0', STR_PAD_LEFT);
-
+            if (! $exists) {
                 Invoice::create([
                     'student_id' => $student->id,
-                    'invoice_number' => $invNumber,
-                    'title' => "Biaya Bimbingan Belajar {$monthLabel}",
-                    'billing_month' => $validated['billing_month'],
+                    'invoice_number' => "INV-{$monthCode}-".str_pad((string) $student->id, 3, '0', STR_PAD_LEFT).'-'.rand(10, 99),
+                    'title' => "SPP Bulanan {$monthLabel}",
+                    'billing_month' => $billingMonth,
                     'amount' => $fee,
                     'due_date' => $validated['due_date'],
                     'status' => 'belum_lunas',
-                    'notes' => $validated['notes'] ?: "Tagihan SPP Kelas {$classroom->name}",
+                    'verification_status' => 'none',
                 ]);
-
                 $createdCount++;
+            }
+        }
+
+        return back()->with('status', "Berhasil menerbitkan {$createdCount} tagihan SPP untuk periode {$monthLabel}.");
+    }
+
+    public function verifyPayment(Request $request, Invoice $invoice): RedirectResponse
+    {
+        if ($invoice->status === 'lunas') {
+            return back()->withErrors(['status' => 'Tagihan ini sudah lunas.']);
+        }
+
+        DB::transaction(function () use ($request, $invoice) {
+            $invoice->update([
+                'status' => 'lunas',
+                'verification_status' => 'approved',
+                'rejection_reason' => null,
+            ]);
+
+            if (class_exists(Payment::class) && Schema::hasTable('payments')) {
+                $paymentData = [
+                    'invoice_id' => $invoice->id,
+                    'amount' => $invoice->amount,
+                ];
+
+                if (Schema::hasColumn('payments', 'student_id')) {
+                    $paymentData['student_id'] = $invoice->student_id;
+                }
+                if (Schema::hasColumn('payments', 'payment_number')) {
+                    $paymentData['payment_number'] = 'PAY-'.now()->format('Ymd').'-'.str_pad((string) $invoice->id, 4, '0', STR_PAD_LEFT);
+                }
+                if (Schema::hasColumn('payments', 'payment_date')) {
+                    $paymentData['payment_date'] = now()->toDateString();
+                }
+                if (Schema::hasColumn('payments', 'paid_at')) {
+                    $paymentData['paid_at'] = now();
+                }
+                if (Schema::hasColumn('payments', 'method')) {
+                    $paymentData['method'] = $invoice->payment_method ?? 'Transfer Bank';
+                }
+                if (Schema::hasColumn('payments', 'payment_method')) {
+                    $paymentData['payment_method'] = $invoice->payment_method ?? 'Transfer Bank';
+                }
+                if (Schema::hasColumn('payments', 'proof_path')) {
+                    $paymentData['proof_path'] = $invoice->payment_proof;
+                }
+                if (Schema::hasColumn('payments', 'notes')) {
+                    $paymentData['notes'] = 'Verifikasi transfer siswa'.($invoice->payment_sender ? " (Pengirim: {$invoice->payment_sender})" : '');
+                }
+                if (Schema::hasColumn('payments', 'verified_by')) {
+                    $paymentData['verified_by'] = $request->user()->id;
+                }
+                if (Schema::hasColumn('payments', 'recorded_by')) {
+                    $paymentData['recorded_by'] = $request->user()->id;
+                }
+
+                Payment::create($paymentData);
             }
         });
 
-        return back()->with(
-            'status',
-            "Generate selesai: {$createdCount} tagihan {$monthLabel} dibuat ({$skippedCount} siswa dilewati)."
-        );
+        return back()->with('status', "Pembayaran tagihan {$invoice->invoice_number} berhasil diverifikasi & ditandai Lunas!");
+    }
+
+    public function rejectPayment(Request $request, Invoice $invoice): RedirectResponse
+    {
+        $validated = $request->validate([
+            'rejection_reason' => ['required', 'string', 'max:500'],
+        ]);
+
+        $invoice->update([
+            'status' => 'belum_lunas',
+            'verification_status' => 'rejected',
+            'rejection_reason' => $validated['rejection_reason'],
+        ]);
+
+        return back()->with('status', "Bukti pembayaran {$invoice->invoice_number} ditolak. Siswa dapat mengunggah ulang bukti yang valid.");
     }
 
     public function markWhatsappSent(Invoice $invoice): RedirectResponse
     {
-        $invoice->update([
-            'wa_sent_at' => now(),
-        ]);
+        if (Schema::hasColumn('invoices', 'whatsapp_sent_at')) {
+            $invoice->update(['whatsapp_sent_at' => now()]);
+        }
 
-        return back()->with('status', "Status pengiriman WhatsApp untuk {$invoice->invoice_number} diperbarui.");
+        return back()->with('status', "Log pengiriman pengingat WhatsApp untuk {$invoice->invoice_number} tercatat.");
     }
 
     public function destroy(Invoice $invoice): RedirectResponse
     {
-        if ($invoice->payments()->exists()) {
-            return back()->withErrors(['delete' => 'Tagihan yang sudah memiliki riwayat pembayaran tidak dapat dihapus.']);
+        if ($invoice->payment_proof && Storage::disk('public')->exists($invoice->payment_proof)) {
+            Storage::disk('public')->delete($invoice->payment_proof);
         }
 
         $invoice->delete();
