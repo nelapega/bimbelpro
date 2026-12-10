@@ -45,24 +45,24 @@ function formatRupiah(val: number | string) {
 <template>
     <Head title="Pendaftaran Siswa Baru | BimbelPro" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800">
+    <div class="min-h-screen bg-[#F8FAFC] py-10 font-['Plus_Jakarta_Sans'] text-slate-800">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <div class="mb-6 flex items-center justify-between">
-                <Link href="/" class="text-xs font-bold text-purple-700 hover:underline">
+                <Link href="/" class="text-xs font-bold text-blue-700 hover:underline">
                     ← Kembali ke Beranda
                 </Link>
-                <Link href="/cek-pendaftaran-siswa" class="text-xs font-bold text-slate-600 hover:text-purple-700">
+                <Link href="/cek-pendaftaran-siswa" class="text-xs font-bold text-slate-600 hover:text-blue-700">
                     Cek Status Pendaftaran →
                 </Link>
             </div>
 
-            <div class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm">
-                <div class="bg-[#260645] p-7 text-white">
-                    <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-purple-200 uppercase">
+            <div class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm">
+                <div class="bg-[#0F172A] p-7 text-white">
+                    <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-blue-200 uppercase">
                         Pendaftaran Online Siswa Baru
                     </span>
                     <h1 class="mt-3 text-2xl font-extrabold">Formulir Pendaftaran BimbelPro</h1>
-                    <p class="mt-1 text-xs leading-relaxed text-purple-200">
+                    <p class="mt-1 text-xs leading-relaxed text-blue-200">
                         Lengkapi data calon siswa dan kontak WhatsApp orang tua untuk verifikasi kelas serta aktivasi akun Portal Belajar.
                     </p>
                 </div>
@@ -74,7 +74,7 @@ function formatRupiah(val: number | string) {
                         </label>
                         <select
                             v-model="form.classroom_id"
-                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-purple-500 focus:outline-none"
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-500 focus:outline-none"
                             required
                         >
                             <option value="">-- Pilih Kelas yang Diminati --</option>
@@ -188,14 +188,14 @@ function formatRupiah(val: number | string) {
                         />
                     </div>
 
-                    <div class="rounded-xl border border-purple-100 bg-purple-50/70 p-4 text-xs leading-relaxed text-purple-900">
+                    <div class="rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-relaxed text-blue-900">
                         Setelah formulir dikirim, Anda akan mendapatkan <strong>Nomor Registrasi</strong>. Admin BimbelPro akan memverifikasi data Anda dan mengaktifkan akun Portal Siswa (password default: <strong>siswa123</strong>).
                     </div>
 
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full rounded-xl bg-purple-600 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-purple-700 disabled:opacity-50"
+                        class="w-full rounded-xl bg-blue-600 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-blue-700 disabled:opacity-50"
                     >
                         {{ form.processing ? 'Mengirim Pendaftaran...' : 'Kirim Pendaftaran Siswa Sekarang →' }}
                     </button>

@@ -59,7 +59,7 @@ defineProps<{
                     :tabindex="1"
                     autocomplete="email"
                     placeholder="nama@bimbelpro.com"
-                    class="h-12 rounded-xl border-slate-300 !bg-white px-4 text-sm !text-slate-900 shadow-none transition placeholder:text-slate-400 focus-visible:border-purple-500 focus-visible:ring-purple-100"
+                    class="h-12 rounded-xl border-slate-300 !bg-white px-4 text-sm !text-slate-900 shadow-none transition placeholder:text-slate-400 focus-visible:border-blue-500 focus-visible:ring-blue-100"
                 />
 
                 <InputError :message="errors.email" />
@@ -78,7 +78,7 @@ defineProps<{
                     <TextLink
                         v-if="canResetPassword"
                         :href="request()"
-                        class="text-xs font-semibold text-purple-600 transition hover:text-purple-800"
+                        class="text-xs font-semibold !text-blue-600 !decoration-blue-300 transition hover:!text-blue-800 hover:!decoration-blue-800"
                         :tabindex="5"
                     >
                         Lupa sandi?
@@ -92,7 +92,7 @@ defineProps<{
                     :tabindex="2"
                     autocomplete="current-password"
                     placeholder="Masukkan kata sandi akun"
-                    class="h-12 rounded-xl border-slate-300 !bg-white !text-slate-900 focus-visible:border-purple-500 focus-visible:ring-purple-100"
+                    class="h-12 rounded-xl border-slate-300 !bg-white !text-slate-900 focus-visible:border-blue-500 focus-visible:ring-blue-100"
                 />
 
                 <InputError :message="errors.password" />
@@ -112,7 +112,7 @@ defineProps<{
             <!-- LOGIN BUTTON -->
             <Button
                 type="submit"
-                class="mt-2 h-12 w-full rounded-xl !bg-purple-600 text-sm font-bold !text-white shadow-lg shadow-purple-500/25 transition hover:!bg-purple-700 disabled:opacity-50"
+                class="mt-2 h-12 w-full rounded-xl !bg-blue-600 text-sm font-bold !text-white shadow-lg shadow-blue-500/25 transition hover:!bg-blue-700 disabled:opacity-50"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"
@@ -123,10 +123,10 @@ defineProps<{
         </div>
 
         <!-- BOTTOM INFORMATION & CALON TUTOR CTA -->
-        <div class="rounded-2xl border border-purple-100 bg-purple-50/70 p-4">
+        <div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
             <div class="flex items-start gap-3">
                 <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-200/70 text-purple-700"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-200/70 text-blue-700"
                 >
                     <svg
                         class="h-5 w-5"
@@ -141,17 +141,17 @@ defineProps<{
                 </div>
 
                 <div>
-                    <p class="text-xs font-bold text-purple-950">
+                    <p class="text-xs font-bold text-blue-950">
                         Khusus Pengguna Terdaftar
                     </p>
-                    <p class="mt-1 text-[11px] leading-5 text-purple-800/80">
+                    <p class="mt-1 text-[11px] leading-5 text-blue-800/80">
                         Akun Admin, Tutor, dan Siswa diterbitkan oleh sistem BimbelPro.
                         Belum memiliki akun pengajar?
                     </p>
                     <div class="mt-2">
                         <Link
                             href="/daftar-tutor"
-                            class="text-xs font-extrabold text-purple-700 underline hover:text-purple-900"
+                            class="text-xs font-extrabold text-blue-700 underline hover:text-blue-900"
                         >
                             Ajukan Pendaftaran Jadi Calon Tutor →
                         </Link>

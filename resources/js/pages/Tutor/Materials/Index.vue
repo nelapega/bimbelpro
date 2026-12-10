@@ -81,7 +81,7 @@ function deleteMaterial(id: number) {
             <select
                 v-model="filterClassroom"
                 @change="applyFilter"
-                class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
+                class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
             >
                 <option value="">Semua Kelas Saya</option>
                 <option v-for="c in classrooms" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -90,7 +90,7 @@ function deleteMaterial(id: number) {
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- FORM UPLOAD BAHAN AJAR -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                 <h2 class="mb-4 text-base font-extrabold text-slate-900">Bagikan Materi Baru</h2>
 
                 <form @submit.prevent="submit" class="space-y-4">
@@ -138,7 +138,7 @@ function deleteMaterial(id: number) {
                             type="file"
                             accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png"
                             @change="handleFileChange"
-                            class="w-full rounded-xl border border-dashed border-purple-300 bg-purple-50/40 p-2.5 text-xs"
+                            class="w-full rounded-xl border border-dashed border-blue-300 bg-blue-50/40 p-2.5 text-xs"
                             required
                         />
                         <p v-if="form.errors.file" class="mt-1 text-xs text-rose-600">{{ form.errors.file }}</p>
@@ -171,7 +171,7 @@ function deleteMaterial(id: number) {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
+                        class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
                     >
                         {{ form.processing ? 'Mengunggah...' : '+ Bagikan Bahan Ajar' }}
                     </button>
@@ -183,11 +183,11 @@ function deleteMaterial(id: number) {
                 <div
                     v-for="item in materials"
                     :key="item.id"
-                    class="flex flex-col justify-between gap-4 rounded-2xl border border-purple-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+                    class="flex flex-col justify-between gap-4 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
                 >
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="rounded-md bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-800">
+                            <span class="rounded-md bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
                                 {{ item.classroom.name }}
                             </span>
                             <span v-if="item.meeting_number" class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
@@ -214,7 +214,7 @@ function deleteMaterial(id: number) {
                             v-if="item.type === 'document' && item.file_path"
                             :href="`/storage/${item.file_path}`"
                             target="_blank"
-                            class="rounded-xl bg-purple-50 px-3.5 py-2 text-xs font-bold text-purple-800 ring-1 ring-purple-200 hover:bg-purple-100"
+                            class="rounded-xl bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-800 ring-1 ring-blue-200 hover:bg-blue-100"
                         >
                             Unduh / Lihat
                         </a>
@@ -235,7 +235,7 @@ function deleteMaterial(id: number) {
                     </div>
                 </div>
 
-                <div v-if="materials.length === 0" class="rounded-2xl border border-purple-100 bg-white p-10 text-center text-sm text-slate-400">
+                <div v-if="materials.length === 0" class="rounded-2xl border border-blue-100 bg-white p-10 text-center text-sm text-slate-400">
                     Belum ada bahan ajar yang diunggah untuk kelas ini.
                 </div>
             </div>

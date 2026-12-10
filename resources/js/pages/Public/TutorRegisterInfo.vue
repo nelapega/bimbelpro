@@ -93,38 +93,42 @@ function getStatusInfo(status: string) {
     <Head title="Informasi & Cek Status Pendaftaran Tutor | BimbelPro" />
 
     <div
-        class="min-h-screen bg-[#FAF8FF] pb-16 font-['Plus_Jakarta_Sans'] text-slate-800"
+        class="min-h-screen bg-[#F8FAFC] pb-16 font-['Plus_Jakarta_Sans'] text-slate-800"
     >
         <!-- LIQUID GLASS FLOATING NAVBAR -->
         <header
             class="sticky top-4 z-50 mx-auto max-w-5xl px-4 pt-2 sm:px-6 lg:px-8"
         >
             <nav
-                class="relative flex items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-5 py-3.5 shadow-lg shadow-purple-500/5 backdrop-blur-xl transition-all sm:px-6"
+                class="relative flex items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-5 py-3.5 shadow-lg shadow-blue-500/5 backdrop-blur-xl transition-all sm:px-6"
             >
                 <Link href="/" class="group flex items-center gap-3">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 font-extrabold text-white shadow-md shadow-purple-500/30 transition-transform group-hover:scale-105"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#1E40AF] to-[#2563EB] text-white shadow-md shadow-blue-500/30 transition-transform group-hover:scale-105"
                     >
-                        B
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m2 10 10-6 10 6-10 6-10-6Z" />
+                            <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
+                            <path d="M22 10v6" />
+                        </svg>
                     </div>
                     <span
                         class="text-xl font-extrabold tracking-tight text-slate-900"
                     >
-                        Bimbel<span class="text-purple-600">Pro</span>
+                        Bimbel<span class="text-blue-600">Pro</span>
                     </span>
                 </Link>
 
                 <div class="flex items-center gap-3">
                     <Link
                         href="/daftar-tutor"
-                        class="rounded-xl border border-purple-200 bg-purple-50/80 px-4 py-2 text-xs font-bold text-purple-700 shadow-sm transition-all hover:bg-purple-100"
+                        class="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2 text-xs font-bold text-blue-700 shadow-sm transition-all hover:bg-blue-100"
                     >
                         Form Pendaftaran
                     </Link>
                     <Link
                         href="/login"
-                        class="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-purple-500/25 transition-all hover:opacity-95"
+                        class="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 transition-all hover:opacity-95"
                     >
                         Masuk Sistem
                     </Link>
@@ -132,8 +136,23 @@ function getStatusInfo(status: string) {
             </nav>
         </header>
 
-        <main class="px-5 py-12 sm:px-6 lg:py-16">
-            <div class="mx-auto max-w-4xl space-y-10">
+        <main class="px-5 py-10 sm:px-6 lg:py-14">
+            <div class="mx-auto max-w-4xl space-y-8">
+                <div class="flex items-center justify-between">
+                    <Link
+                        href="/"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 transition hover:text-blue-900 hover:underline"
+                    >
+                        ← Kembali ke Beranda
+                    </Link>
+                    <Link
+                        href="/daftar-tutor"
+                        class="text-xs font-bold text-slate-600 transition hover:text-blue-700"
+                    >
+                        Daftar Jadi Calon Tutor →
+                    </Link>
+                </div>
+
                 <!-- STATUS MESSAGE IF ANY -->
                 <div
                     v-if="$page.props.flash?.status"
@@ -144,9 +163,9 @@ function getStatusInfo(status: string) {
 
                 <!-- CEK STATUS SECTION -->
                 <div
-                    class="rounded-3xl border border-purple-100 bg-white p-6 shadow-xl shadow-purple-500/5 sm:p-8"
+                    class="rounded-3xl border border-blue-100 bg-white p-6 shadow-xl shadow-blue-500/5 sm:p-8"
                 >
-                    <div class="mb-2 flex items-center gap-3 text-purple-700">
+                    <div class="mb-2 flex items-center gap-3 text-blue-700">
                         <span class="text-xl">◷</span>
                         <h2 class="text-lg font-extrabold text-slate-900">
                             Cek Status Pengajuan Pendaftaran Tutor
@@ -167,11 +186,11 @@ function getStatusInfo(status: string) {
                             type="email"
                             required
                             placeholder="Ketik email pendaftaran Anda..."
-                            class="h-12 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                            class="h-12 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                         />
                         <button
                             type="submit"
-                            class="h-12 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 font-bold text-white shadow-md transition hover:brightness-110"
+                            class="h-12 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 font-bold text-white shadow-md transition hover:brightness-110"
                         >
                             Cek Status
                         </button>
@@ -242,10 +261,10 @@ function getStatusInfo(status: string) {
                             <!-- PROGRESS TRACKER (hanya untuk status normal flow, bukan ditolak) -->
                             <div
                                 v-if="application.status !== 'ditolak'"
-                                class="mb-4 rounded-2xl border border-purple-100 bg-white p-5"
+                                class="mb-4 rounded-2xl border border-blue-100 bg-white p-5"
                             >
                                 <p
-                                    class="mb-5 text-xs font-extrabold tracking-wider text-purple-900 uppercase"
+                                    class="mb-5 text-xs font-extrabold tracking-wider text-blue-900 uppercase"
                                 >
                                     Progres Seleksi Anda
                                 </p>
@@ -259,7 +278,7 @@ function getStatusInfo(status: string) {
                                     ></div>
                                     <!-- Progress line filled -->
                                     <div
-                                        class="absolute top-5 h-0.5 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-700"
+                                        class="absolute top-5 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-700"
                                         :style="{
                                             left: '20px',
                                             width:
@@ -291,7 +310,7 @@ function getStatusInfo(status: string) {
                                                 :class="[
                                                     application.status ===
                                                     step.key
-                                                        ? 'scale-110 border-purple-500 bg-purple-600 text-white shadow-lg shadow-purple-200/60'
+                                                        ? 'scale-110 border-blue-500 bg-blue-600 text-white shadow-lg shadow-blue-200/60'
                                                         : getActiveStepIndex(
                                                                 application.status,
                                                             ) > idx
@@ -323,7 +342,7 @@ function getStatusInfo(status: string) {
                                                     :class="
                                                         application.status ===
                                                         step.key
-                                                            ? 'text-purple-700'
+                                                            ? 'text-blue-700'
                                                             : getActiveStepIndex(
                                                                     application.status,
                                                                 ) > idx
@@ -345,7 +364,7 @@ function getStatusInfo(status: string) {
 
                                 <!-- Deskripsi tahap aktif -->
                                 <div
-                                    class="mt-5 rounded-xl border border-purple-100 bg-purple-50 p-4 text-xs leading-relaxed text-slate-600"
+                                    class="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4 text-xs leading-relaxed text-slate-600"
                                 >
                                     <p class="mb-1 font-bold text-slate-800">
                                         {{
@@ -451,7 +470,7 @@ function getStatusInfo(status: string) {
                             </p>
                             <p class="mt-1 text-xs text-slate-500">
                                 Tidak ada pengajuan pendaftaran dengan email
-                                <span class="font-bold text-purple-600">{{
+                                <span class="font-bold text-blue-600">{{
                                     searchedEmail
                                 }}</span
                                 >.
@@ -459,7 +478,7 @@ function getStatusInfo(status: string) {
                             <div class="mt-4">
                                 <Link
                                     href="/daftar-tutor"
-                                    class="text-xs font-bold text-purple-600 hover:text-purple-800"
+                                    class="text-xs font-bold text-blue-600 hover:text-blue-800"
                                 >
                                     Belum mendaftar? Klik di sini untuk daftar
                                     sebagai calon tutor →
@@ -471,7 +490,7 @@ function getStatusInfo(status: string) {
 
                 <!-- ALUR LENGKAP PENERIMAAN -->
                 <div
-                    class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm sm:p-8"
+                    class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8"
                 >
                     <h2 class="mb-6 text-lg font-extrabold text-slate-900">
                         Alur Penerimaan Calon Pengajar BimbelPro
@@ -479,10 +498,10 @@ function getStatusInfo(status: string) {
 
                     <div class="grid gap-6 sm:grid-cols-2">
                         <div
-                            class="flex gap-4 rounded-2xl border border-purple-100/60 bg-purple-50/60 p-4"
+                            class="flex gap-4 rounded-2xl border border-blue-100/60 bg-blue-50/60 p-4"
                         >
                             <div
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-sm font-bold text-white"
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white"
                             >
                                 1
                             </div>
@@ -501,7 +520,7 @@ function getStatusInfo(status: string) {
                         </div>
 
                         <div
-                            class="flex gap-4 rounded-2xl border border-purple-100/60 bg-purple-50/60 p-4"
+                            class="flex gap-4 rounded-2xl border border-blue-100/60 bg-blue-50/60 p-4"
                         >
                             <div
                                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white"
@@ -523,10 +542,10 @@ function getStatusInfo(status: string) {
                         </div>
 
                         <div
-                            class="flex gap-4 rounded-2xl border border-purple-100/60 bg-purple-50/60 p-4"
+                            class="flex gap-4 rounded-2xl border border-blue-100/60 bg-blue-50/60 p-4"
                         >
                             <div
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-sm font-bold text-white"
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white"
                             >
                                 3
                             </div>
@@ -545,7 +564,7 @@ function getStatusInfo(status: string) {
                         </div>
 
                         <div
-                            class="flex gap-4 rounded-2xl border border-purple-100/60 bg-purple-50/60 p-4"
+                            class="flex gap-4 rounded-2xl border border-blue-100/60 bg-blue-50/60 p-4"
                         >
                             <div
                                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white"

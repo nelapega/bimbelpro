@@ -139,11 +139,11 @@ function deleteStudent(id: number) {
                     @keyup.enter="handleSearch"
                     type="text"
                     placeholder="Cari nama / NIS / wali..."
-                    class="rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-xs focus:border-purple-500 focus:outline-none"
+                    class="rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-xs focus:border-blue-500 focus:outline-none"
                 />
                 <button
                     @click="openCreate"
-                    class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                    class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
                 >
                     + Tambah Siswa
                 </button>
@@ -151,12 +151,12 @@ function deleteStudent(id: number) {
         </div>
 
         <div
-            class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm"
         >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase"
                     >
                         <tr>
                             <th class="px-5 py-3.5">NIS & Nama Siswa</th>
@@ -170,11 +170,11 @@ function deleteStudent(id: number) {
                         <tr
                             v-for="st in students"
                             :key="st.id"
-                            class="hover:bg-purple-50/30"
+                            class="hover:bg-blue-50/30"
                         >
                             <td class="px-5 py-4">
                                 <span
-                                    class="text-[11px] font-bold text-purple-700"
+                                    class="text-[11px] font-bold text-blue-700"
                                     >{{ st.nis }}</span
                                 >
                                 <p class="font-bold text-slate-900">
@@ -231,7 +231,7 @@ function deleteStudent(id: number) {
                                                 activeSemester.id
                                         "
                                         @click="renewSemester(st.id)"
-                                        class="rounded-lg bg-purple-100 px-2.5 py-1.5 text-purple-800 hover:bg-purple-200"
+                                        class="rounded-lg bg-blue-100 px-2.5 py-1.5 text-blue-800 hover:bg-blue-200"
                                     >
                                         Perpanjang Smt
                                     </button>
@@ -443,12 +443,12 @@ function deleteStudent(id: number) {
 
                     <div v-if="!editingId" class="sm:col-span-2">
                         <label
-                            class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/70 p-3 text-xs font-bold text-purple-900"
+                            class="flex items-center gap-2.5 rounded-xl border border-blue-100 bg-blue-50/70 p-3 text-xs font-bold text-blue-900"
                         >
                             <input
                                 v-model="form.create_account"
                                 type="checkbox"
-                                class="rounded text-purple-600"
+                                class="rounded text-blue-600"
                             />
                             Sekaligus buatkan akun login Portal Siswa (Password
                             default: siswa123)
@@ -466,7 +466,7 @@ function deleteStudent(id: number) {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-700"
+                            class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
                         >
                             Simpan Data Siswa
                         </button>

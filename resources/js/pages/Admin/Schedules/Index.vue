@@ -77,7 +77,7 @@ function deleteSchedule(item: any) {
 
             <button
                 @click="openCreate"
-                class="inline-flex items-center gap-2 rounded-2xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-500/20 transition hover:bg-purple-700"
+                class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition hover:bg-blue-700"
             >
                 <span>+ Tambah Jadwal Baru</span>
             </button>
@@ -85,12 +85,12 @@ function deleteSchedule(item: any) {
 
         <!-- SCHEDULES TABLE -->
         <div
-            class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm"
         >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-600">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/50 text-[11px] font-extrabold text-purple-900 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/50 text-[11px] font-extrabold text-blue-900 uppercase"
                     >
                         <tr>
                             <th class="px-6 py-4">Hari & Jam</th>
@@ -105,11 +105,11 @@ function deleteSchedule(item: any) {
                         <tr
                             v-for="s in schedules"
                             :key="s.id"
-                            class="transition hover:bg-purple-50/20"
+                            class="transition hover:bg-blue-50/20"
                         >
                             <td class="px-6 py-4">
                                 <span
-                                    class="block text-sm font-extrabold text-purple-800"
+                                    class="block text-sm font-extrabold text-blue-800"
                                     >{{ s.day }}</span
                                 >
                                 <span
@@ -183,7 +183,7 @@ function deleteSchedule(item: any) {
                         <select
                             v-model="form.classroom_id"
                             required
-                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none"
+                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-blue-500 focus:outline-none"
                         >
                             <option value="">Pilih Kelas</option>
                             <option
@@ -203,7 +203,7 @@ function deleteSchedule(item: any) {
                         <select
                             v-model="form.tutor_id"
                             required
-                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none"
+                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-blue-500 focus:outline-none"
                         >
                             <option value="">Pilih Tutor</option>
                             <option
@@ -224,7 +224,7 @@ function deleteSchedule(item: any) {
                             <select
                                 v-model="form.day"
                                 required
-                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-purple-500 focus:outline-none"
+                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-blue-500 focus:outline-none"
                             >
                                 <option value="Senin">Senin</option>
                                 <option value="Selasa">Selasa</option>
@@ -244,7 +244,7 @@ function deleteSchedule(item: any) {
                                 required
                                 type="text"
                                 placeholder="15:30"
-                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-purple-500 focus:outline-none"
+                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-blue-500 focus:outline-none"
                             />
                         </div>
                         <div>
@@ -256,7 +256,7 @@ function deleteSchedule(item: any) {
                                 required
                                 type="text"
                                 placeholder="17:00"
-                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-purple-500 focus:outline-none"
+                                class="h-10 w-full rounded-xl border border-slate-200 px-2 focus:border-blue-500 focus:outline-none"
                             />
                         </div>
                     </div>
@@ -269,7 +269,7 @@ function deleteSchedule(item: any) {
                             v-model="form.room"
                             type="text"
                             placeholder="Ruang Galileo"
-                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none"
+                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-blue-500 focus:outline-none"
                         />
                     </div>
 
@@ -281,7 +281,7 @@ function deleteSchedule(item: any) {
                             v-model="form.topic"
                             type="text"
                             placeholder="Kalkulus Lanjut / Bedah Soal UTBK"
-                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-purple-500 focus:outline-none"
+                            class="h-10 w-full rounded-xl border border-slate-200 px-3 focus:border-blue-500 focus:outline-none"
                         />
                     </div>
 
@@ -297,7 +297,7 @@ function deleteSchedule(item: any) {
                         </button>
                         <button
                             type="submit"
-                            class="rounded-xl bg-purple-600 px-5 py-2 font-bold text-white hover:bg-purple-700"
+                            class="rounded-xl bg-blue-600 px-5 py-2 font-bold text-white hover:bg-blue-700"
                         >
                             Simpan Jadwal
                         </button>

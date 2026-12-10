@@ -88,7 +88,7 @@ function formatDate(dateStr: string) {
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- FORM TAMBAH / EDIT -->
             <div
-                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <h2 class="mb-4 text-base font-bold text-slate-900">
                     {{
@@ -108,7 +108,7 @@ function formatDate(dateStr: string) {
                             v-model="form.name"
                             type="text"
                             placeholder="Contoh: Semester Ganjil 2026/2027"
-                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
                             required
                         />
                         <p
@@ -127,7 +127,7 @@ function formatDate(dateStr: string) {
                         <input
                             v-model="form.start_date"
                             type="date"
-                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
                             required
                         />
                     </div>
@@ -140,7 +140,7 @@ function formatDate(dateStr: string) {
                         <input
                             v-model="form.end_date"
                             type="date"
-                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
                             required
                         />
                         <p
@@ -152,12 +152,12 @@ function formatDate(dateStr: string) {
                     </div>
 
                     <label
-                        class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3 text-xs font-semibold text-purple-900"
+                        class="flex items-center gap-2.5 rounded-xl border border-blue-100 bg-blue-50/60 p-3 text-xs font-semibold text-blue-900"
                     >
                         <input
                             v-model="form.is_active"
                             type="checkbox"
-                            class="rounded text-purple-600 focus:ring-purple-500"
+                            class="rounded text-blue-600 focus:ring-blue-500"
                         />
                         Jadikan Semester Aktif Sekarang
                     </label>
@@ -166,7 +166,7 @@ function formatDate(dateStr: string) {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="flex-1 rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
+                            class="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
                         >
                             {{
                                 editingId
@@ -189,11 +189,11 @@ function formatDate(dateStr: string) {
             <!-- DAFTAR SEMESTER -->
             <div class="lg:col-span-2">
                 <div
-                    class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+                    class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm"
                 >
                     <table class="w-full text-left text-sm">
                         <thead
-                            class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                            class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase"
                         >
                             <tr>
                                 <th class="px-5 py-3.5">Periode</th>
@@ -207,7 +207,7 @@ function formatDate(dateStr: string) {
                             <tr
                                 v-for="period in periods"
                                 :key="period.id"
-                                class="hover:bg-purple-50/30"
+                                class="hover:bg-blue-50/30"
                             >
                                 <td class="px-5 py-4 font-bold text-slate-900">
                                     {{ period.name }}
@@ -249,7 +249,7 @@ function formatDate(dateStr: string) {
                                         <button
                                             v-if="!period.is_active"
                                             @click="setActive(period.id)"
-                                            class="rounded-lg bg-purple-100 px-2.5 py-1.5 text-purple-800 hover:bg-purple-200"
+                                            class="rounded-lg bg-blue-100 px-2.5 py-1.5 text-blue-800 hover:bg-blue-200"
                                         >
                                             Aktifkan
                                         </button>

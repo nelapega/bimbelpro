@@ -29,9 +29,9 @@ defineProps<{
             </p>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                     <tr>
                         <th class="px-5 py-3.5">Hari & Waktu</th>
                         <th class="px-5 py-3.5">Kelas & Level</th>
@@ -40,9 +40,9 @@ defineProps<{
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                    <tr v-for="sch in schedules" :key="sch.id" class="hover:bg-purple-50/30">
+                    <tr v-for="sch in schedules" :key="sch.id" class="hover:bg-blue-50/30">
                         <td class="px-5 py-4">
-                            <p class="font-bold text-purple-900">{{ sch.day }}</p>
+                            <p class="font-bold text-blue-900">{{ sch.day }}</p>
                             <p class="text-xs text-slate-600">{{ sch.start_time }} - {{ sch.end_time }}</p>
                         </td>
                         <td class="px-5 py-4">

@@ -37,7 +37,7 @@ function formatDate(dateStr: string) {
             <div
                 v-for="item in announcements"
                 :key="item.id"
-                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <div class="flex flex-wrap items-center gap-2">
                     <span v-if="item.is_pinned" class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">

@@ -206,14 +206,14 @@ function formatDate(dateStr: string) {
         </div>
 
         <!-- FILTER TABS -->
-        <div class="flex flex-wrap gap-2 border-b border-purple-100 pb-3">
+        <div class="flex flex-wrap gap-2 border-b border-blue-100 pb-3">
             <button
                 @click="filterBy('all')"
                 class="rounded-xl px-4 py-2 text-xs font-bold transition"
                 :class="
                     currentFilter === 'all'
-                        ? 'bg-purple-600 text-white'
-                        : 'bg-white text-slate-600 hover:bg-purple-50'
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white text-slate-600 hover:bg-blue-50'
                 "
             >
                 Semua ({{ counts.all }})
@@ -266,12 +266,12 @@ function formatDate(dateStr: string) {
 
         <!-- TABLE -->
         <div
-            class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm"
         >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-600">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/50 text-[11px] font-extrabold text-purple-900 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/50 text-[11px] font-extrabold text-blue-900 uppercase"
                     >
                         <tr>
                             <th class="px-6 py-4">Nama & Kontak</th>
@@ -286,7 +286,7 @@ function formatDate(dateStr: string) {
                         <tr
                             v-for="app in applications"
                             :key="app.id"
-                            class="transition hover:bg-purple-50/30"
+                            class="transition hover:bg-blue-50/30"
                         >
                             <td class="px-6 py-4">
                                 <p class="font-extrabold text-slate-900">
@@ -300,7 +300,7 @@ function formatDate(dateStr: string) {
                                 </p>
                             </td>
                             <td class="px-6 py-4">
-                                <p class="font-bold text-purple-700">
+                                <p class="font-bold text-blue-700">
                                     {{ app.subject_specialization }}
                                 </p>
                                 <p class="text-[11px] text-slate-500">
@@ -330,7 +330,7 @@ function formatDate(dateStr: string) {
                             <td class="px-6 py-4 text-right">
                                 <button
                                     @click="openModal(app)"
-                                    class="rounded-xl bg-purple-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700"
+                                    class="rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
                                 >
                                     Proses →
                                 </button>
@@ -388,7 +388,7 @@ function formatDate(dateStr: string) {
                     <div class="space-y-6 p-6">
                         <!-- BIODATA RINGKAS -->
                         <div
-                            class="grid grid-cols-2 gap-3 rounded-2xl border border-purple-100 bg-purple-50/70 p-4 text-xs"
+                            class="grid grid-cols-2 gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-xs"
                         >
                             <div>
                                 <span class="text-slate-500">Pendidikan</span>
@@ -400,7 +400,7 @@ function formatDate(dateStr: string) {
                                 <span class="text-slate-500"
                                     >Mata Pelajaran Keahlian</span
                                 >
-                                <p class="mt-0.5 font-bold text-purple-700">
+                                <p class="mt-0.5 font-bold text-blue-700">
                                     {{ selectedApp.subject_specialization }}
                                 </p>
                             </div>
@@ -419,7 +419,7 @@ function formatDate(dateStr: string) {
                                 <a
                                     :href="selectedApp.portfolio_url"
                                     target="_blank"
-                                    class="mt-0.5 block truncate font-bold text-purple-600 hover:underline"
+                                    class="mt-0.5 block truncate font-bold text-blue-600 hover:underline"
                                     >Buka Link ↗</a
                                 >
                             </div>
@@ -442,7 +442,7 @@ function formatDate(dateStr: string) {
                         ============================== -->
                         <div>
                             <p
-                                class="mb-5 text-xs font-extrabold tracking-wider text-purple-900 uppercase"
+                                class="mb-5 text-xs font-extrabold tracking-wider text-blue-900 uppercase"
                             >
                                 Perbarui Tahap Seleksi — Klik tahap yang sesuai
                             </p>
@@ -456,7 +456,7 @@ function formatDate(dateStr: string) {
                                 ></div>
                                 <!-- Filled connector -->
                                 <div
-                                    class="absolute top-5 h-0.5 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-500"
+                                    class="absolute top-5 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500"
                                     :style="{
                                         left: '56px',
                                         width: isRejected
@@ -483,11 +483,11 @@ function formatDate(dateStr: string) {
                                             class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 text-base font-bold transition-all duration-200"
                                             :class="[
                                                 modalStatus === step.key
-                                                    ? 'scale-110 border-purple-500 bg-purple-600 text-white shadow-lg shadow-purple-300/50'
+                                                    ? 'scale-110 border-blue-500 bg-blue-600 text-white shadow-lg shadow-blue-300/50'
                                                     : !isRejected &&
                                                         mainFlowIndex > idx
                                                       ? 'border-emerald-400 bg-emerald-500 text-white'
-                                                      : 'border-slate-200 bg-white text-slate-400 group-hover:border-purple-400 group-hover:bg-purple-50 group-hover:text-purple-600',
+                                                      : 'border-slate-200 bg-white text-slate-400 group-hover:border-blue-400 group-hover:bg-blue-50 group-hover:text-blue-600',
                                             ]"
                                         >
                                             <span
@@ -507,7 +507,7 @@ function formatDate(dateStr: string) {
                                                 class="text-[10px] leading-tight font-extrabold"
                                                 :class="
                                                     modalStatus === step.key
-                                                        ? 'text-purple-700'
+                                                        ? 'text-blue-700'
                                                         : 'text-slate-600'
                                                 "
                                             >
@@ -579,7 +579,7 @@ function formatDate(dateStr: string) {
                                 :class="
                                     isRejected
                                         ? 'border-rose-200 bg-rose-50 text-rose-700'
-                                        : 'border-purple-100 bg-purple-50/50 text-slate-600'
+                                        : 'border-blue-100 bg-blue-50/50 text-slate-600'
                                 "
                             >
                                 <p
@@ -661,7 +661,7 @@ function formatDate(dateStr: string) {
                                 v-model="modalNotes"
                                 rows="3"
                                 placeholder="Contoh: Lulus wawancara teknis. Ditugaskan mengajar Matematika SMA. Silakan hubungi admin untuk jadwal orientasi."
-                                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs focus:border-purple-500 focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             ></textarea>
                         </div>
                     </div>
@@ -685,7 +685,7 @@ function formatDate(dateStr: string) {
                                     ? 'bg-rose-600 hover:bg-rose-700'
                                     : modalStatus === 'diterima'
                                       ? 'bg-emerald-600 hover:bg-emerald-700'
-                                      : 'bg-purple-600 hover:bg-purple-700'
+                                      : 'bg-blue-600 hover:bg-blue-700'
                             "
                         >
                             <span v-if="isSaving">⏳ Menyimpan...</span>

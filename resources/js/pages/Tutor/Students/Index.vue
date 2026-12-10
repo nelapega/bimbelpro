@@ -42,16 +42,16 @@ function applyFilter() {
             <select
                 v-model="filterClassroom"
                 @change="applyFilter"
-                class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
+                class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
             >
                 <option value="">Semua Kelas Saya</option>
                 <option v-for="c in classrooms" :key="c.id" :value="c.id">{{ c.name }}</option>
             </select>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                     <tr>
                         <th class="px-5 py-3.5">NIS</th>
                         <th class="px-5 py-3.5">Nama Siswa</th>
@@ -60,12 +60,12 @@ function applyFilter() {
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                    <tr v-for="st in students" :key="st.id" class="hover:bg-purple-50/30">
-                        <td class="px-5 py-4 text-xs font-bold text-purple-700">{{ st.nis }}</td>
+                    <tr v-for="st in students" :key="st.id" class="hover:bg-blue-50/30">
+                        <td class="px-5 py-4 text-xs font-bold text-blue-700">{{ st.nis }}</td>
                         <td class="px-5 py-4 font-bold text-slate-900">{{ st.name }}</td>
                         <td class="px-5 py-4 text-xs font-semibold text-slate-700">
                             {{ st.classroom?.name ?? '-' }}
-                            <span v-if="st.classroom?.level" class="ml-1 rounded bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-purple-800">
+                            <span v-if="st.classroom?.level" class="ml-1 rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800">
                                 {{ st.classroom.level }}
                             </span>
                         </td>

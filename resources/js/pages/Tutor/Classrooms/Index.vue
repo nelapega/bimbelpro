@@ -34,11 +34,11 @@ defineProps<{
             <div
                 v-for="cls in classrooms"
                 :key="cls.id"
-                class="flex flex-col justify-between rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="flex flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <div>
                     <div class="flex items-center justify-between gap-2">
-                        <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                        <span class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
                             {{ cls.grade_level }} {{ cls.level ? `· ${cls.level}` : '' }}
                         </span>
                         <span class="text-xs font-semibold text-slate-400">
@@ -47,7 +47,7 @@ defineProps<{
                     </div>
 
                     <h2 class="mt-3 text-lg font-extrabold text-slate-900">{{ cls.name }}</h2>
-                    <p class="text-xs font-semibold text-purple-700">Mata Pelajaran: {{ cls.subject }}</p>
+                    <p class="text-xs font-semibold text-blue-700">Mata Pelajaran: {{ cls.subject }}</p>
                     <p class="mt-1 text-xs text-slate-500">Ruang: {{ cls.room ?? '-' }}</p>
 
                     <div class="mt-4 flex flex-wrap gap-1.5">
@@ -69,13 +69,13 @@ defineProps<{
                     <div class="flex gap-2">
                         <Link
                             :href="`/tutor/bahan-ajar?classroom_id=${cls.id}`"
-                            class="rounded-xl bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-800 hover:bg-purple-100"
+                            class="rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100"
                         >
                             Bahan Ajar
                         </Link>
                         <Link
                             :href="`/tutor/absensi?classroom_id=${cls.id}`"
-                            class="rounded-xl bg-purple-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-purple-700"
+                            class="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700"
                         >
                             Absensi
                         </Link>

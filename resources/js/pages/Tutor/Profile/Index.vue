@@ -93,11 +93,11 @@ function submitPassword() {
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-12">
             <!-- KARTU IDENTITAS TUTOR (KIRI - 5 KOLOM) -->
             <div class="xl:col-span-5">
-                <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+                <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
                     <!-- BANNER KARTU TUTOR -->
-                    <div class="bg-[#260645] p-6 text-white">
+                    <div class="bg-[#0F172A] p-6 text-white">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-purple-200 uppercase">
+                            <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-wider text-blue-200 uppercase">
                                 Kartu Identitas Tutor
                             </span>
                             <span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/30">
@@ -112,7 +112,7 @@ function submitPassword() {
                                     type="button"
                                     @click="triggerFileInput"
                                     title="Klik untuk ganti foto profil"
-                                    class="group relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-purple-600 text-lg font-extrabold text-white shadow-md ring-2 ring-white/25 transition hover:ring-purple-300"
+                                    class="group relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-blue-600 text-lg font-extrabold text-white shadow-md ring-2 ring-white/25 transition hover:ring-blue-300"
                                 >
                                     <img
                                         v-if="user.avatar"
@@ -140,7 +140,7 @@ function submitPassword() {
                                 <h2 class="truncate text-lg font-extrabold text-white">
                                     {{ user.name }}
                                 </h2>
-                                <p class="truncate text-xs text-purple-200">
+                                <p class="truncate text-xs text-blue-200">
                                     {{ user.email }}
                                 </p>
                                 <button
@@ -164,8 +164,8 @@ function submitPassword() {
                     <div class="p-6">
                         <div v-if="application" class="space-y-3">
                             <!-- SPESIALISASI -->
-                            <div class="rounded-xl border border-purple-100 bg-purple-50/40 p-3.5">
-                                <span class="block text-[11px] font-bold tracking-wider text-purple-800 uppercase">
+                            <div class="rounded-xl border border-blue-100 bg-blue-50/40 p-3.5">
+                                <span class="block text-[11px] font-bold tracking-wider text-blue-800 uppercase">
                                     Spesialisasi Mata Pelajaran
                                 </span>
                                 <p class="mt-1 text-sm font-extrabold text-slate-900">
@@ -209,8 +209,8 @@ function submitPassword() {
                             Data kualifikasi pendaftaran tutor tidak ditemukan pada akun ini.
                         </p>
 
-                        <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 p-3.5 text-xs leading-relaxed text-purple-900">
-                            <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-purple-600 text-[10px] font-bold text-white">
+                        <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/60 p-3.5 text-xs leading-relaxed text-blue-900">
+                            <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white">
                                 i
                             </span>
                             <p>
@@ -224,7 +224,7 @@ function submitPassword() {
             <!-- KOLOM KANAN: FORM AKUN & KATA SANDI (7 KOLOM) -->
             <div class="space-y-6 xl:col-span-7">
                 <!-- INFORMASI AKUN LOGIN -->
-                <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+                <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                     <div class="mb-5 border-b border-slate-100 pb-3.5">
                         <h2 class="text-base font-extrabold text-slate-900">Informasi Akun Login</h2>
                         <p class="mt-0.5 text-xs text-slate-500">
@@ -241,7 +241,7 @@ function submitPassword() {
                                 <input
                                     v-model="profileForm.name"
                                     type="text"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                                     required
                                 />
                                 <p v-if="profileForm.errors.name" class="mt-1 text-xs text-rose-600">
@@ -256,7 +256,7 @@ function submitPassword() {
                                 <input
                                     v-model="profileForm.email"
                                     type="email"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                                     required
                                 />
                                 <p v-if="profileForm.errors.email" class="mt-1 text-xs text-rose-600">
@@ -269,7 +269,7 @@ function submitPassword() {
                             <button
                                 type="submit"
                                 :disabled="profileForm.processing"
-                                class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700 disabled:opacity-50"
+                                class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50"
                             >
                                 {{ profileForm.processing ? 'Menyimpan...' : 'Simpan Perubahan Profil' }}
                             </button>
@@ -278,7 +278,7 @@ function submitPassword() {
                 </div>
 
                 <!-- GANTI KATA SANDI -->
-                <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+                <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                     <div class="mb-5 border-b border-slate-100 pb-3.5">
                         <h2 class="text-base font-extrabold text-slate-900">Keamanan & Ganti Kata Sandi</h2>
                         <p class="mt-0.5 text-xs text-slate-500">
@@ -295,7 +295,7 @@ function submitPassword() {
                                 v-model="passwordForm.current_password"
                                 type="password"
                                 placeholder="Masukkan kata sandi lama"
-                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
+                                class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                                 required
                             />
                             <p v-if="passwordForm.errors.current_password" class="mt-1 text-xs text-rose-600">
@@ -312,7 +312,7 @@ function submitPassword() {
                                     v-model="passwordForm.password"
                                     type="password"
                                     placeholder="Kata sandi baru"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                                     required
                                 />
                                 <p v-if="passwordForm.errors.password" class="mt-1 text-xs text-rose-600">
@@ -328,7 +328,7 @@ function submitPassword() {
                                     v-model="passwordForm.password_confirmation"
                                     type="password"
                                     placeholder="Ulangi kata sandi baru"
-                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/15 focus:outline-none"
+                                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                                     required
                                 />
                             </div>

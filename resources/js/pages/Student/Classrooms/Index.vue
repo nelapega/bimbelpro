@@ -57,10 +57,10 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
 
         <template v-if="classroom">
             <!-- KARTU INFO KELAS & TUTOR -->
-            <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-purple-100 bg-white p-6 shadow-sm md:grid-cols-2">
+            <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-blue-100 bg-white p-6 shadow-sm md:grid-cols-2">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800">
+                        <span class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
                             {{ classroom.grade_level }} {{ classroom.level ? `· ${classroom.level}` : '' }}
                         </span>
                         <span class="text-xs font-semibold text-slate-400">
@@ -68,12 +68,12 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
                         </span>
                     </div>
                     <h2 class="mt-2.5 text-xl font-extrabold text-slate-900">{{ classroom.name }}</h2>
-                    <p class="text-xs font-semibold text-purple-700">Mata Pelajaran: {{ classroom.subject }}</p>
+                    <p class="text-xs font-semibold text-blue-700">Mata Pelajaran: {{ classroom.subject }}</p>
                     <p class="mt-1 text-xs text-slate-500">Ruang Belajar: {{ classroom.room ?? '-' }}</p>
                 </div>
 
-                <div class="rounded-xl border border-purple-100 bg-purple-50/50 p-4">
-                    <p class="text-[11px] font-bold tracking-wider text-purple-800 uppercase">Tutor Pengampu</p>
+                <div class="rounded-xl border border-blue-100 bg-blue-50/50 p-4">
+                    <p class="text-[11px] font-bold tracking-wider text-blue-800 uppercase">Tutor Pengampu</p>
                     <p class="mt-1 text-base font-extrabold text-slate-900">
                         {{ classroom.tutor?.name ?? 'Belum ditentukan' }}
                     </p>
@@ -91,12 +91,12 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
                 <div
                     v-for="mat in materials"
                     :key="mat.id"
-                    class="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm"
+                    class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm"
                 >
                     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
-                                <span v-if="mat.meeting_number" class="rounded-md bg-purple-100 px-2.5 py-0.5 text-[11px] font-bold text-purple-800">
+                                <span v-if="mat.meeting_number" class="rounded-md bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
                                     Pertemuan {{ mat.meeting_number }}
                                 </span>
                                 <span
@@ -121,7 +121,7 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
                                 :href="`/storage/${mat.file_path}`"
                                 download
                                 target="_blank"
-                                class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-purple-700"
+                                class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700"
                             >
                                 ⬇ Download Materi
                             </a>
@@ -148,7 +148,7 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
                     <!-- PEMUTAR VIDEO YOUTUBE EMBED -->
                     <div
                         v-if="mat.type === 'video' && activeVideoId === mat.id && getYoutubeEmbedUrl(mat.video_url)"
-                        class="mt-4 overflow-hidden rounded-xl border border-purple-100 bg-black"
+                        class="mt-4 overflow-hidden rounded-xl border border-blue-100 bg-black"
                     >
                         <div class="aspect-video w-full">
                             <iframe
@@ -162,13 +162,13 @@ function getYoutubeEmbedUrl(url: string | null): string | null {
                     </div>
                 </div>
 
-                <div v-if="materials.length === 0" class="rounded-2xl border border-purple-100 bg-white p-10 text-center text-sm text-slate-400">
+                <div v-if="materials.length === 0" class="rounded-2xl border border-blue-100 bg-white p-10 text-center text-sm text-slate-400">
                     Belum ada bahan ajar yang dibagikan oleh Tutor pada kelas ini.
                 </div>
             </div>
         </template>
 
-        <div v-else class="rounded-2xl border border-purple-100 bg-white p-10 text-center text-sm text-slate-400">
+        <div v-else class="rounded-2xl border border-blue-100 bg-white p-10 text-center text-sm text-slate-400">
             Anda belum terdaftar pada kelas aktif mana pun.
         </div>
     </StudentLayout>

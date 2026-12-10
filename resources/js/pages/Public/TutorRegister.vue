@@ -21,38 +21,42 @@ function submit() {
     <Head title="Pendaftaran Calon Tutor | BimbelPro" />
 
     <div
-        class="min-h-screen bg-[#FAF8FF] pb-16 font-['Plus_Jakarta_Sans'] text-slate-800"
+        class="min-h-screen bg-[#F8FAFC] pb-16 font-['Plus_Jakarta_Sans'] text-slate-800"
     >
         <!-- LIQUID GLASS FLOATING NAVBAR -->
         <header
             class="sticky top-4 z-50 mx-auto max-w-5xl px-4 pt-2 sm:px-6 lg:px-8"
         >
             <nav
-                class="relative flex items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-5 py-3.5 shadow-lg shadow-purple-500/5 backdrop-blur-xl transition-all sm:px-6"
+                class="relative flex items-center justify-between rounded-2xl border border-white/60 bg-white/70 px-5 py-3.5 shadow-lg shadow-blue-500/5 backdrop-blur-xl transition-all sm:px-6"
             >
                 <Link href="/" class="group flex items-center gap-3">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-purple-500 font-extrabold text-white shadow-md shadow-purple-500/30 transition-transform group-hover:scale-105"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#1E40AF] to-[#2563EB] text-white shadow-md shadow-blue-500/30 transition-transform group-hover:scale-105"
                     >
-                        B
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m2 10 10-6 10 6-10 6-10-6Z" />
+                            <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
+                            <path d="M22 10v6" />
+                        </svg>
                     </div>
                     <span
                         class="text-xl font-extrabold tracking-tight text-slate-900"
                     >
-                        Bimbel<span class="text-purple-600">Pro</span>
+                        Bimbel<span class="text-blue-600">Pro</span>
                     </span>
                 </Link>
 
                 <div class="flex items-center gap-3">
                     <Link
                         href="/informasi-pendaftaran"
-                        class="rounded-xl border border-purple-200 bg-purple-50/80 px-4 py-2 text-xs font-bold text-purple-700 shadow-sm transition-all hover:bg-purple-100"
+                        class="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-2 text-xs font-bold text-blue-700 shadow-sm transition-all hover:bg-blue-100"
                     >
                         Alur & Cek Status
                     </Link>
                     <Link
                         href="/login"
-                        class="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-purple-500/25 transition-all hover:opacity-95"
+                        class="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 transition-all hover:opacity-95"
                     >
                         Masuk Akun
                     </Link>
@@ -61,14 +65,29 @@ function submit() {
         </header>
 
         <!-- FORM CONTAINER -->
-        <main class="px-5 py-12 sm:px-6 lg:py-16">
+        <main class="px-5 py-10 sm:px-6 lg:py-14">
             <div class="mx-auto max-w-3xl">
+                <div class="mb-5 flex items-center justify-between">
+                    <Link
+                        href="/"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 transition hover:text-blue-900 hover:underline"
+                    >
+                        ← Kembali ke Beranda
+                    </Link>
+                    <Link
+                        href="/informasi-pendaftaran"
+                        class="text-xs font-bold text-slate-600 transition hover:text-blue-700"
+                    >
+                        Cek Status Lamaran →
+                    </Link>
+                </div>
+
                 <!-- INTRO BANNER -->
                 <div
-                    class="overflow-hidden rounded-3xl bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-900 p-8 text-white shadow-xl sm:p-10"
+                    class="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-900 p-8 text-white shadow-xl sm:p-10"
                 >
                     <span
-                        class="rounded-full bg-purple-500/40 px-3.5 py-1 text-[10px] font-bold tracking-[2px] text-purple-200 uppercase"
+                        class="rounded-full bg-blue-500/40 px-3.5 py-1 text-[10px] font-bold tracking-[2px] text-blue-200 uppercase"
                     >
                         REKRUTMEN TENAGA PENGAJAR
                     </span>
@@ -76,7 +95,7 @@ function submit() {
                         Formulir Pendaftaran Calon Tutor
                     </h1>
                     <p
-                        class="mt-3 text-xs leading-relaxed text-purple-100/85 sm:text-sm"
+                        class="mt-3 text-xs leading-relaxed text-blue-100/85 sm:text-sm"
                     >
                         Bergabunglah bersama keluarga pengajar profesional
                         BimbelPro. Silakan lengkapi formulir di bawah ini dengan
@@ -87,7 +106,7 @@ function submit() {
 
                 <!-- CARD FORM -->
                 <div
-                    class="mt-8 rounded-3xl border border-purple-100/90 bg-white p-6 shadow-xl shadow-purple-500/5 sm:p-10"
+                    class="mt-8 rounded-3xl border border-blue-100/90 bg-white p-6 shadow-xl shadow-blue-500/5 sm:p-10"
                 >
                     <form @submit.prevent="submit" class="space-y-6">
                         <!-- NAMA LENGKAP -->
@@ -103,7 +122,7 @@ function submit() {
                                 type="text"
                                 required
                                 placeholder="Contoh: Rian Hidayat, S.Pd."
-                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             />
                             <p
                                 v-if="form.errors.name"
@@ -127,7 +146,7 @@ function submit() {
                                     type="email"
                                     required
                                     placeholder="emailanda@gmail.com"
-                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                                 />
                                 <p
                                     v-if="form.errors.email"
@@ -149,7 +168,7 @@ function submit() {
                                     type="text"
                                     required
                                     placeholder="081234567890"
-                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                                 />
                                 <p
                                     v-if="form.errors.phone"
@@ -173,7 +192,7 @@ function submit() {
                                 type="text"
                                 required
                                 placeholder="Contoh: S1 Pendidikan Matematika - Universitas Indonesia"
-                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             />
                             <p
                                 v-if="form.errors.education"
@@ -197,7 +216,7 @@ function submit() {
                                     type="text"
                                     required
                                     placeholder="Contoh: Matematika SMA & UTBK"
-                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                                 />
                                 <p
                                     v-if="form.errors.subject_specialization"
@@ -217,7 +236,7 @@ function submit() {
                                 <select
                                     v-model="form.experience_years"
                                     required
-                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                    class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                                 >
                                     <option value="Kurang dari 1 tahun">
                                         &lt; 1 tahun / Fresh Graduate
@@ -253,7 +272,7 @@ function submit() {
                                 v-model="form.portfolio_url"
                                 type="url"
                                 placeholder="https://linkedin.com/in/profilanda atau link resume"
-                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                class="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             />
                             <p
                                 v-if="form.errors.portfolio_url"
@@ -276,7 +295,7 @@ function submit() {
                                 required
                                 rows="4"
                                 placeholder="Jelaskan motivasi Anda bergabung dan bagaimana metode pendekatan mengajar yang biasa Anda terapkan kepada siswa..."
-                                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm transition focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-100 focus:outline-none"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             ></textarea>
                             <p
                                 v-if="form.errors.motivation"
@@ -291,7 +310,7 @@ function submit() {
                             <button
                                 type="submit"
                                 :disabled="form.processing"
-                                class="flex h-13 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 px-6 font-extrabold text-white shadow-lg shadow-purple-500/25 transition hover:brightness-110 disabled:opacity-50"
+                                class="flex h-13 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 px-6 font-extrabold text-white shadow-lg shadow-blue-500/25 transition hover:brightness-110 disabled:opacity-50"
                             >
                                 <span v-if="form.processing"
                                     >Mengirim Pendaftaran...</span

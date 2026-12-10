@@ -87,7 +87,7 @@ function submitReject() {
             <select
                 v-model="statusFilter"
                 @change="applyFilter"
-                class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
+                class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700"
             >
                 <option value="">Semua Status ({{ registrations.length }})</option>
                 <option value="pending">Menunggu Verifikasi ({{ pendingCount }})</option>
@@ -96,10 +96,10 @@ function submitReject() {
             </select>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                    <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                         <tr>
                             <th class="px-5 py-3.5">No. Reg & Calon Siswa</th>
                             <th class="px-5 py-3.5">Program Pilihan</th>
@@ -109,9 +109,9 @@ function submitReject() {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="reg in registrations" :key="reg.id" class="hover:bg-purple-50/30">
+                        <tr v-for="reg in registrations" :key="reg.id" class="hover:bg-blue-50/30">
                             <td class="px-5 py-4">
-                                <span class="text-[11px] font-bold text-purple-700">{{ reg.registration_number }}</span>
+                                <span class="text-[11px] font-bold text-blue-700">{{ reg.registration_number }}</span>
                                 <p class="font-bold text-slate-900">{{ reg.name }}</p>
                                 <p class="text-xs text-slate-500">
                                     {{ reg.email }} · {{ reg.grade_level }} ({{ reg.school_origin ?? '-' }})
@@ -136,7 +136,7 @@ function submitReject() {
                                 >
                                     {{ reg.status }}
                                 </span>
-                                <p v-if="reg.student?.nis" class="mt-1 font-bold text-purple-800">
+                                <p v-if="reg.student?.nis" class="mt-1 font-bold text-blue-800">
                                     NIS: {{ reg.student.nis }}
                                 </p>
                             </td>

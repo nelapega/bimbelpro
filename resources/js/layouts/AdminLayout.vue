@@ -57,7 +57,7 @@ function logout() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#FAF8FF] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-purple-500 selection:text-white">
+    <div class="min-h-screen bg-[#F8FAFC] font-['Plus_Jakarta_Sans'] text-slate-800 selection:bg-blue-500 selection:text-white">
         <!-- OVERLAY GELAP SAAT MENU MOBILE TERBUKA -->
         <div
             v-if="mobileMenuOpen"
@@ -67,22 +67,23 @@ function logout() {
 
         <!-- SIDEBAR (DESKTOP TETAP + DRAWER MOBILE) -->
         <aside
-            class="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-purple-900/40 bg-[#260645] text-white shadow-xl transition-transform duration-300 ease-in-out lg:z-40 lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col border-r border-blue-900/40 bg-[#0F172A] text-white shadow-xl transition-transform duration-300 ease-in-out lg:z-40 lg:translate-x-0"
             :class="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'"
         >
             <div class="flex h-[80px] items-center justify-between border-b border-white/10 px-6">
                 <div class="flex items-center gap-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-500 shadow-md shadow-purple-900/30">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 shadow-md shadow-blue-900/30">
                         <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="m2 10 10-6 10 6-10 6-10-6Z" />
                             <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
+                            <path d="M22 10v6" />
                         </svg>
                     </div>
                     <div>
                         <h1 class="text-xl font-extrabold tracking-tight">
-                            Bimbel<span class="text-purple-300">Pro</span>
+                            Bimbel<span class="text-blue-300">Pro</span>
                         </h1>
-                        <p class="text-[9px] font-bold tracking-[2px] text-purple-200">
+                        <p class="text-[9px] font-bold tracking-[2px] text-blue-200">
                             ADMIN PANEL
                         </p>
                     </div>
@@ -93,7 +94,7 @@ function logout() {
                     type="button"
                     @click="mobileMenuOpen = false"
                     aria-label="Tutup menu navigasi"
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-purple-200 transition hover:bg-white/20 hover:text-white lg:hidden"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-blue-200 transition hover:bg-white/20 hover:text-white lg:hidden"
                 >
                     ✕
                 </button>
@@ -101,7 +102,7 @@ function logout() {
 
             <div class="scrollbar-thin flex-1 overflow-y-auto px-4 py-6">
                 <div v-for="group in menuGroups" :key="group.title" class="mb-6">
-                    <p class="mb-2.5 px-3 text-[10px] font-bold tracking-[1.8px] text-purple-300/70">
+                    <p class="mb-2.5 px-3 text-[10px] font-bold tracking-[1.8px] text-blue-300/70">
                         {{ group.title }}
                     </p>
                     <div class="space-y-1">
@@ -113,8 +114,8 @@ function logout() {
                             class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition"
                             :class="[
                                 isItemActive(item.href)
-                                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-900/40'
-                                    : 'text-purple-100/75 hover:bg-white/10 hover:text-white',
+                                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-900/40'
+                                    : 'text-blue-100/75 hover:bg-white/10 hover:text-white',
                             ]"
                         >
                             <span class="flex items-center gap-3">
@@ -123,7 +124,7 @@ function logout() {
                             </span>
                             <span
                                 v-if="item.badge"
-                                class="rounded-full bg-purple-400/25 px-2 py-0.5 text-[10px] font-bold text-purple-200"
+                                class="rounded-full bg-blue-400/25 px-2 py-0.5 text-[10px] font-bold text-blue-200"
                             >
                                 {{ item.badge }}
                             </span>
@@ -132,9 +133,9 @@ function logout() {
                 </div>
             </div>
 
-            <div class="border-t border-white/10 bg-purple-950/40 p-4">
+            <div class="border-t border-white/10 bg-blue-950/40 p-4">
                 <div class="mb-3 flex items-center gap-3 rounded-xl bg-white/10 p-3">
-                    <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-xs font-bold text-white shadow-sm">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 text-xs font-bold text-white shadow-sm">
                         <img
                             v-if="$page.props.auth?.user?.avatar"
                             :src="`/storage/${$page.props.auth.user.avatar}`"
@@ -145,13 +146,13 @@ function logout() {
                     </div>
                     <div class="min-w-0">
                         <p class="truncate text-xs font-bold">{{ $page.props.auth?.user?.name ?? 'Admin BimbelPro' }}</p>
-                        <p class="text-[10px] text-purple-200">Administrator</p>
+                        <p class="text-[10px] text-blue-200">Administrator</p>
                     </div>
                 </div>
 
                 <button
                     @click="logout"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2.5 text-xs font-bold text-purple-100 transition hover:border-rose-400 hover:bg-rose-500/25 hover:text-white"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2.5 text-xs font-bold text-blue-100 transition hover:border-rose-400 hover:bg-rose-500/25 hover:text-white"
                 >
                     <span>↪</span>
                     Keluar Sistem
@@ -161,28 +162,28 @@ function logout() {
 
         <!-- MAIN CONTENT -->
         <div class="min-h-screen lg:pl-[260px]">
-            <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-purple-100/80 bg-white/80 px-4 backdrop-blur-xl sm:px-8">
+            <header class="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-blue-100/80 bg-white/80 px-4 backdrop-blur-xl sm:px-8">
                 <div class="flex items-center gap-3">
                     <!-- TOMBOL HAMBURGER MOBILE -->
                     <button
                         type="button"
                         @click="mobileMenuOpen = true"
                         aria-label="Buka menu navigasi"
-                        class="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-200 bg-purple-50 text-purple-900 transition hover:bg-purple-100 lg:hidden"
+                        class="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-900 transition hover:bg-blue-100 lg:hidden"
                     >
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
 
-                    <div class="hidden h-2.5 w-2.5 animate-pulse rounded-full bg-purple-600 sm:block"></div>
-                    <span class="text-xs font-extrabold tracking-wider text-purple-900 uppercase">
+                    <div class="hidden h-2.5 w-2.5 animate-pulse rounded-full bg-blue-600 sm:block"></div>
+                    <span class="text-xs font-extrabold tracking-wider text-blue-900 uppercase">
                         BimbelPro Admin Control
                     </span>
                 </div>
 
-                <div class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/60 px-3 py-1.5">
-                    <div class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-purple-600 text-xs font-bold text-white">
+                <div class="flex items-center gap-2.5 rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-1.5">
+                    <div class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-blue-600 text-xs font-bold text-white">
                         <img
                             v-if="$page.props.auth?.user?.avatar"
                             :src="`/storage/${$page.props.auth.user.avatar}`"

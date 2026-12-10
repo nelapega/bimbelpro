@@ -165,13 +165,13 @@ function formatRupiah(val: number | string) {
             <div class="flex flex-wrap gap-2.5">
                 <button
                     @click="showGenerateModal = true"
-                    class="rounded-xl border border-purple-200 bg-purple-50 px-4 py-2.5 text-xs font-bold text-purple-900 hover:bg-purple-100"
+                    class="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-900 hover:bg-blue-100"
                 >
                     ⚡ Generate SPP Bulanan
                 </button>
                 <button
                     @click="showCreateModal = true"
-                    class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-purple-700"
+                    class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-blue-700"
                 >
                     + Buat Tagihan Manual
                 </button>
@@ -183,7 +183,7 @@ function formatRupiah(val: number | string) {
             <button
                 @click="changeFilter('')"
                 class="rounded-xl px-3.5 py-2 text-xs font-bold transition"
-                :class="activeFilter === '' ? 'bg-[#260645] text-white' : 'bg-white text-slate-600 border border-slate-200'"
+                :class="activeFilter === '' ? 'bg-[#0F172A] text-white' : 'bg-white text-slate-600 border border-slate-200'"
             >
                 Semua Tagihan
             </button>
@@ -226,10 +226,10 @@ function formatRupiah(val: number | string) {
         </div>
 
         <!-- TABEL TAGIHAN -->
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                    <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                         <tr>
                             <th class="px-5 py-3.5">Siswa & No. Invoice</th>
                             <th class="px-5 py-3.5">Keterangan & Jatuh Tempo</th>
@@ -239,9 +239,9 @@ function formatRupiah(val: number | string) {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="inv in invoices" :key="inv.id" class="hover:bg-purple-50/30">
+                        <tr v-for="inv in invoices" :key="inv.id" class="hover:bg-blue-50/30">
                             <td class="px-5 py-4">
-                                <span class="text-[11px] font-bold text-purple-700">{{ inv.invoice_number }}</span>
+                                <span class="text-[11px] font-bold text-blue-700">{{ inv.invoice_number }}</span>
                                 <p class="font-bold text-slate-900">{{ inv.student?.name ?? '-' }}</p>
                                 <p class="text-xs text-slate-500">
                                     {{ inv.student?.nis }} · {{ inv.student?.classroom?.name ?? '-' }}
@@ -345,7 +345,7 @@ function formatRupiah(val: number | string) {
             <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
                 <div class="flex items-start justify-between border-b border-slate-100 pb-3.5">
                     <div>
-                        <span class="text-[11px] font-bold text-purple-700">{{ proofModalInvoice.invoice_number }}</span>
+                        <span class="text-[11px] font-bold text-blue-700">{{ proofModalInvoice.invoice_number }}</span>
                         <h2 class="text-lg font-extrabold text-slate-900">Verifikasi Bukti Transfer</h2>
                         <p class="text-xs text-slate-500">
                             Siswa: <strong>{{ proofModalInvoice.student?.name }}</strong> ·
@@ -492,7 +492,7 @@ function formatRupiah(val: number | string) {
                         <button
                             type="submit"
                             :disabled="createForm.processing"
-                            class="rounded-xl bg-purple-600 px-5 py-2 text-xs font-bold text-white"
+                            class="rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white"
                         >
                             Simpan Tagihan
                         </button>
@@ -538,7 +538,7 @@ function formatRupiah(val: number | string) {
                         <button
                             type="submit"
                             :disabled="generateForm.processing"
-                            class="rounded-xl bg-purple-600 px-5 py-2 text-xs font-bold text-white"
+                            class="rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white"
                         >
                             Generate Sekarang
                         </button>

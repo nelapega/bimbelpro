@@ -72,13 +72,13 @@ function printReceipt() {
 <template>
     <Head :title="`Kwitansi ${invoice.invoice_number}`" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-0">
+    <div class="min-h-screen bg-[#F8FAFC] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-0">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 print:max-w-full print:px-0">
             <!-- NAVIGASI (TERSEMBUNYI SAAT PRINT) -->
             <div class="mb-6 flex items-center justify-between print:hidden">
                 <Link
                     :href="backUrl"
-                    class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-purple-900 shadow-xs hover:bg-purple-50"
+                    class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-blue-900 shadow-xs hover:bg-blue-50"
                 >
                     ← Kembali ke Daftar Tagihan
                 </Link>
@@ -86,18 +86,18 @@ function printReceipt() {
                 <button
                     type="button"
                     @click="printReceipt"
-                    class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                    class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
                 >
                     🖨️ Cetak Kwitansi / Simpan PDF
                 </button>
             </div>
 
             <!-- LEMBAR KWITANSI RESMI -->
-            <div class="overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-lg print:rounded-none print:border-slate-300 print:shadow-none">
+            <div class="overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg print:rounded-none print:border-slate-300 print:shadow-none">
                 <!-- KOP LEMBAGA -->
-                <div class="flex flex-col justify-between gap-4 bg-[#260645] p-7 text-white sm:flex-row sm:items-center">
+                <div class="flex flex-col justify-between gap-4 bg-[#0F172A] p-7 text-white sm:flex-row sm:items-center">
                     <div class="flex items-center gap-3.5">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-600 text-white">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
                             <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="m2 10 10-6 10 6-10 6-10-6Z" />
                                 <path d="M6 12.5v4.5c3.5 3 8.5 3 12 0v-4.5" />
@@ -105,16 +105,16 @@ function printReceipt() {
                         </div>
                         <div>
                             <h1 class="text-xl font-extrabold tracking-tight">
-                                Bimbel<span class="text-purple-300">Pro</span> Indonesia
+                                Bimbel<span class="text-blue-300">Pro</span> Indonesia
                             </h1>
-                            <p class="text-xs text-purple-200">
+                            <p class="text-xs text-blue-200">
                                 Lembaga Bimbingan Belajar & Persiapan UTBK Terpadu
                             </p>
                         </div>
                     </div>
 
                     <div class="sm:text-right">
-                        <span class="rounded-lg bg-white/15 px-3 py-1 text-xs font-extrabold tracking-wider text-purple-100 uppercase">
+                        <span class="rounded-lg bg-white/15 px-3 py-1 text-xs font-extrabold tracking-wider text-blue-100 uppercase">
                             Kwitansi Pembayaran
                         </span>
                         <p class="mt-1.5 text-xs font-bold text-white">No: KWT-{{ invoice.invoice_number }}</p>
@@ -159,7 +159,7 @@ function printReceipt() {
                     <!-- TABEL RINCIAN -->
                     <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-purple-50 font-bold text-purple-950 uppercase">
+                            <thead class="bg-blue-50 font-bold text-blue-950 uppercase">
                                 <tr>
                                     <th class="px-4 py-3">Deskripsi Pembayaran</th>
                                     <th class="px-4 py-3">Periode</th>
@@ -184,7 +184,7 @@ function printReceipt() {
                                     <td colspan="2" class="px-4 py-3.5 text-xs font-extrabold text-slate-700 uppercase">
                                         Total Pembayaran Diterima
                                     </td>
-                                    <td class="px-4 py-3.5 text-right text-base font-extrabold text-purple-800">
+                                    <td class="px-4 py-3.5 text-right text-base font-extrabold text-blue-800">
                                         {{ formatRupiah(invoice.amount) }}
                                     </td>
                                 </tr>
@@ -193,7 +193,7 @@ function printReceipt() {
                     </div>
 
                     <!-- TERBILANG -->
-                    <div class="mt-4 rounded-xl border border-purple-100 bg-purple-50/50 px-4 py-3 text-xs text-purple-950">
+                    <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50/50 px-4 py-3 text-xs text-blue-950">
                         <span class="font-bold">Terbilang:</span>
                         <span class="italic"> # {{ amountInWords }} #</span>
                     </div>

@@ -94,7 +94,7 @@ function deleteAssessment(id: number) {
 function getGradeBadge(score: number | string) {
     const num = Number(score);
     if (num >= 85) return { label: 'A (Sangat Baik)', cls: 'bg-emerald-100 text-emerald-800' };
-    if (num >= 75) return { label: 'B (Baik)', cls: 'bg-purple-100 text-purple-800' };
+    if (num >= 75) return { label: 'B (Baik)', cls: 'bg-blue-100 text-blue-800' };
     if (num >= 60) return { label: 'C (Cukup)', cls: 'bg-amber-100 text-amber-800' };
     return { label: 'D (Perlu Pendampingan)', cls: 'bg-rose-100 text-rose-700' };
 }
@@ -121,8 +121,8 @@ function getGradeBadge(score: number | string) {
                     class="rounded-xl px-4 py-2 text-xs font-bold transition"
                     :class="
                         activeClassroom?.id === cls.id
-                            ? 'bg-[#260645] text-white shadow-xs'
-                            : 'border border-purple-200 bg-white text-slate-700 hover:bg-purple-50'
+                            ? 'bg-[#0F172A] text-white shadow-xs'
+                            : 'border border-blue-200 bg-white text-slate-700 hover:bg-blue-50'
                     "
                 >
                     {{ cls.name }}
@@ -131,8 +131,8 @@ function getGradeBadge(score: number | string) {
         </div>
 
         <!-- FORM INPUT NILAI MASSAL PER KELAS -->
-        <div v-if="activeClassroom" class="mb-8 overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
-            <div class="border-b border-purple-100 bg-purple-50/60 px-6 py-4">
+        <div v-if="activeClassroom" class="mb-8 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <div class="border-b border-blue-100 bg-blue-50/60 px-6 py-4">
                 <h2 class="text-base font-extrabold text-slate-900">
                     Input Nilai Baru — {{ activeClassroom.name }}
                 </h2>
@@ -191,7 +191,7 @@ function getGradeBadge(score: number | string) {
                         <tbody class="divide-y divide-slate-100">
                             <tr v-for="(row, idx) in form.scores" :key="row.student_id">
                                 <td class="px-4 py-3">
-                                    <span class="text-[11px] font-bold text-purple-700">{{ row.nis }}</span>
+                                    <span class="text-[11px] font-bold text-blue-700">{{ row.nis }}</span>
                                     <p class="font-bold text-slate-900">{{ row.name }}</p>
                                 </td>
                                 <td class="px-4 py-3">
@@ -226,7 +226,7 @@ function getGradeBadge(score: number | string) {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="rounded-xl bg-purple-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700 disabled:opacity-50"
+                        class="rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
                     >
                         {{ form.processing ? 'Menyimpan Nilai...' : 'Simpan Nilai Kelas' }}
                     </button>
@@ -235,14 +235,14 @@ function getGradeBadge(score: number | string) {
         </div>
 
         <!-- RIWAYAT NILAI TERINPUT -->
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
-            <div class="border-b border-purple-100 px-6 py-4">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <div class="border-b border-blue-100 px-6 py-4">
                 <h2 class="text-base font-extrabold text-slate-900">Riwayat Nilai Terinput</h2>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                    <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                         <tr>
                             <th class="px-5 py-3.5">Tanggal & Ujian</th>
                             <th class="px-5 py-3.5">Siswa</th>
@@ -252,9 +252,9 @@ function getGradeBadge(score: number | string) {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="item in assessments" :key="item.id" class="hover:bg-purple-50/30">
+                        <tr v-for="item in assessments" :key="item.id" class="hover:bg-blue-50/30">
                             <td class="px-5 py-4 text-xs">
-                                <span class="rounded bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-purple-800 uppercase">
+                                <span class="rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800 uppercase">
                                     {{ item.category }}
                                 </span>
                                 <p class="mt-1 font-bold text-slate-900">{{ item.title }}</p>

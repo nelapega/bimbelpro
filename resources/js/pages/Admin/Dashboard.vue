@@ -59,11 +59,11 @@ function formatRupiah(amount: number) {
     <div class="space-y-8">
         <!-- WELCOME BANNER -->
         <section
-            class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#3B0764] via-[#581C87] to-[#7C3AED] p-7 text-white shadow-xl sm:p-9"
+            class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] p-7 text-white shadow-xl sm:p-9"
         >
             <div class="relative z-10">
                 <span
-                    class="rounded-full bg-purple-400/30 px-3.5 py-1 text-[10px] font-bold tracking-[2px] text-purple-200 uppercase"
+                    class="rounded-full bg-blue-400/30 px-3.5 py-1 text-[10px] font-bold tracking-[2px] text-blue-200 uppercase"
                 >
                     PUSAT KENDALI ADMINISTRATOR
                 </span>
@@ -74,7 +74,7 @@ function formatRupiah(amount: number) {
                 </h1>
 
                 <p
-                    class="mt-2 max-w-xl text-xs leading-relaxed text-purple-100/80 sm:text-sm"
+                    class="mt-2 max-w-xl text-xs leading-relaxed text-blue-100/80 sm:text-sm"
                 >
                     Sistem BimbelPro siap memonitor perkembangan siswa, jadwal
                     pengajar, presensi kehadiran, tagihan SPP, dan seleksi tutor
@@ -87,11 +87,11 @@ function formatRupiah(amount: number) {
         <section class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <!-- TOTAL SISWA -->
             <div
-                class="rounded-2xl border border-purple-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10"
+                class="rounded-2xl border border-blue-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10"
             >
                 <div class="flex items-center justify-between">
                     <div
-                        class="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-100 text-lg font-bold text-purple-700"
+                        class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-lg font-bold text-blue-700"
                     >
                         ♙
                     </div>
@@ -108,7 +108,7 @@ function formatRupiah(amount: number) {
                 </h3>
                 <Link
                     href="/admin/siswa"
-                    class="mt-3 inline-block text-[11px] font-bold text-purple-600 hover:text-purple-800"
+                    class="mt-3 inline-block text-[11px] font-bold text-blue-600 hover:text-blue-800"
                 >
                     Lihat Data Siswa →
                 </Link>
@@ -116,7 +116,7 @@ function formatRupiah(amount: number) {
 
             <!-- TOTAL TUTOR -->
             <div
-                class="rounded-2xl border border-purple-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10"
+                class="rounded-2xl border border-blue-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10"
             >
                 <div class="flex items-center justify-between">
                     <div
@@ -125,7 +125,7 @@ function formatRupiah(amount: number) {
                         ♧
                     </div>
                     <span
-                        class="rounded-full bg-purple-50 px-2 py-0.5 text-[10px] font-bold text-purple-600"
+                        class="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-600"
                         >Pengajar</span
                     >
                 </div>
@@ -137,7 +137,7 @@ function formatRupiah(amount: number) {
                 </h3>
                 <Link
                     href="/admin/tutor"
-                    class="mt-3 inline-block text-[11px] font-bold text-purple-600 hover:text-purple-800"
+                    class="mt-3 inline-block text-[11px] font-bold text-blue-600 hover:text-blue-800"
                 >
                     Kelola Tutor →
                 </Link>
@@ -145,11 +145,11 @@ function formatRupiah(amount: number) {
 
             <!-- KELAS AKTIF -->
             <div
-                class="rounded-2xl border border-purple-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10"
+                class="rounded-2xl border border-blue-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10"
             >
                 <div class="flex items-center justify-between">
                     <div
-                        class="flex h-11 w-11 items-center justify-center rounded-xl bg-fuchsia-100 text-lg font-bold text-fuchsia-700"
+                        class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-lg font-bold text-sky-700"
                     >
                         ▤
                     </div>
@@ -166,7 +166,7 @@ function formatRupiah(amount: number) {
                 </h3>
                 <Link
                     href="/admin/kelas"
-                    class="mt-3 inline-block text-[11px] font-bold text-purple-600 hover:text-purple-800"
+                    class="mt-3 inline-block text-[11px] font-bold text-blue-600 hover:text-blue-800"
                 >
                     Atur Kelas & Ruang →
                 </Link>
@@ -174,7 +174,7 @@ function formatRupiah(amount: number) {
 
             <!-- TAGIHAN BELUM LUNAS -->
             <div
-                class="rounded-2xl border border-purple-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10"
+                class="rounded-2xl border border-blue-100/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/10"
             >
                 <div class="flex items-center justify-between">
                     <div
@@ -195,7 +195,7 @@ function formatRupiah(amount: number) {
                 </h3>
                 <Link
                     href="/admin/tagihan"
-                    class="mt-3 inline-block text-[11px] font-bold text-purple-600 hover:text-purple-800"
+                    class="mt-3 inline-block text-[11px] font-bold text-blue-600 hover:text-blue-800"
                 >
                     Buka Riwayat Tagihan →
                 </Link>
@@ -204,7 +204,7 @@ function formatRupiah(amount: number) {
 
         <!-- SELEKSI CALON TUTOR BANNER (Highlight Fitur Pembeda) -->
         <section
-            class="rounded-3xl border border-purple-200 bg-gradient-to-r from-purple-50 via-white to-indigo-50 p-6 shadow-sm sm:p-7"
+            class="rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-6 shadow-sm sm:p-7"
         >
             <div
                 class="flex flex-col justify-between gap-5 lg:flex-row lg:items-center"
@@ -212,10 +212,10 @@ function formatRupiah(amount: number) {
                 <div>
                     <div class="flex items-center gap-2">
                         <span
-                            class="flex h-2.5 w-2.5 rounded-full bg-purple-600"
+                            class="flex h-2.5 w-2.5 rounded-full bg-blue-600"
                         ></span>
                         <p
-                            class="text-xs font-bold tracking-wider text-purple-800 uppercase"
+                            class="text-xs font-bold tracking-wider text-blue-800 uppercase"
                         >
                             STATUS SELEKSI PENERIMAAN TUTOR
                         </p>
@@ -235,7 +235,7 @@ function formatRupiah(amount: number) {
                 <div class="flex items-center gap-3">
                     <Link
                         href="/admin/pendaftaran-tutor"
-                        class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-500/20 transition hover:bg-purple-700"
+                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition hover:bg-blue-700"
                     >
                         Tinjau Berkas Pendaftar →
                     </Link>
@@ -247,7 +247,7 @@ function formatRupiah(amount: number) {
         <section class="grid gap-6 lg:grid-cols-2">
             <!-- JADWAL HARI INI -->
             <div
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <div
                     class="flex items-center justify-between border-b border-slate-100 pb-4"
@@ -262,7 +262,7 @@ function formatRupiah(amount: number) {
                     </div>
                     <Link
                         href="/admin/jadwal"
-                        class="text-xs font-bold text-purple-600 hover:text-purple-800"
+                        class="text-xs font-bold text-blue-600 hover:text-blue-800"
                     >
                         Semua Jadwal →
                     </Link>
@@ -272,18 +272,18 @@ function formatRupiah(amount: number) {
                     <div
                         v-for="item in todaySchedules"
                         :key="item.id"
-                        class="flex items-center justify-between rounded-2xl border border-purple-100/60 bg-purple-50/50 p-4"
+                        class="flex items-center justify-between rounded-2xl border border-blue-100/60 bg-blue-50/50 p-4"
                     >
                         <div>
                             <p class="text-xs font-extrabold text-slate-900">
                                 {{ item.classroom?.name }}
                             </p>
-                            <p class="text-[11px] font-medium text-purple-700">
+                            <p class="text-[11px] font-medium text-blue-700">
                                 Tutor: {{ item.tutor?.name }} • {{ item.room }}
                             </p>
                         </div>
                         <span
-                            class="rounded-xl border border-purple-100 bg-white px-3 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm"
+                            class="rounded-xl border border-blue-100 bg-white px-3 py-1.5 text-xs font-extrabold text-slate-800 shadow-sm"
                         >
                             {{ item.start_time }} - {{ item.end_time }}
                         </span>
@@ -300,7 +300,7 @@ function formatRupiah(amount: number) {
 
             <!-- PEMBAYARAN TERBARU -->
             <div
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <div
                     class="flex items-center justify-between border-b border-slate-100 pb-4"
@@ -315,7 +315,7 @@ function formatRupiah(amount: number) {
                     </div>
                     <Link
                         href="/admin/pembayaran"
-                        class="text-xs font-bold text-purple-600 hover:text-purple-800"
+                        class="text-xs font-bold text-blue-600 hover:text-blue-800"
                     >
                         Riwayat →
                     </Link>

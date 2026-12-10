@@ -59,7 +59,7 @@ function formatRupiah(amount: number) {
         <!-- METRICS TILES -->
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <span class="text-xs font-semibold text-slate-500"
                     >Penerimaan Biaya Belajar (Lunas)</span
@@ -73,7 +73,7 @@ function formatRupiah(amount: number) {
             </div>
 
             <div
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <span class="text-xs font-semibold text-slate-500"
                     >Sisa Piutang Belum Lunas</span
@@ -87,12 +87,12 @@ function formatRupiah(amount: number) {
             </div>
 
             <div
-                class="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <span class="text-xs font-semibold text-slate-500"
                     >Tingkat Kehadiran Siswa</span
                 >
-                <p class="mt-2 text-2xl font-extrabold text-purple-700">
+                <p class="mt-2 text-2xl font-extrabold text-blue-700">
                     {{ metrics.attendanceRate }}%
                 </p>
                 <p class="mt-1 text-[11px] text-slate-400">
@@ -103,10 +103,10 @@ function formatRupiah(amount: number) {
 
         <!-- CLASSROOM RECAP TABLE -->
         <div
-            class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm"
         >
-            <div class="border-b border-purple-100 bg-purple-50/40 p-5">
-                <h2 class="text-sm font-extrabold text-purple-950">
+            <div class="border-b border-blue-100 bg-blue-50/40 p-5">
+                <h2 class="text-sm font-extrabold text-blue-950">
                     Rekapitulasi Per Rombongan Belajar / Kelas
                 </h2>
             </div>
@@ -114,7 +114,7 @@ function formatRupiah(amount: number) {
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-600">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/20 text-[11px] font-extrabold text-purple-900 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/20 text-[11px] font-extrabold text-blue-900 uppercase"
                     >
                         <tr>
                             <th class="px-6 py-4">Nama Kelas</th>
@@ -129,12 +129,12 @@ function formatRupiah(amount: number) {
                         <tr
                             v-for="cr in classroomReports"
                             :key="cr.id"
-                            class="transition hover:bg-purple-50/20"
+                            class="transition hover:bg-blue-50/20"
                         >
                             <td class="px-6 py-4 font-extrabold text-slate-900">
                                 {{ cr.name }}
                             </td>
-                            <td class="px-6 py-4 font-bold text-purple-700">
+                            <td class="px-6 py-4 font-bold text-blue-700">
                                 {{ cr.subject }} ({{ cr.grade_level }})
                             </td>
                             <td class="px-6 py-4 font-semibold text-slate-800">

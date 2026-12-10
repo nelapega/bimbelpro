@@ -62,9 +62,9 @@ function formatDate(dateStr: string) {
         </div>
 
         <!-- TABEL RIWAYAT ABSENSI -->
-        <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
             <table class="w-full text-left text-sm">
-                <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                     <tr>
                         <th class="px-5 py-3.5">Tanggal Pertemuan</th>
                         <th class="px-5 py-3.5">Status</th>
@@ -73,7 +73,7 @@ function formatDate(dateStr: string) {
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
-                    <tr v-for="att in attendances" :key="att.id" class="hover:bg-purple-50/30">
+                    <tr v-for="att in attendances" :key="att.id" class="hover:bg-blue-50/30">
                         <td class="px-5 py-4">
                             <p class="font-bold text-slate-900">{{ formatDate(att.date) }}</p>
                             <p class="text-xs text-slate-500">Tutor: {{ att.tutor?.name ?? '-' }}</p>

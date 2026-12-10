@@ -82,7 +82,7 @@ function submit() {
         </div>
 
         <!-- FILTER KELAS & TANGGAL -->
-        <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-purple-100 bg-white p-5 shadow-sm sm:grid-cols-3">
+        <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:grid-cols-3">
             <div>
                 <label class="mb-1 block text-xs font-bold text-slate-700">Pilih Kelas</label>
                 <select v-model="classroomId" @change="reloadSheet" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold">
@@ -96,7 +96,7 @@ function submit() {
                 <input v-model="date" @change="reloadSheet" type="date" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold" />
             </div>
             <div class="flex items-end">
-                <div class="w-full rounded-xl bg-purple-50 px-4 py-2.5 text-xs font-bold text-purple-900">
+                <div class="w-full rounded-xl bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-900">
                     Total Siswa di Kelas: {{ form.records.length }} orang
                 </div>
             </div>
@@ -104,22 +104,22 @@ function submit() {
 
         <form @submit.prevent="submit" class="space-y-6">
             <!-- RINGKASAN MATERI HARI INI -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
-                <label class="mb-1.5 block text-xs font-extrabold text-purple-950 uppercase">
+            <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
+                <label class="mb-1.5 block text-xs font-extrabold text-blue-950 uppercase">
                     Ringkasan Materi / Catatan Belajar Hari Ini
                 </label>
                 <textarea
                     v-model="form.lesson_summary"
                     rows="2"
                     placeholder="Contoh: Pembahasan Trigonometri Dasar & Latihan 15 Soal UTBK (akan tampil di portal siswa dan rekap admin)"
-                    class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-purple-500 focus:outline-none"
+                    class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none"
                 ></textarea>
             </div>
 
             <!-- TABEL KEHADIRAN SISWA -->
-            <div class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+            <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase">
+                    <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
                         <tr>
                             <th class="px-5 py-3.5">NIS & Nama Siswa</th>
                             <th class="px-5 py-3.5">Status Kehadiran</th>
@@ -127,9 +127,9 @@ function submit() {
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr v-for="rec in form.records" :key="rec.student_id" class="hover:bg-purple-50/20">
+                        <tr v-for="rec in form.records" :key="rec.student_id" class="hover:bg-blue-50/20">
                             <td class="px-5 py-4">
-                                <span class="text-[11px] font-bold text-purple-700">{{ rec.nis }}</span>
+                                <span class="text-[11px] font-bold text-blue-700">{{ rec.nis }}</span>
                                 <p class="font-bold text-slate-900">{{ rec.name }}</p>
                             </td>
                             <td class="px-5 py-4">
@@ -167,11 +167,11 @@ function submit() {
                     </tbody>
                 </table>
 
-                <div v-if="form.records.length > 0" class="flex justify-end border-t border-purple-100 bg-purple-50/40 px-6 py-4">
+                <div v-if="form.records.length > 0" class="flex justify-end border-t border-blue-100 bg-blue-50/40 px-6 py-4">
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="rounded-xl bg-purple-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700 disabled:opacity-50"
+                        class="rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
                     >
                         {{ form.processing ? 'Menyimpan...' : '✓ Simpan Presensi & Materi' }}
                     </button>

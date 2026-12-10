@@ -36,13 +36,13 @@ function search() {
 <template>
     <Head title="Cek Status Pendaftaran Siswa | BimbelPro" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-12 font-['Plus_Jakarta_Sans'] text-slate-800">
+    <div class="min-h-screen bg-[#F8FAFC] py-12 font-['Plus_Jakarta_Sans'] text-slate-800">
         <div class="mx-auto max-w-2xl px-4 sm:px-6">
             <div class="mb-6 flex items-center justify-between">
-                <Link href="/" class="text-xs font-bold text-purple-700 hover:underline">
+                <Link href="/" class="text-xs font-bold text-blue-700 hover:underline">
                     ← Kembali ke Beranda
                 </Link>
-                <Link href="/daftar-siswa" class="text-xs font-bold text-purple-700 hover:underline">
+                <Link href="/daftar-siswa" class="text-xs font-bold text-blue-700 hover:underline">
                     + Daftar Siswa Baru
                 </Link>
             </div>
@@ -54,7 +54,7 @@ function search() {
                 ✓ {{ $page.props.flash.status }}
             </div>
 
-            <div class="rounded-3xl border border-purple-100 bg-white p-7 shadow-sm">
+            <div class="rounded-3xl border border-blue-100 bg-white p-7 shadow-sm">
                 <h1 class="text-2xl font-extrabold text-slate-900">Cek Status Pendaftaran Siswa</h1>
                 <p class="mt-1 text-xs text-slate-500">
                     Masukkan Nomor Registrasi (contoh: <strong>REG-2026-001</strong>), Email Siswa, atau Nomor WhatsApp Orang Tua.
@@ -70,7 +70,7 @@ function search() {
                     />
                     <button
                         type="submit"
-                        class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-700"
+                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
                     >
                         Cari Data
                     </button>
@@ -80,10 +80,10 @@ function search() {
                     <div
                         v-for="reg in registrations"
                         :key="reg.id"
-                        class="rounded-2xl border border-purple-100 bg-purple-50/40 p-5"
+                        class="rounded-2xl border border-blue-100 bg-blue-50/40 p-5"
                     >
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-extrabold text-purple-900">
+                            <span class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-extrabold text-blue-900">
                                 {{ reg.registration_number }}
                             </span>
                             <span
@@ -119,7 +119,7 @@ function search() {
                             <p class="text-slate-700">Password Default: <strong>siswa123</strong></p>
                             <Link
                                 href="/login"
-                                class="mt-3 inline-block rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700"
+                                class="mt-3 inline-block rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
                             >
                                 Masuk ke Portal Siswa Sekarang →
                             </Link>

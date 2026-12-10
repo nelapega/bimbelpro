@@ -53,13 +53,13 @@ defineProps<{
             <div class="flex gap-2.5">
                 <Link
                     href="/tutor/bahan-ajar"
-                    class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-purple-800 hover:bg-purple-50"
+                    class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-blue-800 hover:bg-blue-50"
                 >
                     + Upload Bahan Ajar
                 </Link>
                 <Link
                     href="/tutor/absensi"
-                    class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                    class="rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
                 >
                     ✓ Isi Absensi Hari Ini
                 </Link>
@@ -68,22 +68,22 @@ defineProps<{
 
         <!-- KARTU STATISTIK -->
         <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                 <p class="text-xs font-bold text-slate-500">Kelas Diampu</p>
-                <p class="mt-1.5 text-3xl font-extrabold text-purple-700">{{ stats.totalClassrooms }}</p>
+                <p class="mt-1.5 text-3xl font-extrabold text-blue-700">{{ stats.totalClassrooms }}</p>
                 <p class="mt-1 text-[11px] text-slate-400">Kelas aktif semester ini</p>
             </div>
-            <div class="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                 <p class="text-xs font-bold text-slate-500">Total Siswa Binaan</p>
                 <p class="mt-1.5 text-3xl font-extrabold text-slate-900">{{ stats.totalStudents }}</p>
                 <p class="mt-1 text-[11px] text-slate-400">Siswa aktif di kelas Anda</p>
             </div>
-            <div class="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                 <p class="text-xs font-bold text-slate-500">Jadwal Hari Ini</p>
                 <p class="mt-1.5 text-3xl font-extrabold text-indigo-600">{{ stats.todaySessions }}</p>
                 <p class="mt-1 text-[11px] text-slate-400">Sesi mengajar terjadwal</p>
             </div>
-            <div class="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                 <p class="text-xs font-bold text-slate-500">Bahan Ajar Dibagikan</p>
                 <p class="mt-1.5 text-3xl font-extrabold text-emerald-600">{{ stats.totalMaterials }}</p>
                 <p class="mt-1 text-[11px] text-slate-400">Modul dokumen & video</p>
@@ -93,10 +93,10 @@ defineProps<{
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- JADWAL HARI INI & KELAS -->
             <div class="space-y-6 lg:col-span-2">
-                <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+                <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                     <div class="mb-4 flex items-center justify-between">
                         <h2 class="text-base font-extrabold text-slate-900">Jadwal Mengajar Hari Ini</h2>
-                        <Link href="/tutor/jadwal" class="text-xs font-bold text-purple-700 hover:underline">
+                        <Link href="/tutor/jadwal" class="text-xs font-bold text-blue-700 hover:underline">
                             Semua Jadwal →
                         </Link>
                     </div>
@@ -105,10 +105,10 @@ defineProps<{
                         <div
                             v-for="sch in todaySchedules"
                             :key="sch.id"
-                            class="flex flex-col justify-between gap-3 rounded-xl border border-purple-100 bg-purple-50/40 p-4 sm:flex-row sm:items-center"
+                            class="flex flex-col justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50/40 p-4 sm:flex-row sm:items-center"
                         >
                             <div>
-                                <span class="rounded-md bg-purple-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                                <span class="rounded-md bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white">
                                     {{ sch.start_time }} - {{ sch.end_time }}
                                 </span>
                                 <p class="mt-1.5 font-bold text-slate-900">{{ sch.classroom.name }}</p>
@@ -118,7 +118,7 @@ defineProps<{
                             </div>
                             <Link
                                 :href="`/tutor/absensi?classroom_id=${sch.classroom.id}`"
-                                class="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-purple-800 shadow-xs ring-1 ring-purple-200 hover:bg-purple-100"
+                                class="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-blue-800 shadow-xs ring-1 ring-blue-200 hover:bg-blue-100"
                             >
                                 Input Absensi
                             </Link>
@@ -130,10 +130,10 @@ defineProps<{
                 </div>
 
                 <!-- DAFTAR KELAS DIAMPU -->
-                <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+                <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                     <div class="mb-4 flex items-center justify-between">
                         <h2 class="text-base font-extrabold text-slate-900">Kelas yang Anda Ampu</h2>
-                        <Link href="/tutor/kelas-saya" class="text-xs font-bold text-purple-700 hover:underline">
+                        <Link href="/tutor/kelas-saya" class="text-xs font-bold text-blue-700 hover:underline">
                             Detail Kelas →
                         </Link>
                     </div>
@@ -142,11 +142,11 @@ defineProps<{
                         <div
                             v-for="cls in classrooms"
                             :key="cls.id"
-                            class="rounded-xl border border-slate-100 p-4 transition hover:border-purple-200"
+                            class="rounded-xl border border-slate-100 p-4 transition hover:border-blue-200"
                         >
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold text-purple-700">{{ cls.subject }}</span>
-                                <span v-if="cls.level" class="rounded-md bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-purple-800">
+                                <span class="text-[11px] font-bold text-blue-700">{{ cls.subject }}</span>
+                                <span v-if="cls.level" class="rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800">
                                     {{ cls.level }}
                                 </span>
                             </div>
@@ -158,10 +158,10 @@ defineProps<{
             </div>
 
             <!-- PENGUMUMAN -->
-            <div class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm">
+            <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
                 <div class="mb-4 flex items-center justify-between">
                     <h2 class="text-base font-extrabold text-slate-900">Pengumuman Lembaga</h2>
-                    <Link href="/tutor/pengumuman" class="text-xs font-bold text-purple-700 hover:underline">
+                    <Link href="/tutor/pengumuman" class="text-xs font-bold text-blue-700 hover:underline">
                         Semua
                     </Link>
                 </div>
@@ -170,7 +170,7 @@ defineProps<{
                     <div
                         v-for="ann in announcements"
                         :key="ann.id"
-                        class="rounded-xl border border-purple-100 bg-purple-50/40 p-4"
+                        class="rounded-xl border border-blue-100 bg-blue-50/40 p-4"
                     >
                         <span v-if="ann.is_pinned" class="mb-1 inline-block rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
                             📌 Disematkan

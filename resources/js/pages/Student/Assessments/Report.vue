@@ -45,12 +45,12 @@ function printReport() {
 <template>
     <Head :title="`Rapor Perkembangan - ${student.nis}`" />
 
-    <div class="min-h-screen bg-[#FAF8FF] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-0">
+    <div class="min-h-screen bg-[#F8FAFC] py-10 font-['Plus_Jakarta_Sans'] text-slate-800 print:bg-white print:py-0">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 print:max-w-full print:px-0">
             <div class="mb-6 flex items-center justify-between print:hidden">
                 <Link
                     href="/siswa/nilai"
-                    class="rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-xs font-bold text-purple-900 shadow-xs hover:bg-purple-50"
+                    class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs font-bold text-blue-900 shadow-xs hover:bg-blue-50"
                 >
                     ← Kembali ke Nilai & Rapor
                 </Link>
@@ -58,36 +58,36 @@ function printReport() {
                 <button
                     type="button"
                     @click="printReport"
-                    class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                    class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
                 >
                     🖨️ Cetak Rapor / Simpan PDF
                 </button>
             </div>
 
-            <div class="overflow-hidden rounded-3xl border border-purple-200 bg-white shadow-lg print:rounded-none print:border-slate-300 print:shadow-none">
-                <div class="bg-[#260645] p-7 text-white">
+            <div class="overflow-hidden rounded-3xl border border-blue-200 bg-white shadow-lg print:rounded-none print:border-slate-300 print:shadow-none">
+                <div class="bg-[#0F172A] p-7 text-white">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div>
-                            <span class="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-wider text-purple-200 uppercase">
+                            <span class="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-wider text-blue-200 uppercase">
                                 Laporan Hasil Evaluasi Belajar
                             </span>
                             <h1 class="mt-2 text-2xl font-extrabold">
                                 Rapor Perkembangan Siswa BimbelPro
                             </h1>
-                            <p class="text-xs text-purple-200">
+                            <p class="text-xs text-blue-200">
                                 {{ student.academic_period?.name ?? 'Semester Aktif 2026/2027' }}
                             </p>
                         </div>
 
                         <div class="rounded-2xl bg-white/10 px-5 py-3 text-right">
-                            <span class="block text-[10px] font-bold text-purple-200 uppercase">Rata-Rata Keseluruhan</span>
+                            <span class="block text-[10px] font-bold text-blue-200 uppercase">Rata-Rata Keseluruhan</span>
                             <span class="text-3xl font-extrabold text-white">{{ averageScore }}</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="p-7">
-                    <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-purple-100 bg-purple-50/40 p-4 text-xs sm:grid-cols-2">
+                    <div class="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-blue-100 bg-blue-50/40 p-4 text-xs sm:grid-cols-2">
                         <div class="space-y-1">
                             <p><span class="text-slate-500">Nama Siswa:</span> <strong class="text-slate-900">{{ student.name }}</strong></p>
                             <p><span class="text-slate-500">Nomor Induk (NIS):</span> <strong>{{ student.nis }}</strong></p>
@@ -102,7 +102,7 @@ function printReport() {
 
                     <div class="overflow-hidden rounded-2xl border border-slate-200">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-purple-50 font-bold text-purple-950 uppercase">
+                            <thead class="bg-blue-50 font-bold text-blue-950 uppercase">
                                 <tr>
                                     <th class="px-4 py-3">No</th>
                                     <th class="px-4 py-3">Tanggal</th>
@@ -117,7 +117,7 @@ function printReport() {
                                     <td class="px-4 py-3 font-bold">{{ idx + 1 }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ item.exam_date }}</td>
                                     <td class="px-4 py-3 font-bold text-slate-900">{{ item.title }}</td>
-                                    <td class="px-4 py-3 text-sm font-extrabold text-purple-800">{{ item.score }}</td>
+                                    <td class="px-4 py-3 text-sm font-extrabold text-blue-800">{{ item.score }}</td>
                                     <td class="px-4 py-3 font-semibold">{{ getPredikat(item.score) }}</td>
                                     <td class="px-4 py-3 text-slate-600">{{ item.notes || '-' }}</td>
                                 </tr>

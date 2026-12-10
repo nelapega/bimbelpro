@@ -84,7 +84,7 @@ function formatDate(dateStr: string) {
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <!-- FORM INPUT PEMBAYARAN -->
             <div
-                class="rounded-2xl border border-purple-100 bg-white p-6 shadow-sm"
+                class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm"
             >
                 <h2 class="mb-4 text-base font-bold text-slate-900">
                     Input Pembayaran Baru
@@ -174,7 +174,7 @@ function formatDate(dateStr: string) {
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="w-full rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-purple-700"
+                        class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700"
                     >
                         Simpan Pembayaran
                     </button>
@@ -184,11 +184,11 @@ function formatDate(dateStr: string) {
             <!-- RIWAYAT PEMBAYARAN -->
             <div class="lg:col-span-2">
                 <div
-                    class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+                    class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm"
                 >
                     <table class="w-full text-left text-sm">
                         <thead
-                            class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                            class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase"
                         >
                             <tr>
                                 <th class="px-5 py-3.5">No. Kuitansi</th>
@@ -201,10 +201,10 @@ function formatDate(dateStr: string) {
                             <tr
                                 v-for="pay in payments"
                                 :key="pay.id"
-                                class="hover:bg-purple-50/30"
+                                class="hover:bg-blue-50/30"
                             >
                                 <td
-                                    class="px-5 py-4 text-xs font-bold text-purple-700"
+                                    class="px-5 py-4 text-xs font-bold text-blue-700"
                                 >
                                     {{ pay.payment_number }}
                                 </td>

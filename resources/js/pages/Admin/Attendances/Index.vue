@@ -79,7 +79,7 @@ function getStatusBadge(status: string) {
 
         <!-- FILTER -->
         <div
-            class="flex flex-col gap-3 rounded-2xl border border-purple-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+            class="flex flex-col gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
         >
             <select
                 v-model="classroomId"
@@ -101,7 +101,7 @@ function getStatusBadge(status: string) {
 
             <button
                 @click="filterAttendance"
-                class="h-10 rounded-xl bg-purple-600 px-4 text-xs font-bold text-white hover:bg-purple-700"
+                class="h-10 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white hover:bg-blue-700"
             >
                 Tampilkan Rekap
             </button>
@@ -147,12 +147,12 @@ function getStatusBadge(status: string) {
 
         <!-- ATTENDANCE TABLE -->
         <div
-            class="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-sm"
         >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-600">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/50 text-[11px] font-extrabold text-purple-900 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/50 text-[11px] font-extrabold text-blue-900 uppercase"
                     >
                         <tr>
                             <th class="px-6 py-4">Tanggal</th>
@@ -167,7 +167,7 @@ function getStatusBadge(status: string) {
                         <tr
                             v-for="a in attendances"
                             :key="a.id"
-                            class="transition hover:bg-purple-50/20"
+                            class="transition hover:bg-blue-50/20"
                         >
                             <td class="px-6 py-4 font-semibold text-slate-800">
                                 {{ a.date }}
@@ -177,7 +177,7 @@ function getStatusBadge(status: string) {
                                     {{ a.student.name }}
                                 </p>
                                 <p
-                                    class="font-mono text-[10px] text-purple-600"
+                                    class="font-mono text-[10px] text-blue-600"
                                 >
                                     {{ a.student.nis }}
                                 </p>

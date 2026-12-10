@@ -111,19 +111,19 @@ function formatRupiah(val: number | string) {
             </div>
             <button
                 @click="openCreate"
-                class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-purple-700"
+                class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
             >
                 + Tambah Kelas Baru
             </button>
         </div>
 
         <div
-            class="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm"
+            class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm"
         >
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead
-                        class="border-b border-purple-100 bg-purple-50/60 text-xs font-bold text-purple-950 uppercase"
+                        class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase"
                     >
                         <tr>
                             <th class="px-5 py-3.5">Nama Kelas & Mapel</th>
@@ -139,7 +139,7 @@ function formatRupiah(val: number | string) {
                         <tr
                             v-for="item in classrooms"
                             :key="item.id"
-                            class="hover:bg-purple-50/30"
+                            class="hover:bg-blue-50/30"
                         >
                             <td class="px-5 py-4">
                                 <p class="font-bold text-slate-900">
@@ -149,7 +149,7 @@ function formatRupiah(val: number | string) {
                                     {{ item.subject }}
                                     <span
                                         v-if="item.academic_period"
-                                        class="text-purple-700"
+                                        class="text-blue-700"
                                     >
                                         · {{ item.academic_period.name }}
                                     </span>
@@ -157,7 +157,7 @@ function formatRupiah(val: number | string) {
                             </td>
                             <td class="px-5 py-4">
                                 <span
-                                    class="rounded-lg bg-purple-100 px-2.5 py-1 text-xs font-bold text-purple-800"
+                                    class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800"
                                 >
                                     {{ item.grade_level }}
                                 </span>
@@ -411,7 +411,7 @@ function formatRupiah(val: number | string) {
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-700"
+                            class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
                         >
                             Simpan Kelas
                         </button>
