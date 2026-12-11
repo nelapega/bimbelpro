@@ -363,7 +363,7 @@ function formatDate(dateStr: string) {
                 @click.self="closeModal"
             >
                 <div
-                    class="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+                    class="max-h-[94vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white font-['Plus_Jakarta_Sans'] text-slate-900 shadow-2xl"
                 >
                     <!-- Modal Header -->
                     <div
@@ -632,7 +632,7 @@ function formatDate(dateStr: string) {
                                     <input
                                         v-model="customPassword"
                                         type="text"
-                                        class="h-10 w-full rounded-xl border border-emerald-300 bg-white px-3 text-xs font-semibold focus:ring-2 focus:ring-emerald-400 focus:outline-none"
+                                        class="h-10 w-full rounded-xl border border-emerald-300 bg-white px-3 text-xs font-semibold !text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
                                         placeholder="Minimal 6 karakter"
                                     />
                                     <p
@@ -661,7 +661,7 @@ function formatDate(dateStr: string) {
                                 v-model="modalNotes"
                                 rows="3"
                                 placeholder="Contoh: Lulus wawancara teknis. Ditugaskan mengajar Matematika SMA. Silakan hubungi admin untuk jadwal orientasi."
-                                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs !text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                             ></textarea>
                         </div>
                     </div>

@@ -30,7 +30,7 @@ defineProps<{
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div v-if="classrooms.length > 0" class="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div
                 v-for="cls in classrooms"
                 :key="cls.id"
@@ -81,6 +81,34 @@ defineProps<{
                         </Link>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div v-else class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-blue-100 bg-blue-50/60 text-xs font-bold text-blue-950 uppercase">
+                        <tr>
+                            <th class="px-5 py-3.5">Nama Kelas & Mapel</th>
+                            <th class="px-5 py-3.5">Jenjang & Level</th>
+                            <th class="px-5 py-3.5">Jadwal & Ruang</th>
+                            <th class="px-5 py-3.5">Siswa & Bahan Ajar</th>
+                            <th class="px-5 py-3.5 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="px-6 py-12 text-center">
+                                <p class="text-sm font-bold text-slate-700">
+                                    Belum ada kelas yang ditugaskan untuk Anda.
+                                </p>
+                                <p class="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
+                                    Penugasan kelas diatur oleh Admin melalui menu <strong>Data Kelas</strong>. Setelah Anda ditugaskan ke sebuah kelas, detail mata pelajaran, jadwal, jumlah siswa, bahan ajar, dan tombol absensi akan otomatis tampil di sini.
+                                </p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </TutorLayout>

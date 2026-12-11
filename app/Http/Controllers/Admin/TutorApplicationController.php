@@ -63,7 +63,10 @@ class TutorApplicationController extends Controller
                 $application->user()->associate($newUser);
                 $createdAccountMessage = " Akun login tutor telah dibuat (Password awal: {$password}).";
             } else {
-                $existingUser->update(['role' => 'tutor']);
+                $existingUser->update([
+                    'role' => 'tutor',
+                    'email_verified_at' => $existingUser->email_verified_at ?? now(),
+                ]);
                 $application->user()->associate($existingUser);
                 $createdAccountMessage = ' Akun pengguna yang sudah ada diubah menjadi role Tutor.';
             }
