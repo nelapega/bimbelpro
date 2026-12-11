@@ -125,14 +125,6 @@ function submitRejectPayment() {
 
 function sendWhatsapp(inv: InvoiceItem) {
     router.post(`/admin/tagihan/${inv.id}/kirim-wa`, {}, { preserveScroll: true });
-
-    if (inv.student?.parent_phone) {
-        const phone = inv.student.parent_phone.replace(/[^0-9]/g, '');
-        const text = encodeURIComponent(
-            `Halo Bapak/Ibu Wali dari ${inv.student.name} (${inv.student.nis}), pengingat tagihan BimbelPro *${inv.title}* (${inv.invoice_number}) sebesar *${formatRupiah(inv.amount)}* jatuh tempo pada *${inv.due_date}*. Terima kasih.`
-        );
-        window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
-    }
 }
 
 function deleteInvoice(inv: InvoiceItem) {

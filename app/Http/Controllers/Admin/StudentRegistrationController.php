@@ -8,6 +8,7 @@ use App\Models\Invoice;
 use App\Models\Student;
 use App\Models\StudentRegistration;
 use App\Models\User;
+use App\Services\WhatsAppService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -49,8 +50,9 @@ class StudentRegistrationController extends Controller
         ]);
 
         $createdStudent = null;
+        $createdInvoice = null;
 
-        DB::transaction(function () use ($registration, $validated, &$createdStudent) {
+        DB::transaction(function () use ($registration, $validated, &$createdStudent, &$createdInvoice) {
             $activePeriod = AcademicPeriod::where('is_active', true)->first();
 
             // 1. Buat akun login siswa (password default: siswa123)
@@ -91,7 +93,7 @@ class StudentRegistrationController extends Controller
                 $monthCode = now()->format('Ym');
                 $monthLabel = now()->locale('id')->translatedFormat('F Y');
 
-                Invoice::create([
+                $createdInvoice = Invoice::create([
                     'student_id' => $student->id,
                     'invoice_number' => "INV-{$monthCode}-".str_pad((string) $student->id, 3, '0', STR_PAD_LEFT).'-'.rand(10, 99),
                     'title' => "Biaya Pendaftaran & SPP {$monthLabel}",
@@ -113,9 +115,31 @@ class StudentRegistrationController extends Controller
             $createdStudent = $student;
         });
 
+        $nominalSpp = $createdInvoice ? number_format((float) $createdInvoice->amount, 0, ',', '.') : '-';
+        $noInvoice = $createdInvoice->invoice_number ?? '-';
+
+        $waMessage = "Halo Bapak/Ibu *{$createdStudent->parent_name}*,\n"
+            ."Semoga Bapak/Ibu dan keluarga selalu dalam keadaan sehat ya. 😊\n\n"
+            ."Kabar gembira! Pendaftaran ananda *{$createdStudent->name}* di *BimbelPro* telah kami verifikasi dan resmi *AKTIF* ✅\n\n"
+            ."Berikut detail akun Portal Belajar untuk ananda:\n\n"
+            ."• Nama Siswa : *{$createdStudent->name}*\n"
+            ."• Nomor Induk (NIS) : *{$createdStudent->nis}*\n"
+            ."• Email Login : *{$createdStudent->email}*\n"
+            ."• Password Default : *siswa123*\n"
+            ."• Tagihan SPP Awal : *Rp {$nominalSpp}* (*{$noInvoice}*)\n\n"
+            ."Silakan login melalui website *BimbelPro* untuk melihat jadwal kelas, mengakses materi belajar, serta mengonfirmasi pembayaran SPP awal. Demi keamanan, jangan lupa ganti password setelah berhasil masuk ya.\n\n"
+            ."Terima kasih banyak telah mempercayakan pendampingan belajar ananda bersama kami. 🙏\n\n"
+            ."Salam hangat,\n"
+            .'*Tim Admin BimbelPro*';
+
+        $waSent = WhatsAppService::send($createdStudent->parent_phone, $waMessage);
+        $waStatusText = $waSent
+            ? 'Notifikasi WhatsApp terkirim ke orang tua/wali.'
+            : 'Namun notifikasi WhatsApp belum terkirim (cek token Fonnte / nomor HP).';
+
         return back()->with(
             'status',
-            "Siswa {$createdStudent->name} resmi diterima! NIS: {$createdStudent->nis}, akun login aktif (password: siswa123), dan tagihan awal telah dibuat."
+            "Siswa {$createdStudent->name} resmi diterima! NIS: {$createdStudent->nis}, akun login aktif (password: siswa123), dan tagihan awal telah dibuat. {$waStatusText}"
         );
     }
 

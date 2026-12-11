@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\Student;
+use App\Services\WhatsAppService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,14 +58,45 @@ class InvoiceController extends Controller
 
         $monthCode = str_replace('-', '', $validated['billing_month']);
 
-        Invoice::create([
+        $invoice = Invoice::create([
             ...$validated,
             'invoice_number' => "INV-{$monthCode}-".str_pad((string) $validated['student_id'], 3, '0', STR_PAD_LEFT).'-'.rand(10, 99),
             'status' => 'belum_lunas',
             'verification_status' => 'none',
         ]);
 
-        return back()->with('status', 'Tagihan baru berhasil dibuat.');
+        $invoice->loadMissing('student');
+        $waSent = false;
+
+        if ($invoice->student) {
+            $nominal = number_format((float) $invoice->amount, 0, ',', '.');
+            $waSent = WhatsAppService::send(
+                $invoice->student->parent_phone,
+                "Halo Bapak/Ibu *{$invoice->student->parent_name}*,\n"
+                ."Semoga Bapak/Ibu dan ananda *{$invoice->student->name}* selalu dalam keadaan sehat ya. 😊\n\n"
+                ."Izin menginformasikan rincian biaya SPP bulanan untuk kegiatan belajar ananda di *BimbelPro* pada periode ini:\n\n"
+                ."• Nama Siswa : *{$invoice->student->name}*\n"
+                ."• Keterangan : *{$invoice->title}*\n"
+                ."• Periode : *{$invoice->billing_month}*\n"
+                ."• No. Invoice : *{$invoice->invoice_number}*\n"
+                ."• Total Biaya : *Rp {$nominal}*\n"
+                ."• Jatuh Tempo : *{$invoice->due_date}*\n\n"
+                ."Pembayaran dapat dikonfirmasi dengan mengunggah bukti transfer langsung di *Portal Siswa BimbelPro* (menu *Status Tagihan*).\n\n"
+                ."Jika ada hal yang ingin ditanyakan terkait rincian di atas, silakan membalas pesan ini ya, Bapak/Ibu. Terima kasih banyak atas perhatian dan kerja samanya. 🙏\n\n"
+                ."Salam hangat,\n"
+                .'*Tim Admin BimbelPro*'
+            );
+        }
+
+        if ($waSent && Schema::hasColumn('invoices', 'whatsapp_sent_at')) {
+            $invoice->update(['whatsapp_sent_at' => now()]);
+        }
+
+        $waStatusText = $waSent
+            ? 'Notifikasi WhatsApp terkirim ke orang tua.'
+            : 'Namun notifikasi WhatsApp belum terkirim.';
+
+        return back()->with('status', "Tagihan {$invoice->invoice_number} berhasil dibuat. {$waStatusText}");
     }
 
     public function generateMonthly(Request $request): RedirectResponse
@@ -75,7 +108,7 @@ class InvoiceController extends Controller
 
         $billingMonth = $validated['billing_month'];
         $monthCode = str_replace('-', '', $billingMonth);
-        $monthLabel = \Carbon\Carbon::createFromFormat('Y-m', $billingMonth)->locale('id')->translatedFormat('F Y');
+        $monthLabel = Carbon::createFromFormat('Y-m', $billingMonth)->locale('id')->translatedFormat('F Y');
 
         $students = Student::with('classroom:id,name,monthly_fee')
             ->where('status', 'aktif')
@@ -166,7 +199,33 @@ class InvoiceController extends Controller
             }
         });
 
-        return back()->with('status', "Pembayaran tagihan {$invoice->invoice_number} berhasil diverifikasi & ditandai Lunas!");
+        $invoice->loadMissing('student');
+        $waSent = false;
+
+        if ($invoice->student) {
+            $nominal = number_format((float) $invoice->amount, 0, ',', '.');
+            $waSent = WhatsAppService::send(
+                $invoice->student->parent_phone,
+                "Halo Bapak/Ibu *{$invoice->student->parent_name}*,\n"
+                ."Terima kasih banyak! Pembayaran SPP ananda *{$invoice->student->name}* di *BimbelPro* telah kami terima dan berhasil diverifikasi ✅\n\n"
+                ."Berikut rincian pembayarannya:\n\n"
+                ."• Nama Siswa : *{$invoice->student->name}*\n"
+                ."• No. Invoice : *{$invoice->invoice_number}*\n"
+                ."• Periode : *{$invoice->billing_month}*\n"
+                ."• Nominal Diterima : *Rp {$nominal}*\n"
+                ."• Status : *LUNAS*\n\n"
+                ."Kwitansi resmi berstempel lunas sudah tersedia dan dapat diunduh maupun dicetak kapan saja melalui menu *Status Tagihan* di Portal Siswa BimbelPro.\n\n"
+                ."Terima kasih atas kepercayaan dan kerja samanya ya, Bapak/Ibu. 🙏\n\n"
+                ."Salam hangat,\n"
+                .'*Tim Admin BimbelPro*'
+            );
+        }
+
+        $waStatusText = $waSent
+            ? 'Konfirmasi WhatsApp terkirim ke orang tua.'
+            : 'Namun konfirmasi WhatsApp belum terkirim.';
+
+        return back()->with('status', "Pembayaran tagihan {$invoice->invoice_number} berhasil diverifikasi & ditandai Lunas! {$waStatusText}");
     }
 
     public function rejectPayment(Request $request, Invoice $invoice): RedirectResponse
@@ -186,11 +245,38 @@ class InvoiceController extends Controller
 
     public function markWhatsappSent(Invoice $invoice): RedirectResponse
     {
-        if (Schema::hasColumn('invoices', 'whatsapp_sent_at')) {
+        $invoice->loadMissing('student');
+        $waSent = false;
+
+        if ($invoice->student) {
+            $nominal = number_format((float) $invoice->amount, 0, ',', '.');
+            $waSent = WhatsAppService::send(
+                $invoice->student->parent_phone,
+                "Halo Bapak/Ibu *{$invoice->student->parent_name}*,\n"
+                ."Semoga Bapak/Ibu dan ananda *{$invoice->student->name}* selalu dalam keadaan sehat ya. 😊\n\n"
+                ."Izin menginformasikan rincian biaya SPP bulanan untuk kegiatan belajar ananda di *BimbelPro* pada periode ini:\n\n"
+                ."• Nama Siswa : *{$invoice->student->name}*\n"
+                ."• Keterangan : *{$invoice->title}*\n"
+                ."• Periode : *{$invoice->billing_month}*\n"
+                ."• No. Invoice : *{$invoice->invoice_number}*\n"
+                ."• Total Biaya : *Rp {$nominal}*\n"
+                ."• Jatuh Tempo : *{$invoice->due_date}*\n\n"
+                ."Pembayaran dapat dikonfirmasi dengan mengunggah bukti transfer langsung di *Portal Siswa BimbelPro* (menu *Status Tagihan*).\n\n"
+                ."Jika ada hal yang ingin ditanyakan terkait rincian di atas, silakan membalas pesan ini ya, Bapak/Ibu. Terima kasih banyak atas perhatian dan kerja samanya. 🙏\n\n"
+                ."Salam hangat,\n"
+                .'*Tim Admin BimbelPro*'
+            );
+        }
+
+        if ($waSent && Schema::hasColumn('invoices', 'whatsapp_sent_at')) {
             $invoice->update(['whatsapp_sent_at' => now()]);
         }
 
-        return back()->with('status', "Log pengiriman pengingat WhatsApp untuk {$invoice->invoice_number} tercatat.");
+        $statusMsg = $waSent
+            ? "Pengingat WhatsApp untuk {$invoice->invoice_number} berhasil dikirim ke orang tua."
+            : "Pengingat WhatsApp untuk {$invoice->invoice_number} belum terkirim (cek token Fonnte / nomor HP).";
+
+        return back()->with('status', $statusMsg);
     }
 
     public function destroy(Invoice $invoice): RedirectResponse
